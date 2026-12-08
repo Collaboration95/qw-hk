@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>{{title}} · Revisionpedia</title>
+<meta name="description" content="{{answer}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/*@CSS*/
+
+/* ---------- Figure page ---------- */
+.crumbs { padding: 28px 0 0; font: 600 14px/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.crumbs a { color: var(--ink-2); text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+.crumbs a:hover { color: var(--amber); }
+.crumbs .arrow { width: 14px; height: 14px; color: var(--amber-dim); }
+.crumbs a .back { transform: scaleX(-1); color: var(--amber); }
+.q-head { padding: 26px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.55fr); gap: 24px 56px; align-items: end; }
+.q-head h1 { font-size: clamp(32px, 4.2vw, 56px); max-width: 20ch; }
+.answer { margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ink); max-width: 46ch; padding-left: 18px; border-left: 3px solid var(--amber); }
+
+/* the train panel */
+.train-panel { margin-top: 40px; padding: 24px 26px 22px; }
+.tp-top { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.tp-top .plat { width: 38px; height: 38px; font-size: 20px; }
+.tp-id { font: 700 22px/1.1 var(--sans); }
+.tp-id span { display: block; font: 500 15px/1.3 var(--sans); color: var(--ink-2); }
+.tp-chips { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.tp-main { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 28px; align-items: end; padding: 26px 0 8px; }
+.tp-main .board-label { display: block; margin-bottom: 10px; }
+.tp-first .flaps { --fh: 52px; --fc: #c9a777; }
+.tp-main > .arrow { width: 34px; height: 34px; color: var(--amber-dim); margin-bottom: 18px; }
+.tp-cur .flaps { --fh: clamp(84px, 9vw, 120px); --fgap: 6px; }
+.tp-meta { display: block; margin-top: 12px; font: 600 16px/1.3 var(--cond); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.tp-meta a { color: var(--amber-hot); }
+.tp-delta { display: block; margin-top: 10px; min-height: 30px; }
+
+/* chart */
+.chart { margin-top: 18px; position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .ax { stroke: rgba(255,214,170,.14); stroke-width: 1; }
+.chart .ln { stroke: rgba(255,214,170,.3); stroke-dasharray: 3 5; stroke-width: 1; }
+.chart .lnl { fill: var(--ink-3); font: 600 12px var(--cond); letter-spacing: .12em; text-transform: uppercase; }
+.chart .step { fill: none; stroke: var(--amber-dim); stroke-width: 2.5; }
+.chart .stepdone { fill: none; stroke: var(--amber); stroke-width: 3; }
+.chart .dot { fill: var(--board); stroke: var(--amber-dim); stroke-width: 2; }
+.chart .dot.c { stroke: var(--coral); }
+.chart .dot.on { fill: var(--amber); stroke: var(--amber); }
+.chart .dot.c.on { fill: var(--coral); stroke: var(--coral); }
+.chart .cur { fill: var(--amber); }
+.chart .curring { fill: none; stroke: var(--amber); stroke-width: 2; opacity: .5; }
+
+/* scrubber */
+.scrub { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; margin-top: 18px; padding: 16px; background: #0d070b; border-radius: 6px; box-shadow: inset 0 2px 6px #000; }
+.scrub-btns { display: flex; gap: 6px; }
+.sbtn { width: 44px; height: 44px; border-radius: 5px; border: 0; cursor: pointer; display: grid; place-items: center;
+  background: linear-gradient(#3a2832, #2b1d25); color: var(--amber); box-shadow: 0 1px 0 rgba(255,255,255,.07) inset, 0 2px 4px rgba(0,0,0,.6); }
+.sbtn:hover { color: var(--amber-hot); }
+.sbtn svg { width: 18px; height: 18px; }
+.rail { position: relative; }
+.rail input[type=range] { width: 100%; margin: 0; -webkit-appearance: none; appearance: none; background: transparent; height: 34px; cursor: pointer; position: relative; z-index: 2; }
+.rail input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--amber) var(--pct, 0%), #3b2a33 var(--pct, 0%)); }
+.rail input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: #3b2a33; }
+.rail input[type=range]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--amber); }
+.rail input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 30px; margin-top: -12px; border-radius: 4px; background: linear-gradient(var(--cream) 50%, #e3d5c0 50%); box-shadow: 0 2px 6px rgba(0,0,0,.7), 0 0 0 2px var(--board); }
+.rail input[type=range]::-moz-range-thumb { width: 22px; height: 30px; border: 0; border-radius: 4px; background: linear-gradient(var(--cream) 50%, #e3d5c0 50%); box-shadow: 0 2px 6px rgba(0,0,0,.7); }
+.rail input[type=range]:focus-visible { outline: none; }
+.rail input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--amber), 0 2px 6px rgba(0,0,0,.7); }
+.stops { display: flex; justify-content: space-between; padding: 0 11px; margin-top: 2px; }
+.stops span { width: 0; position: relative; font: 600 11px/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+.stops span::before { content: ""; position: absolute; left: -1px; top: -18px; width: 2px; height: 6px; background: #4a3842; }
+.stops span.c::before { background: var(--coral); }
+.stops span b { position: absolute; left: 0; transform: translateX(-50%); font-weight: 600; }
+.stops span.on b { color: var(--amber); }
+.scrub-read { font: 600 15px/1.2 var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; text-align: right; }
+.scrub-read b { display: block; color: var(--amber); font-size: 22px; letter-spacing: .04em; }
+
+/* slide section */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.two h2 { max-width: 15ch; }
+.two p.impact { font-size: 19px; color: var(--ink-2); margin: 16px 0 0; max-width: 40ch; }
+.ticket {
+  position: relative; background: var(--cream); color: var(--cream-ink); border-radius: 6px;
+  padding: 24px 26px 22px 58px; transform: rotate(-1deg);
+  box-shadow: 0 2px 0 #b9a68b, 0 22px 40px -12px rgba(0,0,0,.65);
+}
+.ticket::before { content: ""; position: absolute; left: 36px; top: 12px; bottom: 12px; border-left: 2px dotted rgba(36,20,29,.28); }
+.ticket-punch { position: absolute; left: 13px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--night); box-shadow: inset 0 1px 2px rgba(0,0,0,.6); }
+.ticket-label { display: block; font: 600 12px/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: #6d5a50; margin-bottom: 8px; }
+.ticket-old { margin: 0; font: 700 26px/1.25 var(--sans); position: relative; display: inline-block; }
+.ticket-old::after { content: ""; position: absolute; left: -4px; right: -4px; top: 55%; height: 3px; background: var(--coral); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.7,0,.3,1); }
+.ticket.struck .ticket-old { color: #8a776d; }
+.ticket.struck .ticket-old::after { transform: scaleX(1); }
+.ticket-verdict { margin: 12px 0 0; font: 600 18px/1.4 var(--sans); }
+.ticket-verdict b { color: #a3341f; }
+.ticket-verdict.ok b { color: #2d6a45; }
+.ticket-src { display: block; margin-top: 8px; font-size: 14px; color: #6d5a50; }
+.ticket-src a { color: #7a3a1c; }
+
+/* timetable */
+.tt { list-style: none; margin: 0; padding: 4px 22px 8px; }
+.tt-row { display: grid; grid-template-columns: 22px 120px 90px 110px minmax(0, 1fr) 150px; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); transition: background .2s; }
+.tt-row:first-child { border-top: 0; }
+.tt-row::before { content: ""; width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 10px; border-color: transparent transparent transparent transparent; }
+.tt-row.on { background: linear-gradient(90deg, rgba(255,181,71,.08), transparent 80%); }
+.tt-row.on::before { border-left-color: var(--amber); }
+.tt-row.future { opacity: .45; }
+.tt-date { font: 600 16px/1.2 var(--cond); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.tt-val { font: 600 30px/1 var(--cond); color: var(--amber); }
+.tt-ch { font: 600 15px/1 var(--cond); letter-spacing: .06em; color: var(--ink-3); text-transform: uppercase; }
+.tt-src a { color: var(--ink); font-weight: 600; }
+.tt-src small { display: block; color: var(--ink-3); font-size: 13px; line-height: 1.35; margin-top: 3px; }
+.tt-tag { justify-self: end; }
+
+.srcs { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; color: var(--ink-2); font-size: 15px; }
+.srcs p { margin: 0 0 10px; max-width: 62ch; }
+.cta-band { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; padding: clamp(26px, 4vw, 44px); border-radius: 12px; background: linear-gradient(180deg, #2a1922, #1d1218); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 1px var(--line); }
+.cta-band h2 { font-size: clamp(26px, 3vw, 38px); max-width: 22ch; }
+.cta-band p { margin: 10px 0 0; color: var(--ink-2); max-width: 46ch; }
+.cta-band .acts { display: flex; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 1000px) {
+  .q-head { grid-template-columns: 1fr; }
+  .tt-row { grid-template-columns: 18px 100px 76px minmax(0, 1fr) auto; }
+  .tt-ch { display: none; }
+  .two, .srcs { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .train-panel { padding: 16px 14px; }
+  .tp-chips { margin-left: 0; }
+  .tp-main { grid-template-columns: auto auto; gap: 14px 18px; }
+  .tp-main > .arrow { display: none; }
+  .tp-first .flaps { --fh: 38px; }
+  .tp-cur .flaps { --fh: 66px; --fgap: 4px; }
+  .scrub { grid-template-columns: 1fr; padding: 14px 12px; }
+  .scrub-read { text-align: left; }
+  .stops span:nth-child(even) b { display: none; }
+  .tt { padding: 4px 12px; }
+  .tt-row { grid-template-columns: 14px 1fr auto; gap: 4px 12px; }
+  .tt-date { grid-column: 2; }
+  .tt-val { grid-column: 3; grid-row: 1; font-size: 26px; }
+  .tt-src { grid-column: 2 / -1; }
+  .tt-tag { grid-column: 2 / -1; justify-self: start; }
+  .ticket { padding: 20px 18px 18px 46px; }
+  .ticket::before { left: 30px; }
+  .ticket-old { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket-old::after, .tt-row { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="sign">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Revisionpedia home">
+      <span class="mark-tile" aria-hidden="true">R</span>
+      <span class="mark-word">Revisionpedia<small>Singapore's official numbers, and every change</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="index.html#board">The board</a>
+      <a href="index.html#notable">Big changes</a>
+      <a href="index.html#recall">For your briefing</a>
+      <span class="clock" aria-label="Singapore time"><b>SGT</b><span id="clock">--:--</span></span>
+      <a class="cta-mini" href="/cover-my-briefing/?record={{slug}}&amp;intent=coverage">Cover my briefing</a>
+    </nav>
+  </div>
+</header>
+<div class="ticker" role="note">
+  <div class="wrap">
+    <span class="lamp" aria-hidden="true"></span>
+    <span>Next arrival <strong>GDP, 3Q 2026</strong></span>
+    <span class="sep">/</span>
+    <span><strong>Tue 24 Nov 2026 · 08:00 SGT</strong></span>
+    <span class="sep">/</span>
+    <span>Last checked {{checked_fmt}}</span>
+  </div>
+</div>
+
+<main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="You are here">
+    <a href="index.html#board"><svg class="arrow back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>All 60 figures</a>
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+    <span>Platform {{platform_no}} · {{indicator_name}}, {{indicator_basis}}</span>
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+    <span>{{period_label}}</span>
+  </nav>
+
+  <header class="q-head">
+    <h1>{{title}}</h1>
+    <p class="answer" id="answer">{{answer}}</p>
+  </header>
+
+  <!-- the train: one figure, every reading -->
+  <section class="housing train-panel" aria-labelledby="tp-h">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <div class="tp-top">
+      <span class="plat">{{platform_no}}</span>
+      <h2 class="tp-id" id="tp-h">{{indicator_name}} · {{period_label}}<span>{{indicator_basis}} · {{readings_count}} official readings, {{changes_count}} changes</span></h2>
+      <div class="tp-chips"><span class="chip changed">Changed</span><span class="chip flipped">Flipped: flat to growth</span></div>
+    </div>
+    <div class="tp-main">
+      <div class="tp-first">
+        <span class="board-label">First published</span>
+        <span class="flaps" id="tp-first" data-label="First published">{{first_value_fmt}}</span>
+        <span class="tp-meta">{{first_date_fmt}} · <a href="{{first_url}}" rel="noopener">{{first_release}}</a></span>
+      </div>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+      <div class="tp-cur">
+        <span class="board-label" id="tp-cur-label">Now</span>
+        <span class="flaps" id="tp-cur" data-label="Official figure">{{current_value_fmt}}</span>
+        <span class="tp-meta" id="tp-cur-meta">{{current_date_fmt}} · <a href="{{current_url}}" rel="noopener">{{current_release}}</a></span>
+      </div>
+    </div>
+    <div class="chart" id="chart" aria-hidden="true"></div>
+    <div class="scrub">
+      <div class="scrub-btns">
+        <button class="sbtn" id="s-play" type="button" aria-label="Replay every reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button>
+        <button class="sbtn" id="s-prev" type="button" aria-label="Previous reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+        <button class="sbtn" id="s-next" type="button" aria-label="Next reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+      </div>
+      <div class="rail">
+        <label class="sr" for="s-range">Replay the readings, release by release</label>
+        <input type="range" id="s-range" min="0" max="8" step="1" value="8">
+        <div class="stops" id="stops" aria-hidden="true"></div>
+      </div>
+      <div class="scrub-read" id="s-read" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- what it means -->
+  <section class="sec two" aria-labelledby="slide-h">
+    <div>
+      <h2 id="slide-h">What this means for your slide.</h2>
+      <p class="impact">{{slide_impact}}</p>
+      <p class="impact">Drag the replay above to see when the sentence below stopped being true.</p>
+    </div>
+    <div class="ticket" id="ticket">
+      <span class="ticket-punch" aria-hidden="true"></span>
+      <span class="ticket-label" id="tk-label">A sentence written after the first reading</span>
+      <p class="ticket-old">“Manufacturing stalled in Q3 2025.”</p>
+      <p class="ticket-verdict" id="tk-verdict"></p>
+      <span class="ticket-src" id="tk-src"></span>
+    </div>
+  </section>
+
+  <!-- timetable -->
+  <section class="sec" aria-labelledby="tt-h">
+    <div class="sec-head"><div><h2 id="tt-h">Every reading, with its source.</h2><p>{{readings_count}} official releases have printed this figure. Each links to the document and the table it came from.</p></div></div>
+    <div class="housing">
+      <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+      <ol class="tt" id="tt">{{readings_rows}}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec srcs" aria-labelledby="src-h">
+    <div>
+      <h2 id="src-h" class="sr">Sources</h2>
+      <h3 class="board-label" style="margin-bottom:12px">Sources and licence</h3>
+      <p>{{attribution}}</p>
+      <p><a href="{{dataset_url}}" rel="noopener">Current table on data.gov.sg</a> · <a href="{{licence_url}}" rel="noopener">Singapore Open Data Licence</a> · <a href="/how-corrections-work/">How corrections work</a></p>
+    </div>
+    <div>
+      <span class="inspect">Checked {{checked_fmt}} against SingStat and MTI releases</span>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="cta-h">
+    <div class="cta-band">
+      <div>
+        <h2 id="cta-h">Is this number in something you published?</h2>
+        <p>Recall Press watches the numbers in your briefing and sends a sourced fix when one is revised.</p>
+      </div>
+      <div class="acts">
+        <a class="btn" href="/cover-my-briefing/?record={{slug}}&amp;intent=coverage">Cover my briefing <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+        <a class="btn ghost" href="/cover-my-briefing/?record={{slug}}&amp;intent=correction">Report a correction</a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <h3>Where the numbers come from</h3>
+      <p>Official releases from the Singapore Department of Statistics via data.gov.sg, and the Ministry of Trade and Industry's GDP estimates and Economic Survey.</p>
+    </div>
+    <div>
+      <h3>Revisionpedia</h3>
+      <ul>
+        <li><a href="index.html#board">The board of all 60 figures</a></li>
+        <li><a href="index.html#notable">Ten changes that would break a briefing</a></li>
+        <li><a href="/sources-and-licences/">Sources and licences</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Built by Recall Press</h3>
+      <p>Free to read and cite. <a href="/cover-my-briefing/">Cover my briefing</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+var FIG = {{fig_json}};
+/*@FLAPJS*/
+</script>
+<script>
+(function () {
+  var F = window.Flap, R = FIG.readings, N = R.length, MINUS = "−";
+  function fmt(v) { var s = FIG.unit === "%" ? Math.abs(v).toFixed(1) + "%" : Math.abs(Math.round(v)).toLocaleString("en-SG"); return v < 0 ? MINUS + s : s; }
+  function df(iso) { return new Date(iso + "T00:00:00+08:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Singapore" }); }
+  function dshort(iso) { return new Date(iso + "T00:00:00+08:00").toLocaleDateString("en-GB", { month: "short", year: "2-digit", timeZone: "Asia/Singapore" }); }
+  function changed(i) { return i > 0 && R[i].value !== R[i - 1].value; }
+
+  var clock = document.getElementById("clock");
+  function tick() { clock.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Singapore" }); }
+  tick(); setInterval(tick, 15000);
+
+  var W = 0; R.forEach(function (r) { W = Math.max(W, fmt(r.value).length); });
+  var first = document.getElementById("tp-first"), cur = document.getElementById("tp-cur");
+  F.make(first, F.pad(fmt(FIG.first_value), W));
+  F.make(cur, F.pad(fmt(FIG.current_value), W));
+
+  /* step chart, drawn from the readings */
+  var chart = document.getElementById("chart");
+  var vw = 1000, vh = 170, padL = 8, padR = 8, padT = 18, padB = 22;
+  var t0 = Date.parse(R[0].date), t1 = Date.parse(R[N - 1].date);
+  var vals = R.map(function (r) { return r.value; });
+  var lo = Math.min(0, Math.min.apply(null, vals)) - 0.6, hi = Math.max(FIG.threshold || 0, Math.max.apply(null, vals)) + 0.8;
+  function X(i) { return padL + (Date.parse(R[i].date) - t0) / (t1 - t0) * (vw - padL - padR); }
+  function Y(v) { return padT + (hi - v) / (hi - lo) * (vh - padT - padB); }
+  var ns = "http://www.w3.org/2000/svg";
+  var svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 " + vw + " " + vh);
+  function mk(tag, at) { var e = document.createElementNS(ns, tag); for (var k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; }
+  mk("line", { x1: 0, x2: vw, y1: Y(0), y2: Y(0), "class": "ax" });
+  mk("text", { x: vw, y: Y(0) - 6, "text-anchor": "end", "class": "lnl" }).textContent = "0.0% · flat";
+  if (FIG.threshold) {
+    mk("line", { x1: 0, x2: vw, y1: Y(FIG.threshold), y2: Y(FIG.threshold), "class": "ln" });
+    mk("text", { x: vw, y: Y(FIG.threshold) - 6, "text-anchor": "end", "class": "lnl" }).textContent = fmt(FIG.threshold) + " line";
+  }
+  function stepPath(n) {
+    var d = "M" + X(0) + " " + Y(R[0].value);
+    for (var i = 1; i <= n; i++) d += " H" + X(i) + " V" + Y(R[i].value);
+    return d;
+  }
+  mk("path", { d: stepPath(N - 1), "class": "step" });
+  var done = mk("path", { d: stepPath(N - 1), "class": "stepdone" });
+  var dots = R.map(function (r, i) { return mk("circle", { cx: X(i), cy: Y(r.value), r: 5.5, "class": "dot" + (changed(i) ? " c" : "") }); });
+  var ring = mk("circle", { r: 12, "class": "curring" });
+  chart.appendChild(svg);
+
+  /* scrubber */
+  var range = document.getElementById("s-range"), read = document.getElementById("s-read"), stops = document.getElementById("stops");
+  range.max = N - 1; range.value = N - 1;
+  R.forEach(function (r, i) {
+    var s = document.createElement("span"); if (changed(i)) s.className = "c";
+    var b = document.createElement("b"); b.textContent = dshort(r.date); s.appendChild(b); stops.appendChild(s);
+  });
+  var rows = document.querySelectorAll(".tt-row");
+  var label = document.getElementById("tp-cur-label"), meta = document.getElementById("tp-cur-meta");
+  var ticket = document.getElementById("ticket"), tkLabel = document.getElementById("tk-label"), tkV = document.getElementById("tk-verdict"), tkSrc = document.getElementById("tk-src");
+
+  function show(i, instant) {
+    var r = R[i];
+    F.set(cur, F.pad(fmt(r.value), W), { instant: instant, stagger: 70, step: 160, cycles: 5 });
+    label.textContent = i === N - 1 ? "Now · reading " + N + " of " + N : "On the board " + df(r.date) + " · reading " + (i + 1) + " of " + N;
+    meta.innerHTML = "";
+    meta.appendChild(document.createTextNode(df(r.date) + " · "));
+    var a = document.createElement("a"); a.href = r.url; a.rel = "noopener"; a.textContent = r.release; meta.appendChild(a);
+    range.value = i;
+    range.style.setProperty("--pct", (i / (N - 1) * 100) + "%");
+    range.setAttribute("aria-valuetext", "Reading " + (i + 1) + " of " + N + ", " + df(r.date) + ": " + fmt(r.value));
+    read.innerHTML = "<b>" + fmt(r.value) + "</b>" + (i === 0 ? "First published" : changed(i) ? (r.change > 0 ? "Revised up " : "Revised down ") + Math.abs(r.change).toFixed(1) + " pts" : "Same as before");
+    done.setAttribute("d", stepPath(i));
+    dots.forEach(function (d, k) { d.classList.toggle("on", k <= i); });
+    ring.setAttribute("cx", X(i)); ring.setAttribute("cy", Y(r.value));
+    Array.prototype.forEach.call(stops.children, function (s, k) { s.classList.toggle("on", k === i); });
+    Array.prototype.forEach.call(rows, function (row, k) { row.classList.toggle("on", k === i); row.classList.toggle("future", k > i); });
+    // the sentence on the slide, judged against what was official on that date
+    var flat = r.value === 0;
+    ticket.classList.toggle("struck", !flat);
+    tkLabel.textContent = "A sentence written after the first reading · judged on " + df(r.date);
+    tkV.className = "ticket-verdict" + (flat ? " ok" : "");
+    tkV.innerHTML = flat ? "<b>Matches the official figure</b> on this date: 0.0%, flat." :
+      "Now wrong. On " + df(r.date) + " the official figure was <b>" + fmt(r.value) + "</b>: “Manufacturing grew " + fmt(r.value) + " on the year in Q3 2025.”";
+    tkSrc.innerHTML = "";
+    var s2 = document.createElement("a"); s2.href = r.url; s2.rel = "noopener"; s2.textContent = "Source: " + r.release + ", " + df(r.date); tkSrc.appendChild(s2);
+  }
+  var timer = null;
+  function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+  function play() {
+    stop(); var i = 0; show(0, true);
+    function next() { i++; if (i >= N) { timer = null; return; } show(i); timer = setTimeout(next, changed(i + 1 < N ? i + 1 : i) ? 1200 : 750); }
+    timer = setTimeout(next, 900);
+  }
+  range.addEventListener("input", function () { stop(); show(+range.value); });
+  document.getElementById("s-play").addEventListener("click", play);
+  document.getElementById("s-prev").addEventListener("click", function () { stop(); show(Math.max(0, +range.value - 1)); });
+  document.getElementById("s-next").addEventListener("click", function () { stop(); show(Math.min(N - 1, +range.value + 1)); });
+  show(N - 1, true);
+  // first visit: replay once from the first reading, unless the reader prefers no motion
+  if (!F.reduce) setTimeout(play, 700);
+})();
+</script>
+</body>
+</html>

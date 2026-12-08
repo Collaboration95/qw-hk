@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did Singapore’s manufacturing sector grow in Q3 2025 compared with a year earlier? · Revisionpedia</title>
+<meta name="description" content="In Q3 2025, Singapore’s manufacturing sector grew 4.6% from a year earlier, compared with the first published figure of 0.0% on 14 Oct 2025.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/errata.css">
+<style>
+.entry { padding-top: clamp(28px, 4vw, 52px); padding-bottom: clamp(56px, 6vw, 96px); }
+.entry h2 { max-width: none; }
+.crumbs { font-size: 15px; color: var(--muted); margin: 0 0 26px; }
+.crumbs a { color: var(--ink-2); }
+.crumbs span[aria-hidden] { margin: 0 8px; color: var(--rule-strong); }
+.entry-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px 64px; align-items: start; }
+.entry h1 { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -.025em; max-width: 20ch; }
+.answer { font-size: clamp(20px, 1.9vw, 24px); line-height: 1.45; margin: 22px 0 0; max-width: 46ch; }
+.checked { margin: 14px 0 0; font-size: 15px; color: var(--muted); font-style: italic; }
+
+.big { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 6px 26px; margin: 40px 0 0; padding: 26px 0 22px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.big-n { font-size: clamp(64px, 9vw, 128px); line-height: .9; font-weight: 400; letter-spacing: -.04em; font-variation-settings: "opsz" 72; }
+.big-n.was { color: var(--muted); font-weight: 300; }
+.big-n.was .strike { height: .16em; top: .5em; }
+.big-cap { display: block; font-size: 14.5px; color: var(--muted); letter-spacing: 0; font-weight: 400; font-style: italic; margin-top: 10px; }
+.big-arrow { font-size: clamp(36px, 4vw, 56px); color: var(--rule-strong); padding-bottom: 34px; font-weight: 300; }
+.big-now { color: var(--ink); }
+
+.impact { margin: 34px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.impact h2 { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin-bottom: 10px; }
+.impact .slip { font-size: clamp(20px, 2vw, 25px); line-height: 1.35; padding: 22px 26px 22px; max-width: 640px; margin: 0 8px 0 4px; transform: rotate(-.6deg); }
+.impact .slip .slip-title { margin-bottom: 8px; }
+
+.chart-block { margin-top: 56px; }
+.chart-block h2, .hist h2 { font-size: clamp(26px, 2.6vw, 34px); }
+.chart-block p.sub { margin: 8px 0 0; color: var(--ink-2); font-size: 17px; }
+.chart { position: relative; margin-top: 20px; overflow-x: clip; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .grid line { stroke: #e0d6c4; stroke-width: 1; }
+.chart .zero { stroke: var(--ink); stroke-width: 1; }
+.chart .axis text { font: 12.5px var(--serif); fill: var(--muted); font-feature-settings: "lnum", "tnum"; }
+.chart .step { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.chart .pt { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; }
+.chart .pt.first { fill: var(--sheet); stroke: var(--pencil); }
+.chart .pt.now { fill: var(--ink); }
+.chart .lbl { font: 600 14px var(--serif); fill: var(--ink); font-feature-settings: "lnum"; }
+.chart .lbl.red { fill: var(--pencil); }
+.chart .hit { fill: transparent; cursor: pointer; }
+.chart .hit:focus { outline: none; }
+.chart .hit:focus-visible + .ring, .chart .ring.on { stroke: var(--pencil); stroke-width: 2; fill: none; opacity: 1; }
+.chart .ring { opacity: 0; }
+.tip { position: absolute; pointer-events: none; background: var(--slip); border: 1px solid #d8ccb6; padding: 8px 11px; font-size: 14.5px; line-height: 1.35; box-shadow: 0 10px 18px -12px rgba(70,45,20,.5); transform: translate(-50%, calc(-100% - 14px)); white-space: nowrap; opacity: 0; transition: opacity .12s; }
+.tip.on { opacity: 1; }
+.tip b { font-size: 17px; }
+.tip small { color: var(--muted); display: block; }
+
+.hist { margin-top: 56px; }
+table.readings { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 16.5px; }
+.readings th { text-align: left; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 0 12px 8px 0; border-bottom: 1px solid var(--ink); }
+.readings td { padding: 11px 12px 11px 0; border-bottom: 1px solid #e3d9c7; vertical-align: baseline; }
+.readings td.v { font-size: 20px; font-weight: 600; white-space: nowrap; }
+.readings td.d { white-space: nowrap; color: var(--ink-2); }
+.readings td.c { white-space: nowrap; color: var(--muted); }
+.readings tr.chg td.c { color: var(--pencil); font-weight: 600; }
+.readings tr.same td.v { color: var(--muted); font-weight: 400; }
+.readings tr.now td { background: rgba(255,253,246,.7); }
+.readings sup a { color: var(--pencil); text-decoration: none; font-weight: 600; margin-left: 2px; }
+.readings .rel a { text-decoration-color: var(--rule); }
+.readings .tag { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--pencil); margin-left: 6px; }
+@media (max-width: 640px) {
+  .readings thead { display: none; }
+  .readings tr { display: grid; grid-template-columns: auto 1fr auto; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid #e3d9c7; }
+  .readings td { border: 0; padding: 0; }
+  .readings td.rel { grid-column: 1 / -1; font-size: 15px; }
+  .readings td.c { text-align: right; }
+}
+
+.notes { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--ink); font-size: 14.5px; color: var(--ink-2); columns: 2; column-gap: 40px; }
+.notes h3 { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; column-span: all; margin-bottom: 10px; }
+.notes ol { margin: 0; padding-left: 22px; }
+.notes li { margin: 0 0 8px; break-inside: avoid; }
+.notes li::marker { color: var(--pencil); font-weight: 600; }
+.notes li:target { background: var(--pencil-soft); }
+@media (max-width: 760px) { .notes { columns: 1; } }
+
+/* Infobox */
+.entry-aside { position: sticky; top: 20px; }
+.infobox { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-size: 15.5px; }
+.infobox h2 { font-size: 20px; padding: 12px 0 10px; border-bottom: 1px solid var(--ink); line-height: 1.2; }
+.infobox dl { margin: 0; display: grid; grid-template-columns: auto 1fr; }
+.infobox dt, .infobox dd { padding: 8px 0; border-bottom: 1px solid #e3d9c7; margin: 0; }
+.infobox dt { color: var(--muted); padding-right: 14px; font-size: 14px; }
+.infobox dd { text-align: right; font-weight: 500; }
+.infobox dd:last-of-type, .infobox dt:last-of-type { border-bottom: 0; }
+.infobox .ib-links { padding: 10px 0 12px; border-top: 1px solid var(--ink); font-size: 14.5px; }
+.infobox .ib-links a { display: block; padding: 2px 0; }
+.cta { margin-top: 28px; padding: 22px 22px 24px; background: var(--ink); color: var(--paper); }
+.cta h2 { color: #fff; font-size: 24px; line-height: 1.15; }
+.cta p { margin: 8px 0 16px; font-size: 15.5px; color: #d9d0bf; }
+.cta .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.cta .btn:hover { background: #ef8f86; border-color: #ef8f86; }
+.cta :focus-visible { outline-color: #ef8f86; }
+@media (max-width: 640px) { .big-arrow { display: none; } .big { gap: 18px 26px; } }
+.quick-cta { margin: 22px 0 0; font-size: 17px; }
+.quick-cta a { font-weight: 600; }
+@media (max-width: 1000px) {
+  .entry-grid { grid-template-columns: minmax(0, 1fr); }
+  .entry-aside { position: static; }
+}
+</style>
+</head>
+<body>
+
+<div class="dateline">
+  <div class="wrap">
+    <span><b>Checked 19 Nov 2026</b> against SingStat and MTI releases</span>
+    <span class="hide-s">60 figures · 10 indicators · Q1 2025 to Q2 2026</span>
+    <span>Next GDP release <b>24 Nov 2026, 08:00 SGT</b></span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="index.html" aria-label="Revisionpedia, home">
+      <span class="wordmark-name">Revision<i>pedia</i></span>
+      <span class="wordmark-sub">Every change to Singapore’s official economic figures</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#figures">The figures</a>
+      <a href="index.html#check">Check a sentence</a>
+      <a class="btn" href="/cover-my-briefing/">Cover my briefing</a>
+    </nav>
+  </div>
+</header>
+
+<!--
+  Template note for Hashmeta: everything inside #entry is rendered from the FIGURE object below.
+  As a collection template, FIGURE becomes the entry's fields, e.g. {{title}}, {{answer}}, {{first_value}},
+  {{current_value}}, {{slide_impact}}, {{vintages}} (JSON). No other part of the page is figure-specific.
+-->
+<main class="entry wrap" id="entry">
+  <p class="crumbs"><a href="index.html">Revisionpedia</a><span aria-hidden="true">/</span><a data-f="crumb-ind" href="index.html#figures"></a><span aria-hidden="true">/</span><span data-f="crumb-q"></span></p>
+  <div class="entry-grid">
+    <article>
+      <h1 data-f="title"></h1>
+      <p class="answer" data-f="answer"></p>
+      <p class="checked" data-f="checked"></p>
+
+      <div class="big draw" style="--d:.5s">
+        <div><span class="big-n was num"><span class="strike-wrap" data-f="first-big"></span></span><span class="big-cap" data-f="first-cap"></span></div>
+        <div class="big-arrow" aria-hidden="true">→</div>
+        <div><span class="big-n big-now num" data-f="now-big"></span><span class="big-cap" data-f="now-cap"></span></div>
+      </div>
+
+      <section class="impact" aria-labelledby="h-imp">
+        <h2 id="h-imp">What this means for your slide</h2>
+        <div class="slip"><span class="slip-title">Erratum</span><span data-f="impact"></span></div>
+        <p class="quick-cta">Quoted this figure somewhere? <a data-f="quick-cta" href="/cover-my-briefing/">Cover my briefing →</a></p>
+      </section>
+
+      <section class="chart-block" aria-labelledby="h-chart">
+        <h2 id="h-chart">Every reading, release by release</h2>
+        <p class="sub" data-f="chart-sub"></p>
+        <div class="chart" id="chart"><div class="tip" id="tip" role="status"></div></div>
+      </section>
+
+      <section class="hist" aria-labelledby="h-hist">
+        <h2 id="h-hist">History of readings</h2>
+        <table class="readings">
+          <thead><tr><th scope="col">Published</th><th scope="col">Reading</th><th scope="col">Change</th><th scope="col">Official release</th></tr></thead>
+          <tbody id="readings"></tbody>
+        </table>
+        <div class="notes">
+          <h3>Where each number sits in its release</h3>
+          <ol id="notes"></ol>
+        </div>
+      </section>
+    </article>
+
+    <aside class="entry-aside">
+      <div class="infobox">
+        <h2 data-f="ib-title"></h2>
+        <dl id="ib"></dl>
+        <div class="ib-links" id="ib-links"></div>
+      </div>
+      <div class="cta">
+        <h2>Did you quote this figure?</h2>
+        <p>Recall Press watches the numbers in your published briefings and tells you which sentence changed.</p>
+        <a class="btn" id="cta" href="/cover-my-briefing/">Cover my briefing <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <div class="colophon-grid">
+      <div>
+        <h3>Attribution</h3>
+        <p data-f="attribution"></p>
+      </div>
+      <div>
+        <h3>Sources</h3>
+        <p>Each reading links to the official release it came from. Release documents are distributed by SingStat and MTI under their website terms.</p>
+      </div>
+      <div>
+        <h3>More</h3>
+        <p><a href="/how-corrections-work/">How corrections work</a><br><a href="/sources-and-licences/">Sources and licences</a><br><a href="/cover-my-briefing/?intent=correction">Report a correction</a></p>
+      </div>
+    </div>
+    <div class="end"><span>Revisionpedia <span class="fleuron">❦</span> Built by Recall Press</span><span>Last checked 19 Nov 2026</span></div>
+  </div>
+</footer>
+
+<script src="assets/errata.js"></script>
+<script>
+/* The one data object this page is built from: the real entry from site/collections/revisions.json. */
+const FIGURE = {
+ "slug": "sg-gdp-manufacturing-yoy-2025-q3",
+ "path": "/revisions/sg-gdp-manufacturing-yoy-2025-q3/",
+ "title": "Did Singapore’s manufacturing sector grow in Q3 2025 compared with a year earlier?",
+ "answer": "In Q3 2025, Singapore’s manufacturing sector grew 4.6% from a year earlier, compared with the first archived figure of 0.0% on 14 Oct 2025.",
+ "series_id": "sg-gdp-manufacturing-yoy",
+ "indicator": "Manufacturing GDP · year on year",
+ "category": "Annual growth",
+ "period": "2025-Q3",
+ "unit": "%",
+ "first_value": 0.0,
+ "first_date": "2025-10-14",
+ "first_url": "https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf",
+ "current_value": 4.6,
+ "current_date": "2026-10-14",
+ "current_date_kind": "published",
+ "current_url": "https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf",
+ "last_change_date": "2026-04-14",
+ "net_change": 4.6,
+ "absolute_change": 4.6,
+ "revision_unit": "percentage points",
+ "direction": "up",
+ "ever_revised": true,
+ "threshold": 5,
+ "crossed_sign": true,
+ "crossed_threshold": false,
+ "ever_crossed_sign": true,
+ "ever_crossed_threshold": true,
+ "slide_impact": "A slide describing flat output would give the wrong direction. The current figure shows growth.",
+ "vintages": [
+  {
+   "value": 0.0,
+   "published": "2025-10-14",
+   "release": "Advance GDP estimates — 2025-Q3",
+   "url": "https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf",
+   "accessed": "2026-11-19",
+   "agency": "Ministry of Trade and Industry",
+   "licence": "Official MTI release linked by METI under its website terms",
+   "licence_url": "https://www.meti.gov.sg/terms-of-use/",
+   "locator": "Gross Domestic Product in Chained (2015) Dollars, year-on-year, Manufacturing, column 3Q25*",
+   "date_kind": "published",
+   "change_from_previous": null,
+   "crossed_sign": false,
+   "crossed_threshold": false
+  },
+  {
+   "value": 5.0,
+   "published": "2025-11-21",
+   "release": "Economic Survey of Singapore — 2025-Q3",
+   "url": "https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf",
+   "accessed": "2026-11-19",
+   "agency": "Ministry of Trade and Industry",
+   "licence": "Official release distributed by SingStat under its website terms",
+   "licence_url": "https://www.singstat.gov.sg/terms-of-use",
+   "locator": "Annex B, Real Sectoral Growth Rates, year-on-year, Manufacturing, column 3Q25; sectoral performance narrative",
+   "date_kind": "published",
+   "change_from_previous": 5.0,
+   "crossed_sign": true,
+   "crossed_threshold": true
+  },
+  {
+   "value": 4.9,
+   "published": "2026-01-02",
+   "release": "Advance GDP estimates — 2025-Q4",
+   "url": "https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf",
+   "accessed": "2026-11-19",
+   "agency": "Ministry of Trade and Industry",
+   "licence": "Official release distributed by SingStat under its website terms",
+   "licence_url": "https://www.singstat.gov.sg/terms-of-use",
+   "locator": "Gross Domestic Product in Chained (2015) Dollars, year-on-year, Manufacturing, column 3Q25",
+   "date_kind": "published",
+   "change_from_previous": -0.1,
+   "crossed_sign": false,
+   "crossed_threshold": true
+  },
+  {
+   "value": 5.3,
+   "published": "2026-02-10",
+   "release": "Economic Survey of Singapore — 2025-Q4",
+   "url": "https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf",
+   "accessed": "2026-11-19",
+   "agency": "Ministry of Trade and Industry",
+   "licence": "Official release distributed by SingStat under its website terms",
+   "licence_url": "https://www.singstat.gov.sg/terms-of-use",
+   "locator": "Annex B, Real Sectoral Growth Rates, year-on-year, Manufacturing, column 3Q25",
+   "date_kind": "published",
+   "change_from_previous": 0.4,
+   "crossed_sign": false,
+   "crossed_threshold": true
+  },
+  {
+   "value": 4.6,
+   "published": "2026-04-14",
+   "release": "Advance GDP estimates — 2026-Q1",
+   "url": "https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf",
+   "accessed": "2026-11-19",
+   "agency": "Ministry of Trade and Industry",
+   "licence": "Official release distributed by SingStat under its website terms",
+   "licence_url": "https://www.singstat.gov.sg/terms-of-use",
+   "locator": "Gross Domestic Product in Chained (2015) Dollars, year-on-year, Manufacturing, column 3Q25",
+   "date_kind": "published",
+   "change_from_previous": -0.7,
+   "crossed_sign": false,
+   "crossed_threshold": true
+  },
+  {
+   "value": 4.6,
+   "published": "2026-05-25",
+   "release": "Economic Survey of Singapore — 2026-Q1",
+   "url": "https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf",
+   "accessed": "2026-11-19",
+   "agency": "Ministry of Trade and Industry",
+   "licence": "Official release distributed by SingStat under its website terms",
+   "licence_url": "https://www.singstat.gov.sg/terms-of-use",
+   "locator": "Annex B, Real Sectoral Growth Rates, year-on-year, Manufacturing, column 3Q25",
+   "date_kind": "published",
+   "change_from_previous": 0.0,
+   "crossed_sign": false,
+   "crossed_threshold": false
+  },
+  {
+   "value": 4.6,
+   "published": "2026-07-14",
+   "release": "Advance GDP estimates — 2026-Q2",
+   "url": "https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf",
+   "accessed": "2026-11-19",
+   "agency": "Ministry of Trade and Industry",
+   "licence": "Official release distributed by SingStat under its website terms",
+   "licence_url": "https://www.singstat.gov.sg/terms-of-use",
+   "locator": "Gross Domestic Product in Chained (2015) Dollars, year-on-year, Manufacturing, column 3Q25",
+   "date_kind": "published",
+   "change_from_previous": 0.0,
+   "crossed_sign": false,
+   "crossed_threshold": false
+  },
+  {
+   "value": 4.6,
+   "published": "2026-08-11",
+   "release": "Economic Survey of Singapore — 2026-Q2",
+   "url": "https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf",
+   "accessed": "2026-11-19",
+   "agency": "Ministry of Trade and Industry",
+   "licence": "Official release distributed by SingStat under its website terms",
+   "licence_url": "https://www.singstat.gov.sg/terms-of-use",
+   "locator": "Annex B, Real Sectoral Growth Rates, year-on-year, Manufacturing, column 3Q25",
+   "date_kind": "published",
+   "change_from_previous": 0.0,
+   "crossed_sign": false,
+   "crossed_threshold": false
+  },
+  {
+   "value": 4.6,
+   "published": "2026-10-14",
+   "release": "Advance GDP estimates — 2026-Q3",
+   "url": "https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf",
+   "accessed": "2026-11-19",
+   "agency": "Ministry of Energy, Trade and Industry",
+   "licence": "Official release distributed by SingStat under its website terms",
+   "licence_url": "https://www.singstat.gov.sg/terms-of-use",
+   "locator": "Gross Domestic Product in Chained (2015) Dollars, year-on-year, Manufacturing, column 3Q25",
+   "date_kind": "published",
+   "change_from_previous": 0.0,
+   "crossed_sign": false,
+   "crossed_threshold": false
+  }
+ ],
+ "agency": "Singapore Department of Statistics",
+ "dataset": "Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Year On Year Growth Rate, Quarterly",
+ "dataset_url": "https://data.gov.sg/datasets/d_1506368f0e7928ac18e42f84d1c450a3/view",
+ "licence": "Singapore Open Data Licence v1.0",
+ "licence_url": "https://data.gov.sg/open-data-licence",
+ "accessed": "2026-11-19",
+ "attribution": "Contains information from Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Year On Year Growth Rate, Quarterly (Singapore Department of Statistics), accessed on 19 Nov 2026 from data.gov.sg under the Singapore Open Data Licence v1.0.",
+ "last_checked": "2026-11-19"
+};
+
+(function (F) {
+  const RP = window.RP, $ = s => document.querySelector('[data-f="' + s + '"]');
+  const unit = F.unit === "%" ? "%" : "persons";
+  const fv = v => RP.val(v, unit);
+  const vs = F.vintages;
+  const last = vs[vs.length - 1];
+  const nChanges = RP.changes(vs.map(v => [v.value]));
+  const name = RP.NAMES[F.series_id] || [F.indicator, ""];
+
+  $("crumb-ind").textContent = name[0] + (name[1] ? ", " + name[1] : "");
+  $("crumb-q").textContent = RP.quarter(F.period);
+  $("title").textContent = F.title;
+  $("answer").textContent = RP.plain(F.answer);
+  $("checked").textContent = "Checked " + RP.date(F.last_checked) + " against SingStat and MTI releases.";
+
+  $("first-big").innerHTML = RP.esc(fv(F.first_value)) + RP.strikeSVG();
+  $("first-cap").textContent = "First published, " + RP.date(F.first_date);
+  $("now-big").textContent = fv(F.current_value);
+  $("now-cap").textContent = "Now" + (F.last_change_date ? ", since " + RP.date(F.last_change_date) : "") + ". Confirmed " + RP.date(F.current_date) + ".";
+  $("impact").textContent = RP.plain(F.slide_impact);
+  $("chart-sub").textContent = vs.length + " official readings. The figure changed " + nChanges + (nChanges === 1 ? " time" : " times") + ", then held.";
+  $("ib-title").textContent = name[0] + ", " + RP.quarter(F.period);
+  $("attribution").textContent = F.attribution;
+  $("quick-cta").href = document.getElementById("cta").href = "/cover-my-briefing/?record=" + encodeURIComponent(F.slug) + "&intent=coverage";
+
+  /* Infobox */
+  const rows = [
+    ["Measure", name[1] ? name[1][0].toUpperCase() + name[1].slice(1) : F.indicator],
+    ["Quarter", RP.quarter(F.period)],
+    ["First published", fv(F.first_value) + "<br><small>" + RP.date(F.first_date) + "</small>"],
+    ["Now", fv(F.current_value) + "<br><small>" + RP.date(F.current_date) + "</small>"],
+    ["Net change", RP.delta(F.net_change, unit)],
+    ["Readings", vs.length],
+    ["Times changed", nChanges],
+    ["Turned a headline", (F.crossed_sign || F.crossed_threshold) ? "Yes" : "No"],
+    ["Source", F.agency]
+  ];
+  document.getElementById("ib").innerHTML = rows.map(r => "<dt>" + r[0] + '</dt><dd class="num">' + r[1] + "</dd>").join("");
+  document.getElementById("ib-links").innerHTML =
+    '<a href="' + RP.esc(last.url) + '">Latest release ↗</a><a href="' + RP.esc(F.dataset_url) + '">Current table on data.gov.sg ↗</a><a href="' + RP.esc(F.licence_url) + '">' + RP.esc(F.licence) + " ↗</a>";
+
+  /* History table + footnotes */
+  document.getElementById("readings").innerHTML = vs.map((v, i) => {
+    const ch = v.change_from_previous;
+    const changed = ch !== null && Math.abs(ch) > 1e-9;
+    const cls = i === 0 ? "first" : changed ? "chg" : "same";
+    const tag = i === 0 ? '<span class="tag">First</span>' : i === vs.length - 1 ? '<span class="tag">Latest</span>' : "";
+    return '<tr class="' + cls + (i === vs.length - 1 ? " now" : "") + '">' +
+      '<td class="d num">' + RP.date(v.published) + "</td>" +
+      '<td class="v num">' + fv(v.value) + '<sup><a href="#n' + (i + 1) + '" aria-label="Note ' + (i + 1) + '">' + (i + 1) + "</a></sup>" + tag + "</td>" +
+      '<td class="c num">' + (ch === null ? "–" : changed ? RP.delta(ch, unit) : "no change") + "</td>" +
+      '<td class="rel"><a href="' + RP.esc(v.url) + '">' + RP.esc(RP.rel(v.release)) + "</a></td></tr>";
+  }).join("");
+  document.getElementById("notes").innerHTML = vs.map((v, i) =>
+    '<li id="n' + (i + 1) + '">' + RP.esc(v.agency) + ", " + RP.esc(RP.rel(v.release)) + ". " + RP.esc(v.locator.replace(/\*$/, "")) + ".</li>").join("");
+
+  /* Step chart: one series, value over publication date */
+  const box = document.getElementById("chart");
+  const W = Math.max(340, Math.min(760, box.clientWidth || 760)), H = W < 520 ? 250 : 300, m = { l: 40, r: 50, t: 30, b: 34 };
+  const t0 = Date.parse(vs[0].published), t1 = Date.parse(last.published);
+  const vals = vs.map(v => v.value);
+  let lo = Math.min(0, ...vals), hi = Math.max(...vals);
+  lo = Math.floor(lo) - (lo < 0 ? 1 : 0); hi = Math.ceil(hi + 0.6);
+  const x = t => m.l + (W - m.l - m.r) * (Date.parse(t) - t0) / (t1 - t0);
+  const y = v => m.t + (H - m.t - m.b) * (hi - v) / (hi - lo);
+  const step = hi - lo > 8 ? 2 : 1;
+  let g = '<g class="grid axis">';
+  for (let v = Math.ceil(lo); v <= hi; v += step) g += '<line x1="' + m.l + '" x2="' + (W - m.r + 20) + '" y1="' + y(v) + '" y2="' + y(v) + '"' + (v === 0 ? ' class="zero"' : "") + '/><text x="' + (m.l - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v.toFixed(0) + (unit === "%" ? "%" : "") + "</text>";
+  g += "</g>";
+  // year ticks
+  let ax = '<g class="axis">';
+  [vs[0].published.slice(0, 4), last.published.slice(0, 4)].forEach((yr, k, arr) => { if (k && yr === arr[0]) return; });
+  const years = [...new Set(vs.map(v => v.published.slice(0, 4)))];
+  years.forEach(yr => {
+    const jan = yr + "-01-01";
+    if (Date.parse(jan) > t0 && x(jan) - m.l > 80 && (W - m.r) - x(jan) > 80) ax += '<line x1="' + x(jan) + '" x2="' + x(jan) + '" y1="' + m.t + '" y2="' + (H - m.b) + '" stroke="#e0d6c4" stroke-dasharray="2 3"/><text x="' + (x(jan) + 5) + '" y="' + (H - m.b + 20) + '">' + yr + "</text>";
+  });
+  ax += '<text x="' + m.l + '" y="' + (H - m.b + 20) + '">' + RP.shortDate(vs[0].published) + "</text>";
+  ax += '<text x="' + (W - m.r) + '" y="' + (H - m.b + 20) + '" text-anchor="end">' + RP.shortDate(last.published) + "</text></g>";
+  let d = "M" + x(vs[0].published) + " " + y(vs[0].value);
+  for (let i = 1; i < vs.length; i++) d += " H" + x(vs[i].published) + " V" + y(vs[i].value);
+  d += " H" + (W - m.r + 20);
+  let pts = "";
+  vs.forEach((v, i) => {
+    const cx = x(v.published), cy = y(v.value);
+    const isChange = i === 0 || Math.abs(v.change_from_previous) > 1e-9;
+    pts += '<circle class="pt' + (i === 0 ? " first" : "") + (i === vs.length - 1 ? " now" : "") + '" cx="' + cx + '" cy="' + cy + '" r="' + (isChange ? 5 : 3.5) + '"/>';
+  });
+  // selective direct labels: first, the biggest jump, latest
+  let lab = '<text class="lbl red" x="' + (x(vs[0].published) + 8) + '" y="' + (y(vs[0].value) - 10) + '">' + fv(vs[0].value) + "</text>";
+  let jump = 1; vs.forEach((v, i) => { if (i && Math.abs(v.change_from_previous) > Math.abs(vs[jump].change_from_previous)) jump = i; });
+  const jx = x(vs[jump].published), roomLeft = jx - m.l > 60;
+  if (roomLeft) lab += '<text class="lbl" text-anchor="' + (roomLeft ? "end" : "start") + '" x="' + (roomLeft ? jx - 10 : jx + 8) + '" y="' + (roomLeft ? y(vs[jump].value) + 5 : y(vs[jump].value) + 22) + '">' + fv(vs[jump].value) + "</text>";
+  lab += '<text class="lbl" x="' + (W - m.r + 24) + '" y="' + (y(last.value) + 5) + '">' + fv(last.value) + "</text>";
+  let hits = "";
+  vs.forEach((v, i) => {
+    hits += '<rect class="hit" tabindex="0" data-i="' + i + '" x="' + (x(v.published) - 14) + '" y="' + m.t + '" width="28" height="' + (H - m.t - m.b) + '" aria-label="' + RP.esc(RP.date(v.published) + ": " + fv(v.value) + ", " + v.release) + '"/>' +
+      '<circle class="ring" cx="' + x(v.published) + '" cy="' + y(v.value) + '" r="9"/>';
+  });
+  box.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Step chart of every reading. The table below lists the same numbers.">' + g + ax + '<path class="step" d="' + d + '"/>' + pts + lab + hits + "</svg>");
+  const tip = document.getElementById("tip"), svg = box.querySelector("svg");
+  function show(i, el) {
+    const v = vs[i], r = svg.getBoundingClientRect(), s = r.width / W;
+    tip.innerHTML = "<b class=\"num\">" + fv(v.value) + "</b> <span class=\"num\">" + RP.date(v.published) + "</span><small>" + RP.esc(RP.rel(v.release)) + "</small>";
+    tip.style.left = (x(v.published) * s) + "px"; tip.style.top = (y(v.value) * s) + "px";
+    tip.classList.add("on");
+    svg.querySelectorAll(".ring").forEach((c, k) => c.classList.toggle("on", k === i));
+  }
+  function hide() { tip.classList.remove("on"); svg.querySelectorAll(".ring").forEach(c => c.classList.remove("on")); }
+  svg.querySelectorAll(".hit").forEach(h => {
+    const i = +h.dataset.i;
+    h.addEventListener("mouseenter", () => show(i)); h.addEventListener("focus", () => show(i));
+    h.addEventListener("mouseleave", hide); h.addEventListener("blur", hide);
+  });
+})(FIGURE);
+</script>
+</body>
+</html>

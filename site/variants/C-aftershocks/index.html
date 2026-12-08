@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisionpedia · Singapore's official numbers, after they're published</title>
+<meta name="description" content="Singapore's official economic numbers change after they are published. Revisionpedia shows every change, with the date and official release, and what it means for anything you already wrote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/rp.css">
+<style>
+/* ---------- hero ---------- */
+.hero{padding:clamp(36px,5vw,64px) 0 clamp(56px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(36px,4.2vw,58px);max-width:11em;letter-spacing:-.03em}
+.hero .lede{margin-top:22px}
+.readout{display:flex;gap:0;margin-top:30px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.readout div{flex:1;padding:14px 0}
+.readout div+div{border-left:1px solid var(--rule);padding-left:18px}
+.readout b{display:block;font:500 30px/1 var(--mono);letter-spacing:-.02em;color:var(--ink)}
+.readout b small{font-size:15px;color:var(--ink-3);letter-spacing:0}
+.readout > div > span{display:block;margin-top:8px;font-size:14px;color:var(--ink-2);line-height:1.3}
+.readout .c-flip b{color:var(--flip)}
+.readout .c-chg b{color:var(--changed)}
+
+/* search */
+.look{margin-top:30px;position:relative}
+.look label{display:block;font-weight:500;margin-bottom:10px}
+.field{display:flex;align-items:center;gap:10px;background:#0D0E0F;border:1px solid var(--rule-2);border-radius:var(--r);padding:0 14px;box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+.field:focus-within{border-color:var(--changed)}
+.field svg{width:16px;height:16px;flex:none;color:var(--ink-3)}
+.field input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:400 16px/1 var(--mono);padding:15px 0;outline:none}
+.field input::placeholder{color:#7C7972}
+.field kbd{font:500 11px/1 var(--mono);color:var(--ink-3);border:1px solid var(--rule-2);border-radius:3px;padding:4px 6px}
+.results{position:absolute;z-index:20;left:0;right:0;top:100%;margin:6px 0 0;padding:6px;list-style:none;background:var(--panel-2);border:1px solid var(--rule-2);border-radius:var(--r);box-shadow:0 20px 40px -12px rgba(0,0,0,.8);max-height:320px;overflow:auto}
+.results[hidden]{display:none}
+.results li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:4px;cursor:pointer;font-size:15px}
+.results li span:last-child{font:500 13px/1.4 var(--mono);color:var(--ink-2);white-space:nowrap}
+.results li[aria-selected=true]{background:#2B2F33}
+.results li.none{color:var(--ink-3);cursor:default}
+
+/* hero instrument */
+.inst{padding-bottom:6px}
+.inst .panel-cap .ctr{color:var(--ink-2)}
+#heroChart{width:100%;height:auto;margin-top:4px}
+.broke{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:4px 24px 22px;padding-top:18px;border-top:1px dashed #33383D}
+.broke .label{grid-row:span 2;padding-top:4px;width:9.5em}
+.quote{font-size:clamp(19px,1.9vw,24px);font-weight:500;letter-spacing:-.01em}
+.quote span{background:linear-gradient(var(--flip),var(--flip)) no-repeat 0 60%/0% 2.5px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .6s cubic-bezier(.6,.1,.2,1),color .4s}
+.quote.struck span{color:var(--ink-3);background-size:100% 2.5px}
+.fix{font-size:15px;color:var(--ink-2);opacity:0;transform:translateY(4px);transition:opacity .4s .2s,transform .4s .2s}
+.fix.on{opacity:1;transform:none}
+.fix b{color:var(--ink);font-weight:600}
+.fix a{color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){.quote span,.fix{transition:none}}
+@media (max-width:980px){.hero .wrap{display:flex;flex-direction:column;gap:0}.hero .wrap > div{display:contents}.hero h1{max-width:12em;order:1}.hero .lede{order:2}.look{order:3;margin-top:24px}.hero .inst{order:4;margin-top:22px!important}.readout{order:5}}
+@media (max-width:520px){.inst .panel-cap .ctr{display:none}}
+@media (max-width:520px){.broke{grid-template-columns:1fr;margin:4px 16px 18px}.broke .label{grid-row:auto;width:auto}.inst .panel-cap{padding:14px 16px 0}.readout b{font-size:24px}.readout div+div{padding-left:12px}}
+
+/* ---------- seismic map ---------- */
+.map{padding:22px 24px 26px}
+.dial{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 28px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.dial .q{font-size:15px;color:var(--ink-2)}
+.dial output{display:block;font:500 clamp(26px,3vw,38px)/1.05 var(--mono);letter-spacing:-.03em;margin-top:6px;color:var(--ink)}
+.dial .rel{font:500 12px/1.4 var(--mono);color:var(--ink-3);margin-top:6px;min-height:1.4em}
+.knobs{display:flex;gap:8px}
+.knob{width:42px;height:42px;border-radius:50%;border:1px solid var(--rule-2);background:radial-gradient(circle at 40% 30%,#30353A,#1A1D20);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 10px -4px #000}
+.knob:hover{border-color:var(--ink-3)}
+.knob svg{width:14px;height:14px}
+.track{grid-column:1/-1;position:relative;padding:8px 0 22px}
+.track input{width:100%;margin:0;-webkit-appearance:none;appearance:none;background:transparent;height:28px;position:relative;z-index:2;cursor:pointer}
+.track input::-webkit-slider-runnable-track{height:2px;background:var(--rule-2)}
+.track input::-moz-range-track{height:2px;background:var(--rule-2)}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:26px;margin-top:-12px;border-radius:3px;background:var(--ink);border:0;box-shadow:0 0 0 4px rgba(236,232,221,.08),0 2px 6px #000}
+.track input::-moz-range-thumb{width:14px;height:26px;border-radius:3px;background:var(--ink);border:0}
+.track input:focus-visible{outline:none}
+.track input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--focus)}
+.track input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--focus)}
+.ticks{position:absolute;left:7px;right:7px;top:28px;height:20px;pointer-events:none}
+.ticks i{position:absolute;top:0;width:1px;height:7px;background:var(--ink-3)}
+.ticks i.yr{height:12px;background:var(--ink-2)}
+.ticks span{position:absolute;top:14px;font:500 10.5px/1 var(--mono);color:var(--ink-3);transform:translateX(-50%);letter-spacing:.06em}
+.meters{display:flex;flex-wrap:wrap;gap:6px 26px;padding:16px 0 18px;font-size:14px;color:var(--ink-2)}
+.meters b{font:500 15px/1 var(--mono);color:var(--ink)}
+.meters .c-chg b{color:var(--changed)} .meters .c-flip b{color:var(--flip)}
+
+.mapbody{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.sgrid{display:grid;grid-template-columns:150px repeat(6,minmax(0,1fr));gap:3px;font-size:14px}
+.sgrid .colh{font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--ink-3);text-align:center;padding:4px 0 8px}
+.sgrid .rowh{display:flex;flex-direction:column;justify-content:center;padding-right:8px;line-height:1.15}
+.sgrid .rowh b{font-weight:500;font-size:14px}
+.sgrid .rowh span{font-size:12px;color:var(--ink-3)}
+.sgrid .rowh .s{display:none}
+.sgrid [role=row]{display:contents}
+.cell{position:relative;height:62px;border-radius:3px;background:#16181A;border:1px solid #23272A;padding:6px 7px 0;cursor:pointer;overflow:hidden;outline:none;transition:background-color .35s}
+.cell::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--changed),rgba(242,179,61,.25) 75%);opacity:calc(var(--heat,0) * 1.3);transition:opacity .35s}
+.cell .v{position:relative;font:500 13px/1 var(--mono);letter-spacing:-.02em;color:var(--ink)}
+.cell svg{position:absolute;left:0;right:0;bottom:6px;width:100%;height:28px}
+.cell svg path{fill:none;stroke:var(--ink);stroke-width:1.4;vector-effect:non-scaling-stroke;opacity:.75}
+.cell svg line{stroke:var(--changed);stroke-width:2;vector-effect:non-scaling-stroke}
+.cell svg line.flip{stroke:var(--flip)}
+.cell .notch{position:absolute;right:0;top:0;width:0;height:0;border-style:solid;border-width:0 14px 14px 0;border-color:transparent var(--flip) transparent transparent;opacity:0;transition:opacity .25s}
+.cell.flipped .notch{opacity:1}
+.cell.empty{background:repeating-linear-gradient(135deg,#141517 0 5px,#1A1C1E 5px 6px);border-style:dashed;cursor:default}
+.cell.empty .v{color:#6F6C66;font-size:11px}
+.cell:hover{border-color:var(--ink-3)}
+.cell[aria-selected=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.cell:focus-visible{box-shadow:0 0 0 2px var(--focus);border-color:var(--focus)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:16px;font-size:13px;color:var(--ink-2)}
+.legend .ramp{display:flex;gap:2px;align-items:center}
+.legend .ramp i{width:18px;height:12px;border-radius:2px;background:#16181A;position:relative;overflow:hidden;border:1px solid #23272A}
+.legend .ramp i::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--changed),rgba(242,179,61,.25) 75%);opacity:calc(var(--heat) * 1.3)}
+.legend .sw-n{width:0;height:0;border-style:solid;border-width:0 12px 12px 0;border-color:transparent var(--flip) transparent transparent;display:inline-block;vertical-align:-1px;margin-right:6px}
+.legend small{font:500 11px/1 var(--mono);color:var(--ink-3)}
+
+.detail{position:sticky;top:76px;background:#141618;border:1px solid var(--rule);border-radius:8px;padding:18px 18px 16px;min-height:300px}
+.detail .label{margin-bottom:10px}
+.detail h3{font-size:18px}
+.detail .now{display:flex;align-items:baseline;gap:12px;margin-top:12px}
+.detail .now b{font:500 34px/1 var(--mono);letter-spacing:-.03em}
+.detail .now span{font:500 13px/1.3 var(--mono);color:var(--ink-3)}
+.detail svg{width:100%;height:auto;margin:10px 0 6px}
+.detail .ln{font-size:14px;color:var(--ink-2);margin-top:6px;line-height:1.4}
+.detail .ln.f{color:var(--flip)}
+.detail a.open{display:inline-flex;gap:8px;margin-top:14px;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid var(--changed);padding-bottom:2px}
+.keys{margin-top:14px;font-size:12.5px;color:var(--ink-3)}
+.keys kbd{font:500 11px/1 var(--mono);border:1px solid var(--rule-2);border-radius:3px;padding:2px 5px;color:var(--ink-2)}
+.next{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:22px;font-size:14.5px;color:var(--ink-2)}
+.next .label{color:var(--ink-2)}
+@media (max-width:1060px){.mapbody{grid-template-columns:1fr}.detail{position:relative;top:0;min-height:0}}
+@media (max-width:640px){
+  .map{padding:16px 12px 18px}
+  .sgrid{grid-template-columns:76px repeat(6,minmax(0,1fr));gap:2px}
+  .sgrid .rowh b{font-size:12px}.sgrid .rowh span{display:none}
+  .sgrid .rowh .l{display:none}.sgrid .rowh .s{display:block;font-size:11.5px;font-weight:500;color:var(--ink)}
+  .cell{height:52px;padding:4px 3px 0}.cell .v{font-size:10.5px;letter-spacing:-.04em}
+  .cell svg{height:22px;bottom:4px}
+  .sgrid .colh{font-size:9.5px;letter-spacing:0}
+  .dial{grid-template-columns:1fr}
+  .knobs{order:3}
+}
+
+/* ---------- ten aftershocks ---------- */
+.log{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.log li{border-bottom:1px solid var(--rule)}
+.log a{display:grid;grid-template-columns:44px minmax(0,1.25fr) minmax(0,1fr) 210px 20px;gap:24px;align-items:center;padding:20px 4px;text-decoration:none}
+.log a:hover{background:#16181A}
+.log .n{font:500 12px/1 var(--mono);color:var(--ink-3)}
+.log h3{font-size:17px}
+.log h3 span{color:var(--ink-3);font-weight:400}
+.log p{font-size:14px;color:var(--ink-2);margin-top:4px;line-height:1.4}
+.log svg{width:100%;height:56px}
+.log .fn{font:500 15px/1.3 var(--mono);text-align:right;white-space:nowrap}
+.log .fn s{color:var(--ink-3);text-decoration-color:var(--flip);text-decoration-thickness:1.5px}
+.log .fn .ar{color:var(--ink-3);margin:0 6px}
+.log .chev{color:var(--ink-3);font-family:var(--mono)}
+.log .flipmark{display:inline-block;margin-left:8px;font:500 10.5px/1 var(--mono);letter-spacing:.08em;color:var(--flip);border:1px solid rgba(255,77,94,.5);border-radius:3px;padding:3px 5px;vertical-align:2px;text-transform:uppercase}
+@media (max-width:900px){.log a{grid-template-columns:32px minmax(0,1fr) auto;gap:6px 14px}.log svg{grid-column:2/-1;grid-row:2;height:48px}.log .fn{grid-column:3;grid-row:1}.log .chev{display:none}}
+@media (max-width:520px){.log a{grid-template-columns:26px minmax(0,1fr)}.log .fn{grid-column:2;grid-row:2;text-align:left}.log svg{grid-row:3}}
+
+/* ---------- measures ---------- */
+.meas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:1px solid var(--rule)}
+.meas > div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule)}
+.meas h3{font-size:17px}
+.meas h3 span{display:block;font-size:13.5px;color:var(--ink-3);font-weight:400;margin-top:2px}
+.meas .stat{font-size:13px;color:var(--ink-2);grid-column:1/-1}
+.chips{display:flex;gap:4px}
+.chips a{position:relative;font:500 11px/1 var(--mono);text-decoration:none;color:var(--ink-2);border:1px solid var(--rule-2);border-radius:3px;padding:7px 6px;min-width:44px;text-align:center}
+.chips a.chg{border-color:rgba(242,179,61,.55);color:var(--ink)}
+.chips a.flp::after{content:"";position:absolute;right:-1px;top:-1px;border-style:solid;border-width:0 8px 8px 0;border-color:transparent var(--flip) transparent transparent}
+.chips a:hover{background:#1E2124}
+@media (max-width:900px){.meas{grid-template-columns:1fr}}
+@media (max-width:520px){.meas > div{grid-template-columns:1fr}.chips a{min-width:0;flex:1;padding:8px 2px;font-size:10px}}
+
+/* ---------- recall press ---------- */
+.watch .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}
+.watch .lede{margin-top:18px}
+.watch .btn{margin-top:30px}
+.watch .fine{margin-top:14px;font-size:13.5px;color:var(--ink-3)}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.chain div{padding:16px 16px 18px;position:relative;background:#16181A}
+.chain div+div{border-left:1px solid var(--rule)}
+.chain div+div::before{content:"";position:absolute;left:-5px;top:24px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--ink-3)}
+.chain .label{margin-bottom:8px}
+.chain p{font-size:15px;line-height:1.35}
+.slide{margin-top:16px;background:#ECE8DD;color:#1B1C1D;border-radius:8px;padding:22px 24px 20px;box-shadow:0 30px 50px -28px #000;position:relative}
+.slide .label{color:#6A665D}
+.slide .s1{margin-top:10px;font-size:clamp(19px,2vw,24px);font-weight:600;letter-spacing:-.015em;text-decoration:line-through;text-decoration-color:#D8283B;text-decoration-thickness:2.5px;color:#6A665D}
+.slide .s2{margin-top:8px;font-size:clamp(19px,2vw,24px);font-weight:600;letter-spacing:-.015em}
+.slide .src{margin-top:12px;font:500 12px/1.4 var(--mono);color:#5B574F}
+.slide .src a{color:#1B1C1D}
+.slide .pin{position:absolute;right:18px;top:18px;font:500 10.5px/1 var(--mono);letter-spacing:.08em;color:#fff;background:#D8283B;border-radius:3px;padding:5px 7px;text-transform:uppercase}
+@media (max-width:900px){.watch .wrap{grid-template-columns:1fr}}
+@media (max-width:560px){.chain{grid-template-columns:1fr}.chain div+div{border-left:0;border-top:1px solid var(--rule)}.chain div+div::before{left:22px;top:-5px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Revisionpedia home">
+      <svg viewBox="0 0 30 18" aria-hidden="true"><path d="M1 12H9.5" stroke="#ECE8DD" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M9.5 12V3" stroke="#FF4D5E" stroke-width="2.4" stroke-linecap="round"/><path d="M9.5 3H17V6H21V6.6H29" stroke="#ECE8DD" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Revisionpedia
+    </a>
+    <p class="status"><i class="led" aria-hidden="true"></i><span>Checked <b>19 Nov 2026</b></span><span class="long">· Next GDP release <b>24 Nov, 08:00 SGT</b></span></p>
+    <a class="btn sig" href="/cover-my-briefing/">Cover my briefing</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Singapore’s official numbers change after they’re published.</h1>
+      <p class="lede">Revisionpedia shows every change, and <strong>what it means for anything you already wrote.</strong></p>
+      <div class="readout" id="heroReadout">
+        <div class="c-chg"><b><span data-n="changed">57</span><small> / 60</small></b><span>recent figures have been revised since release</span></div>
+        <div class="c-flip"><b data-n="flipped">18</b><span>now point to a different headline</span></div>
+      </div>
+      <form class="look" role="search" id="look" autocomplete="off">
+        <label for="q">Did the number in your slide change?</label>
+        <div class="field">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="qres" aria-autocomplete="list" placeholder="manufacturing Q3 2025">
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+        <ul class="results" id="qres" role="listbox" hidden></ul>
+      </form>
+    </div>
+
+    <figure class="panel inst" style="margin:0" aria-labelledby="heroCap">
+      <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+      <figcaption class="panel-cap"><span id="heroCap">Manufacturing growth, year on year · Q3 2025</span><span class="ctr" id="heroCtr" aria-hidden="true">Reading 9 / 9</span></figcaption>
+      <svg id="heroChart" class="chart" role="img" aria-label="Manufacturing growth for Q3 2025, year on year, as officially published: 0.0% on 14 Oct 2025, 5.0% on 21 Nov 2025, 4.9% on 2 Jan 2026, 5.3% on 10 Feb 2026, then 4.6% from 14 Apr 2026 to now."></svg>
+      <div class="broke">
+        <span class="label">Written<br>14 Oct 2025</span>
+        <p class="quote" id="heroQuote"><span>“Manufacturing output stalled in Q3 2025.”</span></p>
+        <p class="fix" id="heroFix">Wrong since <b>21 Nov 2025</b>: revised to 5.0%. Now <b>4.6%</b>. <a href="figure.html">See every reading</a></p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== SEISMIC MAP ===== -->
+<section class="sec" id="map" aria-labelledby="mapH">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="chan">All 60 figures</p><h2 id="mapH">Every figure since Q1 2025, still moving.</h2></div>
+      <p>Each cell is one official number. Brighter means it has been revised further from what was first published; a red corner means the headline flipped.</p>
+    </div>
+
+    <div class="panel map">
+      <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+      <div class="dial">
+        <div>
+          <label class="q" for="when">What did the official numbers say on</label>
+          <output id="whenOut" for="when" aria-live="polite">19 Nov 2026</output>
+          <div class="rel" id="whenRel"></div>
+        </div>
+        <div class="knobs">
+          <button class="knob" type="button" id="prev" aria-label="Previous release date"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="knob" type="button" id="playBtn" aria-label="Replay every release from the start"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z" fill="currentColor"/></svg></button>
+          <button class="knob" type="button" id="next" aria-label="Next release date"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="track">
+          <input type="range" id="when" min="0" max="16" step="1" value="16" aria-describedby="whenRel">
+          <div class="ticks" id="ticks" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="meters" aria-live="polite" id="meters"></div>
+      <div class="mapbody">
+        <div>
+          <div class="sgrid" role="grid" aria-label="60 official figures: rows are measures, columns are quarters" id="sgrid"></div>
+          <div class="legend">
+            <span>Revised from first reading</span>
+            <span class="ramp" aria-hidden="true"><i style="--heat:0"></i><i style="--heat:.08"></i><i style="--heat:.15"></i><i style="--heat:.24"></i><i style="--heat:.34"></i><i style="--heat:.46"></i></span>
+            <small>0 · 0.2 · 0.5 · 1.0 · 2.5+ pts &nbsp;/ jobs: 300 · 1,000 · 2,000 · 4,000+</small>
+            <span><i class="sw-n" aria-hidden="true"></i>Headline flipped</span>
+          </div>
+        </div>
+        <aside class="detail" id="detail" aria-live="polite"></aside>
+      </div>
+      <p class="next"><span class="label">Next reading</span> GDP, 3Q 2026 · 24 Nov 2026, 08:00 SGT. Eight of these ten rows can move that morning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEN AFTERSHOCKS ===== -->
+<section class="sec" id="notable" aria-labelledby="notH">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="chan">Ten that changed a briefing</p><h2 id="notH">The biggest aftershocks so far.</h2></div>
+      <p>Picked for reversals and moves big enough to change a headline. Each line says what it does to a sentence written at the time.</p>
+    </div>
+    <ol class="log" id="log"></ol>
+  </div>
+</section>
+
+<!-- ===== BROWSE ===== -->
+<section class="sec" id="measures" aria-labelledby="measH">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="chan">Browse</p><h2 id="measH">Find the number you quoted.</h2></div>
+      <p>Ten measures, six quarters each. Amber edges have been revised; a red corner means the headline flipped.</p>
+    </div>
+    <div class="meas" id="meas"></div>
+  </div>
+</section>
+
+<!-- ===== RECALL PRESS ===== -->
+<section class="sec watch" id="watch" aria-labelledby="watchH">
+  <div class="wrap">
+    <div>
+      <p class="chan">Recall Press</p>
+      <h2 id="watchH">Put your briefing on watch.</h2>
+      <p class="lede">Send us a deck or briefing you’ve already published. When a number in it is revised, we point to the exact sentence and hand back a sourced fix.</p>
+      <a class="btn sig" href="/cover-my-briefing/">Cover my briefing <span class="arr" aria-hidden="true">→</span></a>
+      <p class="fine">Revisionpedia stays free. Recall Press is the service that watches your documents.</p>
+    </div>
+    <div>
+      <div class="chain">
+        <div><p class="label">01 · In</p><p>Your published deck, report or briefing.</p></div>
+        <div><p class="label">02 · Watch</p><p>Every official number in it, at every release.</p></div>
+        <div><p class="label">03 · Flag</p><p>The sentence that broke, and the fix with its source.</p></div>
+      </div>
+      <div class="slide" aria-label="Example of a flagged sentence">
+        <span class="pin">Revised</span>
+        <p class="label">Slide 4 · written 14 Oct 2025</p>
+        <p class="s1">Manufacturing output stalled in Q3 2025.</p>
+        <p class="s2">Manufacturing grew 4.6% year on year in Q3 2025.</p>
+        <p class="src">Source: <a href="https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf">Advance GDP estimates, 14 Oct 2026</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="sources">
+  <div class="wrap">
+    <div>
+      <h3>Where the numbers come from</h3>
+      <p>Every reading links to the official release it appeared in: SingStat tables via <a href="https://data.gov.sg">data.gov.sg</a> (Singapore Open Data Licence), the MTI Economic Survey and advance GDP estimates, and MOM labour market releases.</p>
+      <p>Checked 19 Nov 2026 against SingStat, MTI and MOM releases.</p>
+    </div>
+    <div>
+      <h3>Revisionpedia</h3>
+      <p><a href="figure.html">Example: manufacturing, Q3 2025</a></p>
+      <p><a href="#map">All 60 figures</a></p>
+      <p><a href="/how-corrections-work/">How corrections work</a></p>
+      <p><a href="/sources-and-licences/">Sources and licences</a></p>
+    </div>
+    <div>
+      <h3>Recall Press</h3>
+      <p>Revisionpedia is built by Recall Press.</p>
+      <p><a href="/cover-my-briefing/">Cover my briefing</a></p>
+      <p><a href="/about/">About</a></p>
+    </div>
+  </div>
+  <div class="wrap serial"><span>RP · 60 FIGURES · <span id="nReadings">397</span> OFFICIAL READINGS</span><span>SGT · UTC+8</span></div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/rp.js"></script>
+<script>
+(function(){
+const D = window.RP_DATA, R = window.RP;
+const GOLD = R.bySlug("sg-gdp-manufacturing-yoy-2025-q3");
+
+/* ---------- headline counts, computed (they must agree with revision-highlights.md: 57 and 18) ---------- */
+document.querySelector('[data-n=changed]').textContent = D.filter(e=>e.changed).length;
+document.querySelector('[data-n=flipped]').textContent = D.filter(e=>e.cs||e.ct).length;
+document.getElementById('nReadings').textContent = D.reduce((n,e)=>n+e.v.length,0);
+
+/* ---------- hero trace ---------- */
+const heroSvg=document.getElementById('heroChart'), quote=document.getElementById('heroQuote'), fix=document.getElementById('heroFix'), ctr=document.getElementById('heroCtr');
+let heroPlayed=false;
+function drawHero(animate){
+  const W=Math.max(300,heroSvg.parentNode.clientWidth), small=W<560;
+  const H=Math.round(Math.min(380,Math.max(small?205:250,W*.48)));
+  const T=R.trace(heroSvg,GOLD,{W,H,m:{l:small?40:52,r:small?16:26,t:26,b:34},x0:"2025-09-20",x1:"2026-12-05",end:R.CHECKED,y0:-1.2,y1:6.4,labels:true});
+  // "flat" note on the zero line, and the now marker
+  const z=R.el("text",{x:T.X("2025-09-24"),y:T.Y(0)+16},T.g.axes); z.textContent="FLAT";
+  const nx=T.X(R.CHECKED); R.el("line",{x1:nx,x2:nx,y1:T.m.t-8,y2:T.H-T.m.b,class:"nowline"},T.g.axes);
+  const nt=R.el("text",{x:nx-5,y:T.m.t-12,"text-anchor":"end"},T.g.axes); nt.textContent="NOW";
+  const total=T.pts.length;
+  const onFrame=x=>{ let n=0; T.pts.forEach(p=>{ if(p.x<=x+.5) n++; }); ctr.textContent="Reading "+Math.max(1,n)+" / "+total; };
+  const onPass=(j)=>{ if(j.i===1){ quote.classList.add('struck'); fix.classList.add('on'); } };
+  if(animate){ quote.classList.remove('struck'); fix.classList.remove('on'); }
+  if(animate==='hold'){ T.g.clipRect.setAttribute('width',T.m.l); ctr.textContent='Reading 1 / '+total; return; }
+  R.play(T,heroSvg,{duration:3000,instant:animate!==true,onFrame,onPass});
+}
+drawHero(R.reduced()?false:'hold');
+// play once when the instrument is on screen
+const io=new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting && !heroPlayed){ heroPlayed=true; setTimeout(()=>drawHero(true),250); io.disconnect(); } }); },{threshold:.4});
+io.observe(heroSvg);
+let rz; let lastW=window.innerWidth;
+window.addEventListener('resize',()=>{ if(window.innerWidth===lastW) return; lastW=window.innerWidth; clearTimeout(rz); rz=setTimeout(()=>{ drawHero(false); renderDetail(); drawLog(); },120); });
+
+/* ---------- lookup ---------- */
+const ALIAS={ "sg-employment-change":"jobs employment employed workers labour labor", "sg-unemployment":"unemployment jobless labour labor", "sg-gdp-overall-yoy":"gdp economy growth overall annual year", "sg-gdp-overall-qoq":"gdp economy growth overall quarterly quarter", "sg-gdp-manufacturing-yoy":"manufacturing factory output gdp annual year", "sg-gdp-manufacturing-qoq":"manufacturing factory output gdp quarterly quarter", "sg-gdp-services-yoy":"services gdp annual year", "sg-gdp-services-qoq":"services gdp quarterly quarter", "sg-gdp-construction-yoy":"construction building gdp annual year", "sg-gdp-construction-qoq":"construction building gdp quarterly quarter" };
+const idx=D.map(e=>({e,hay:(R.name(e)+" "+R.q(e.period)+" "+e.period.replace("-"," ")+" "+R.qShort(e.period)+" "+ALIAS[e.sid]).toLowerCase()}));
+const qi=document.getElementById('q'), qres=document.getElementById('qres'); let hits=[], sel=-1;
+function search(){
+  const toks=qi.value.toLowerCase().replace(/[’']/g," ").split(/\s+/).filter(Boolean).map(t=>t.replace(/^q([1-4])$/,"q$1").replace(/^(20)?(2[56])$/,"20$2"));
+  if(!toks.length){ close(); return; }
+  hits=idx.filter(x=>toks.every(t=>x.hay.includes(t))).slice(0,8).map(x=>x.e); sel=hits.length?0:-1;
+  qres.innerHTML = hits.length ? hits.map((e,i)=>`<li role="option" id="opt${i}" aria-selected="${i===sel}" data-s="${e.slug}"><span>${R.name(e)} · ${R.q(e.period)}</span><span>${R.fmt(e.first,e.unit)} → ${R.fmt(e.now,e.unit)}</span></li>`).join("") : `<li class="none" role="option" aria-disabled="true">No match. Try “services Q1 2026” or “jobs”.</li>`;
+  qres.hidden=false; qi.setAttribute('aria-expanded','true'); mark();
+}
+function mark(){ [...qres.children].forEach((li,i)=>li.setAttribute('aria-selected',i===sel)); if(sel>=0) qi.setAttribute('aria-activedescendant','opt'+sel); else qi.removeAttribute('aria-activedescendant'); }
+function close(){ qres.hidden=true; qi.setAttribute('aria-expanded','false'); qi.removeAttribute('aria-activedescendant'); }
+qi.addEventListener('input',search);
+qi.addEventListener('keydown',ev=>{
+  if(ev.key==="ArrowDown"&&hits.length){ ev.preventDefault(); sel=(sel+1)%hits.length; mark(); }
+  else if(ev.key==="ArrowUp"&&hits.length){ ev.preventDefault(); sel=(sel-1+hits.length)%hits.length; mark(); }
+  else if(ev.key==="Escape"){ close(); }
+});
+qres.addEventListener('mousedown',ev=>{ const li=ev.target.closest('li[data-s]'); if(li){ location.href=R.figureHref(li.dataset.s); } });
+qi.addEventListener('blur',()=>setTimeout(close,150));
+document.getElementById('look').addEventListener('submit',ev=>{ ev.preventDefault(); if(sel>=0&&hits[sel]) location.href=R.figureHref(hits[sel].slug); });
+document.addEventListener('keydown',ev=>{ if(ev.key==="/" && document.activeElement.tagName!=="INPUT"){ ev.preventDefault(); qi.focus(); } });
+
+/* ---------- seismic map ---------- */
+const DATES=[...new Set(D.flatMap(e=>e.v.map(r=>r[1])))].sort();
+const RELS={}; D.forEach(e=>e.v.forEach(r=>{ (RELS[r[1]]=RELS[r[1]]||new Set()).add(r[2]); }));
+const grid=document.getElementById('sgrid'), slider=document.getElementById('when');
+slider.max=DATES.length-1; slider.value=DATES.length-1;
+let date=DATES[DATES.length-1], focusR=2, focusC=2; // start on the golden example
+const cells=[];
+const T0=R.d2t(DATES[0]), T1=R.d2t(R.CHECKED);
+
+function heat(e,v){
+  const d=Math.abs(v-e.first); if(d<1e-9) return 0;
+  const b = e.unit==="persons" ? [300,1000,2000,4000] : [0.2,0.5,1.0,2.5];
+  const lv=[.08,.15,.24,.34,.46]; let i=0; while(i<b.length && d>b[i]+1e-9) i++; return lv[i];
+}
+function miniPath(e,end){
+  const k=R.asOf(e,end); if(k<0) return {d:"",j:[]};
+  const vals=e.v.map(r=>r[0]); let lo=Math.min(...vals), hi=Math.max(...vals); if(hi-lo<1e-9){ lo-=1; hi+=1; } const pad=(hi-lo)*.15; lo-=pad; hi+=pad;
+  const x=d=>((R.d2t(d)-T0)/(T1-T0)*100), y=v=>(hi-v)/(hi-lo)*32;
+  let d="", j=[];
+  for(let i=0;i<=k;i++){ const xi=x(e.v[i][1]), yi=y(e.v[i][0]), xn=i<k?x(e.v[i+1][1]):x(end);
+    d+=(i?"L":"M")+xi.toFixed(2)+" "+yi.toFixed(2)+"H"+xn.toFixed(2);
+    if(i&&e.v[i][0]!==e.v[i-1][0]) j.push({x:xi,a:y(e.v[i-1][0]),b:yi,flip:R.differs(e,e.v[i-1][0])!==R.differs(e,e.v[i][0])}); }
+  return {d,j};
+}
+// header row
+grid.insertAdjacentHTML('beforeend',`<div role="row"><div role="columnheader" class="colh"><span class="sr">Measure</span></div>${R.QUARTERS.map(p=>`<div role="columnheader" class="colh">${R.qShort(p).toUpperCase()}</div>`).join("")}</div>`);
+R.MEASURES.forEach((m,r)=>{
+  const row=document.createElement('div'); row.setAttribute('role','row');
+  row.innerHTML=`<div role="rowheader" class="rowh"><b class="l">${m[1]}</b><span>${m[2]}</span><b class="s">${m[3]}</b></div>`;
+  cells[r]=[];
+  R.QUARTERS.forEach((p,c)=>{
+    const e=D.find(x=>x.sid===m[0]&&x.period===p);
+    const cell=document.createElement('div'); cell.className='cell'; cell.setAttribute('role','gridcell'); cell.tabIndex=-1;
+    cell.innerHTML=`<span class="v"></span><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"></svg><i class="notch" aria-hidden="true"></i>`;
+    cell.addEventListener('mouseenter',()=>{ focusR=r; focusC=c; renderDetail(); select(); });
+    cell.addEventListener('click',()=>{ if(!cell.classList.contains('empty')) location.href=R.figureHref(e.slug); });
+    cell.addEventListener('focus',()=>{ focusR=r; focusC=c; renderDetail(); select(); });
+    row.appendChild(cell); cells[r][c]={cell,e};
+  });
+  grid.appendChild(row);
+});
+cells[focusR][focusC].cell.tabIndex=0;
+grid.addEventListener('keydown',ev=>{
+  let r=focusR,c=focusC;
+  switch(ev.key){
+    case "ArrowRight": c=Math.min(5,c+1); break; case "ArrowLeft": c=Math.max(0,c-1); break;
+    case "ArrowDown": r=Math.min(9,r+1); break; case "ArrowUp": r=Math.max(0,r-1); break;
+    case "Home": c=0; if(ev.ctrlKey) r=0; break; case "End": c=5; if(ev.ctrlKey) r=9; break;
+    case "Enter": case " ": { const x=cells[r][c]; if(!x.cell.classList.contains('empty')) location.href=R.figureHref(x.e.slug); ev.preventDefault(); return; }
+    default: return;
+  }
+  ev.preventDefault(); move(r,c);
+});
+function move(r,c){ cells[focusR][focusC].cell.tabIndex=-1; focusR=r; focusC=c; const x=cells[r][c].cell; x.tabIndex=0; x.focus(); }
+function select(){ cells.forEach((row,r)=>row.forEach((x,c)=>x.cell.setAttribute('aria-selected',r===focusR&&c===focusC))); }
+
+function renderGrid(){
+  let pub=0,chg=0,flp=0;
+  cells.forEach(row=>row.forEach(({cell,e})=>{
+    const k=R.asOf(e,date), m=R.M[e.sid];
+    const vEl=cell.querySelector('.v'), svg=cell.querySelector('svg');
+    if(k<0){ cell.classList.add('empty'); cell.classList.remove('flipped'); cell.style.setProperty('--heat',0); vEl.textContent="not out"; svg.innerHTML="";
+      cell.setAttribute('aria-label',`${m.name}, ${m.kind}, ${R.q(e.period)}: not yet published on ${R.dateLong(date)}`); return; }
+    cell.classList.remove('empty'); pub++;
+    const v=e.v[k][0], fl=R.differs(e,v), h=heat(e,v); if(h>0) chg++; if(fl) flp++;
+    cell.style.setProperty('--heat',h); cell.classList.toggle('flipped',fl);
+    vEl.textContent=R.fmtShort(v,e.unit);
+    const mp=miniPath(e,date);
+    svg.innerHTML=`<path d="${mp.d}"/>`+mp.j.map(j=>`<line x1="${j.x}" x2="${j.x}" y1="${j.a}" y2="${j.b}" class="${j.flip?'flip':''}"/>`).join("");
+    cell.setAttribute('aria-label',`${m.name}, ${m.kind}, ${R.q(e.period)}: ${R.fmt(v,e.unit)}, first published ${R.fmt(e.first,e.unit)}.${h>0?' Revised.':''}${fl?' Headline flipped.':''}`);
+  }));
+  document.getElementById('meters').innerHTML=`<span><b>${pub}</b> of 60 published</span><span class="c-chg"><b>${chg}</b> revised from their first reading</span><span class="c-flip"><b>${flp}</b> headline flipped</span>`;
+}
+function renderDetail(){
+  const {e}=cells[focusR][focusC], m=R.M[e.sid], k=R.asOf(e,date), box=document.getElementById('detail');
+  const head=`<p class="label">${m.name} · ${m.kind} · ${R.q(e.period)}</p>`;
+  if(k<0){ box.innerHTML=head+`<h3>Not published yet on ${R.dateLong(date)}.</h3><p class="ln">The first reading came out on ${R.dateLong(e.v[0][1])}.</p><p class="keys">Arrow keys move · <kbd>Enter</kbd> opens</p>`; return; }
+  const v=e.v[k][0], n=e.v.slice(0,k+1).reduce((a,r,i,arr)=>a+(i&&r[0]!==arr[i-1][0]?1:0),0), fl=R.differs(e,v);
+  const isNow=date===DATES[DATES.length-1];
+  box.innerHTML=head+`<div class="now"><b class="${fl?'c-flip':(v!==e.first?'c-chg':'')}">${R.fmt(v,e.unit)}</b><span>first ${R.fmt(e.first,e.unit)}<br>${R.stamp(e.v[0][1])}</span></div>
+    <svg class="chart" aria-hidden="true"></svg>
+    <p class="ln">${n===0?'No revisions'+(isNow?' so far.':' by this date.'):'Revised '+n+' time'+(n>1?'s':'')+(isNow?'':' by this date')+'. Reading '+(k+1)+' of '+e.v.length+' from '+e.v[k][2]+'.'}</p>
+    ${fl?`<p class="ln f">${R.flipWhy(e,v)}.</p>`:''}
+    ${isNow?`<p class="ln">${e.impact}</p>`:''}
+    <a class="open" href="${R.figureHref(e.slug)}">Open the figure page <span class="mono" aria-hidden="true">→</span></a>
+    <p class="keys">Arrow keys move · <kbd>Enter</kbd> opens</p>`;
+  const svg=box.querySelector('svg'), W=Math.max(260,box.clientWidth-36);
+  R.trace(svg,e,{W,H:150,m:{l:40,r:10,t:18,b:24},x0:DATES[0],x1:R.CHECKED,end:date,labels:true,compact:true});
+}
+function setDate(i){
+  i=Math.max(0,Math.min(DATES.length-1,i)); slider.value=i; date=DATES[i];
+  document.getElementById('whenOut').textContent=R.dateLong(date);
+  slider.setAttribute('aria-valuetext',R.dateLong(date));
+  document.getElementById('whenRel').textContent=[...RELS[date]].map(s=>s.replace(/ — /," · ")).join(" + ");
+  renderGrid(); renderDetail();
+}
+// engraved ticks: one per release date, longer at the year change
+const ticks=document.getElementById('ticks');
+DATES.forEach((d,i)=>{ const left=(i/(DATES.length-1)*100)+'%'; const yr=i>0&&d.slice(0,4)!==DATES[i-1].slice(0,4);
+  ticks.insertAdjacentHTML('beforeend',`<i class="${yr||i===0?'yr':''}" style="left:${left}"></i>`);
+  if(i===0||yr) ticks.insertAdjacentHTML('beforeend',`<span style="left:${left};transform:none">${d.slice(0,4)}</span>`); });
+ticks.insertAdjacentHTML('beforeend',`<span style="left:100%;transform:translateX(-100%)">NOW</span>`);
+slider.addEventListener('input',()=>{ stop(); setDate(+slider.value); });
+document.getElementById('prev').onclick=()=>{ stop(); setDate(+slider.value-1); };
+document.getElementById('next').onclick=()=>{ stop(); setDate(+slider.value+1); };
+let timer=null; const pb=document.getElementById('playBtn');
+function stop(){ if(timer){ clearInterval(timer); timer=null; pb.setAttribute('aria-label','Replay every release from the start'); } }
+pb.onclick=()=>{ if(timer){ stop(); return; } let i=0; setDate(0); pb.setAttribute('aria-label','Stop replay');
+  timer=setInterval(()=>{ i++; setDate(i); if(i>=DATES.length-1) stop(); }, R.reduced()?1200:650); };
+setDate(DATES.length-1); select();
+
+/* ---------- ten aftershocks (editor's selection in site/revision-highlights.md) ---------- */
+const TEN=["sg-gdp-manufacturing-qoq-2025-q1","sg-gdp-manufacturing-yoy-2025-q3","sg-employment-change-2026-q1","sg-gdp-overall-qoq-2026-q1","sg-gdp-overall-yoy-2026-q2","sg-gdp-manufacturing-yoy-2025-q2","sg-gdp-construction-qoq-2025-q3","sg-gdp-construction-yoy-2026-q1","sg-gdp-overall-yoy-2025-q4","sg-unemployment-2026-q2"];
+const log=document.getElementById('log');
+log.innerHTML=TEN.map((s,i)=>{ const e=R.bySlug(s), m=R.M[e.sid], fl=e.cs||e.ct;
+  return `<li><a href="${R.figureHref(s)}"><span class="n">${String(i+1).padStart(2,"0")}</span>
+    <div><h3>${m.name}, ${m.kind} <span>· ${R.q(e.period)}</span>${fl?'<span class="flipmark">Flipped</span>':''}</h3><p>${e.impact}</p></div>
+    <svg class="chart" data-s="${s}" aria-hidden="true"></svg>
+    <span class="fn"><s>${R.fmt(e.first,e.unit)}</s><span class="ar">→</span>${R.fmt(e.now,e.unit)}</span><span class="chev" aria-hidden="true">→</span></a></li>`; }).join("");
+function drawLog(){ log.querySelectorAll('svg[data-s]').forEach(svg=>{ const e=R.bySlug(svg.dataset.s); const W=Math.max(200,svg.clientWidth||260);
+  R.trace(svg,e,{W,H:56,m:{l:4,r:4,t:8,b:8},axes:false,labels:false,dots:true,compact:true,includeZero:false,yPad:.25}); }); }
+drawLog();
+
+/* ---------- browse by measure ---------- */
+document.getElementById('meas').innerHTML=R.MEASURES.map(m=>{ const es=R.QUARTERS.map(p=>D.find(e=>e.sid===m[0]&&e.period===p)); const n=es.filter(e=>e.changed).length, f=es.filter(e=>e.cs||e.ct).length;
+  return `<div><h3>${m[1]}<span>${m[2]}</span></h3><div class="chips">${es.map(e=>`<a class="${e.changed?'chg':''} ${(e.cs||e.ct)?'flp':''}" href="${R.figureHref(e.slug)}" aria-label="${m[1]}, ${m[2]}, ${R.q(e.period)}: ${R.fmt(e.now,e.unit)}">${R.qShort(e.period)}</a>`).join("")}</div>
+    <p class="stat">Revised in ${n} of 6 quarters${f?` · headline flipped in ${f}`:''}</p></div>`; }).join("");
+})();
+</script>
+</body>
+</html>

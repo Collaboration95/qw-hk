@@ -1,0 +1,1405 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Revisionpedia · Did the number in your slide change?</title>
+<meta name="description" content="Singapore's official economic numbers change after they are published. Revisionpedia shows every change, with dates and official sources, and what it means for anything you already wrote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Revisionpedia · Variant A · Departures board
+   One concourse, one board, amber flaps. Shared by index.html and figure.html. */
+
+:root {
+  --night: #130c11;          /* concourse at 7am, before the lights warm up */
+  --wall: #1a1117;
+  --board: #1f141b;          /* board housing */
+  --board-2: #170f14;
+  --flap-top: #2e1f28;
+  --flap-bot: #261a22;
+  --seam: #0b0609;
+  --amber: #ffb547;          /* flap type */
+  --amber-hot: #ffcf7a;
+  --amber-dim: #9a6c2c;
+  --coral: #ff6d50;          /* "changed", like a delayed train */
+  --coral-dim: #7a2f24;
+  --mint: #9fd8b5;           /* "same as first published" lamp */
+  --ink: #f4eadf;            /* body copy on the dark */
+  --ink-2: #cdbcae;          /* secondary copy, 9.8:1 on --night */
+  --ink-3: #a8968a;          /* captions, 6.3:1 on --night */
+  --line: rgba(255, 214, 170, 0.12);
+  --line-2: rgba(255, 214, 170, 0.22);
+  --cream: #f6ecdc;          /* lightbox signs and paper */
+  --cream-ink: #24141d;
+  --radius: 6px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --max: 1240px;
+  --sans: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --cond: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background-color: var(--night);
+  /* concourse cladding: tall panels and a warm skylight falling from the top */
+  background-image:
+    radial-gradient(1200px 520px at 50% -180px, rgba(255, 170, 80, 0.13), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 159px, rgba(255, 220, 190, 0.025) 159px 160px);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.55;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  overflow-x: hidden;
+}
+
+a { color: var(--amber-hot); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: #fff1d6; }
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(255, 181, 71, 0.18);
+  border-radius: 4px;
+}
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--cream); color: var(--cream-ink); padding: 8px 14px; z-index: 50; border-radius: 4px; font-weight: 600; }
+.skip:focus { top: 12px; }
+
+/* ---------- Concourse header: the hanging sign ---------- */
+.sign {
+  position: sticky; top: 0; z-index: 20;
+  background: linear-gradient(#1b1218, #150e13);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.sign::before { /* the two hanging rods */
+  content: ""; position: absolute; top: -40px; left: 12%; right: 12%; height: 40px;
+  background: linear-gradient(90deg, transparent 0 2px, #3a2a32 2px 4px, transparent 4px calc(100% - 4px), #3a2a32 calc(100% - 4px) calc(100% - 2px), transparent calc(100% - 2px));
+}
+.sign .wrap { display: flex; align-items: center; gap: 20px; min-height: 64px; }
+.mark { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.mark-tile {
+  width: 34px; height: 34px; border-radius: 5px; display: grid; place-items: center;
+  background: linear-gradient(var(--flap-top) 50%, var(--flap-bot) 50%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 2px 0 #000;
+  color: var(--amber); font: 700 22px/1 var(--cond); position: relative;
+}
+.mark-tile::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--seam); }
+.mark-word { font: 700 20px/1 var(--sans); letter-spacing: 0.01em; }
+.mark-word small { display: block; font: 500 11px/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin-top: 4px; }
+.sign nav { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.sign nav a {
+  color: var(--ink-2); text-decoration: none; font: 600 14px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 10px 12px; border-radius: 4px;
+}
+.sign nav a:hover { color: var(--ink); background: rgba(255,255,255,.04); }
+.sign nav a.cta-mini { background: var(--cream); color: var(--cream-ink); }
+.sign nav a.cta-mini:hover { background: #fff6e8; }
+.clock {
+  font: 600 15px/1 var(--cond); letter-spacing: 0.08em; color: var(--amber);
+  padding: 8px 10px; border-radius: 4px; background: #0e080c; box-shadow: inset 0 1px 3px #000;
+  white-space: nowrap;
+}
+.clock b { font-weight: 600; color: var(--ink-3); margin-right: 6px; }
+
+/* the next-arrival ticker under the sign */
+.ticker { background: #0e080c; border-bottom: 1px solid var(--line); font: 600 14px/1 var(--cond); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.ticker .wrap { display: flex; gap: 22px; align-items: center; min-height: 36px; overflow: hidden; white-space: nowrap; }
+.ticker .lamp { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); flex: none; animation: lamp 2.4s ease-in-out infinite; }
+.ticker strong { color: var(--amber); font-weight: 600; }
+.ticker .sep { color: var(--amber-dim); }
+@keyframes lamp { 50% { opacity: .35; box-shadow: none; } }
+
+/* ---------- Type ---------- */
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.01em; line-height: 1.08; }
+h1 { font-size: clamp(38px, 5.6vw, 72px); letter-spacing: -0.02em; }
+h2 { font-size: clamp(30px, 3.6vw, 46px); }
+h3 { font-size: 20px; line-height: 1.25; }
+.lede { font-size: clamp(19px, 1.7vw, 23px); color: var(--ink-2); max-width: 34ch; margin: 18px 0 0; line-height: 1.45; }
+.kicker-num { font: 600 15px/1 var(--cond); letter-spacing: .12em; color: var(--amber); text-transform: uppercase; }
+.sec { padding: clamp(64px, 8vw, 112px) 0 0; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 40px; align-items: end; margin-bottom: 28px; }
+.sec-head p { margin: 10px 0 0; color: var(--ink-2); max-width: 52ch; }
+.arrow { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.18em; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none;
+  font: 700 16px/1 var(--sans); letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 16px 20px; border-radius: 5px; border: 0;
+  background: var(--cream); color: var(--cream-ink);
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 3px 0 #9c8a73, 0 10px 24px rgba(0,0,0,.35);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { color: var(--cream-ink); background: #fff6e8; transform: translateY(-1px); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 1px 0 #9c8a73, 0 4px 10px rgba(0,0,0,.3); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-2); }
+.btn.ghost:hover { background: rgba(255,255,255,.04); color: #fff; }
+.btn svg { width: 18px; height: 18px; }
+
+/* ---------- The split-flap module ---------- */
+.flaps { display: inline-flex; gap: var(--fgap, 3px); vertical-align: middle; }
+.fl {
+  --h: var(--fh, 44px);
+  position: relative; display: inline-block;
+  width: calc(var(--h) * var(--fw, 0.62)); height: var(--h);
+  border-radius: calc(var(--h) * 0.08);
+  font: 600 calc(var(--h) * 0.78) / var(--h) var(--cond);
+  color: var(--fc, var(--amber));
+  text-align: center;
+  perspective: calc(var(--h) * 6);
+  box-shadow: 0 calc(var(--h) * .05) calc(var(--h) * .1) rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.04);
+}
+.fl .h { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; backface-visibility: hidden; }
+.fl .h i { display: block; height: 200%; font-style: normal; }
+.fl .t { top: 0; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+  background: linear-gradient(#34232d, var(--flap-top)); }
+.fl .b { bottom: 0; border-radius: inherit; border-top-left-radius: 0; border-top-right-radius: 0;
+  background: linear-gradient(var(--flap-bot), #21161d); }
+.fl .b i { transform: translateY(-50%); }
+.fl .lf { z-index: 2; }
+.fl .lf.t { transform-origin: 50% 100%; }
+.fl .lf.b { transform-origin: 50% 0%; }
+/* the seam and its two pivot pins */
+.fl::after {
+  content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: calc(50% - 0.5px); height: 1px;
+  background: var(--seam); box-shadow: 0 1px 0 rgba(255,255,255,.05);
+}
+.fl::before {
+  content: ""; position: absolute; z-index: 4; top: calc(50% - 2px); left: -1px; right: -1px; height: 4px;
+  background: radial-gradient(circle at 1.5px 2px, #4b3843 1.4px, transparent 1.6px) left / 4px 4px no-repeat,
+              radial-gradient(circle at 2.5px 2px, #4b3843 1.4px, transparent 1.6px) right / 4px 4px no-repeat;
+}
+.fl.blank { color: transparent; }
+.fl.sp0 { opacity: .32; box-shadow: none; }
+.fl.sp0::before { display: none; }
+.fl.sp { width: calc(var(--h) * 0.3); box-shadow: none; }
+.fl.sp .h { background: none; }
+.fl.sp::after, .fl.sp::before { display: none; }
+
+/* ---------- Board housing ---------- */
+.housing {
+  position: relative;
+  background: linear-gradient(180deg, #24171f, var(--board) 30%, var(--board-2));
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.07),
+    inset 0 0 0 1px rgba(0,0,0,.6),
+    0 2px 0 #0a0508,
+    0 30px 60px -20px rgba(0,0,0,.7),
+    0 0 0 6px #0f090d,
+    0 0 0 7px rgba(255,214,170,.08);
+}
+.housing .screw { position: absolute; width: 9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5d4a54, #241820 70%); box-shadow: 0 1px 1px #000; }
+.housing .screw::after { content: ""; position: absolute; left: 2px; right: 2px; top: 4px; height: 1px; background: #120b0f; transform: rotate(-35deg); }
+.screw.tl { top: 7px; left: 7px; } .screw.tr { top: 7px; right: 7px; }
+.screw.bl { bottom: 7px; left: 7px; } .screw.br { bottom: 7px; right: 7px; }
+.board-label { font: 600 13px/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+
+/* status chips (board language) */
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  font: 600 13px/1 var(--cond); letter-spacing: .12em; text-transform: uppercase;
+  padding: 6px 9px 6px 8px; border-radius: 3px; background: #0f090d; color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+.chip.changed { color: var(--coral); box-shadow: inset 0 0 0 1px rgba(255,109,80,.35); }
+.chip.flipped { color: var(--cream-ink); background: var(--coral); box-shadow: none; }
+.chip.flipped::before { background: var(--cream-ink); }
+.chip.same { color: var(--mint); box-shadow: inset 0 0 0 1px rgba(159,216,181,.3); }
+.chip.blink::before { animation: blink .5s steps(1) 3; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* platform number chip (one per measure) */
+.plat {
+  display: inline-grid; place-items: center; flex: none;
+  width: 30px; height: 30px; border-radius: 50%;
+  font: 700 16px/1 var(--cond); color: var(--cream-ink); background: var(--cream);
+  box-shadow: 0 0 0 2px var(--board), 0 0 0 3px rgba(246,236,220,.25);
+}
+.plat.dim { background: #3b2c34; color: var(--ink-2); }
+
+/* ---------- Footer ---------- */
+.foot { margin-top: clamp(72px, 9vw, 120px); border-top: 1px solid var(--line); background: #0e080c; padding: 44px 0 56px; color: var(--ink-2); font-size: 15px; }
+.foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; }
+.foot h3 { font: 600 13px/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 14px; }
+.foot p { margin: 0 0 10px; max-width: 46ch; }
+.foot ul { list-style: none; margin: 0; padding: 0; }
+.foot li { margin-bottom: 8px; }
+.inspect {
+  display: inline-flex; gap: 10px; align-items: center; margin-top: 8px;
+  border: 1.5px dashed rgba(255,181,71,.45); color: var(--amber); padding: 8px 12px; border-radius: 4px;
+  font: 600 14px/1.2 var(--cond); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-1.2deg);
+}
+
+@media (max-width: 900px) {
+  .foot-grid { grid-template-columns: 1fr; }
+  .sec-head { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .sign nav a:not(.cta-mini) { display: none; }
+  .clock { display: none; }
+  .mark-word small { display: none; }
+  body { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker .lamp, .chip.blink::before { animation: none; }
+  .btn { transition: none; }
+}
+
+
+/* ---------- Home: hero ---------- */
+.hero { padding: clamp(40px, 6vw, 84px) 0 0; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); grid-template-areas: "text stage" "find stage"; grid-template-rows: auto 1fr; gap: 0 clamp(32px, 5vw, 72px); align-items: start; }
+.hero-text { grid-area: text; } .hero-find { grid-area: find; } .hero-stage { grid-area: stage; }
+.hero h1 { max-width: 13ch; }
+.hero h1 em { font-style: normal; color: var(--amber); }
+.status-line { margin: 26px 0 0; display: flex; gap: 10px; align-items: center; color: var(--ink-3); font-size: 14px; }
+.status-line::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px rgba(159,216,181,.7); }
+
+/* lookup */
+.lookup { margin-top: 34px; max-width: 520px; position: relative; }
+.lookup label { display: block; font: 700 19px/1.2 var(--sans); margin-bottom: 12px; }
+.lookup-box {
+  display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px;
+  background: #0d070b; border-radius: 6px; box-shadow: inset 0 2px 6px #000, 0 0 0 1px var(--line-2);
+}
+.lookup-box:focus-within { box-shadow: inset 0 2px 6px #000, 0 0 0 2px var(--amber); }
+.lookup-box svg { width: 20px; height: 20px; color: var(--amber); flex: none; }
+.lookup input {
+  flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--ink);
+  font: 500 18px/1.2 var(--sans); padding: 12px 0;
+}
+.lookup input::placeholder { color: var(--ink-3); }
+.lookup-box .btn { padding: 13px 16px; font-size: 14px; }
+.hint { margin: 10px 0 0; font-size: 14px; color: var(--ink-3); }
+.hint button { background: none; border: 0; padding: 0; color: var(--amber-hot); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.results {
+  list-style: none; margin: 8px 0 0; padding: 6px; position: absolute; left: 0; right: 0; z-index: 10;
+  background: var(--board); border-radius: 6px; box-shadow: 0 0 0 1px var(--line-2), 0 24px 50px rgba(0,0,0,.6);
+}
+.results[hidden] { display: none; }
+.results li {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 12px; align-items: center;
+  padding: 10px 10px; border-radius: 4px; cursor: pointer;
+}
+.results li[aria-selected="true"], .results li:hover { background: #2b1d25; }
+.results .r-name b { font-weight: 700; }
+.results .r-name span { color: var(--ink-3); font-size: 14px; display: block; }
+.results .r-vals { font: 600 18px/1 var(--cond); color: var(--amber); white-space: nowrap; }
+.results .r-vals s { color: var(--ink-3); text-decoration-color: var(--coral); text-decoration-thickness: 2px; margin-right: 6px; }
+.results .empty { color: var(--ink-3); cursor: default; display: block; }
+
+/* hero board */
+.hero-stage { position: relative; }
+.hero-board { padding: 22px 22px 18px; }
+.hb-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.hb-top .board-label b { color: var(--amber); font-weight: 600; }
+.hb-name { display: flex; gap: 14px; align-items: center; padding: 18px 0 6px; }
+.hb-name .plat { width: 38px; height: 38px; font-size: 20px; }
+.hb-name div { font: 700 26px/1.1 var(--sans); }
+.hb-name div span { display: block; font: 500 16px/1.3 var(--sans); color: var(--ink-2); }
+.hb-q { margin-left: auto; font: 600 30px/1 var(--cond); letter-spacing: .04em; color: var(--ink); }
+.hb-cols { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 22px; align-items: end; padding: 18px 0 10px; }
+.hb-col .board-label { display: block; margin-bottom: 10px; }
+.hb-col .hb-date { display: block; margin-top: 10px; font: 600 16px/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+#hb-first { --fh: 46px; --fc: #c9a777; opacity: .9; }
+#hb-now { --fh: clamp(70px, 8vw, 100px); --fgap: 5px; }
+.hb-arrow { color: var(--amber-dim); }
+.hb-status { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--line); min-height: 48px; color: var(--ink-2); font-size: 14px; }
+.hb-ticks { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin-top: 14px; }
+.hb-ticks span { height: 6px; border-radius: 2px; background: #33242d; transition: background .2s; }
+.hb-ticks span.on { background: var(--amber-dim); }
+.hb-ticks span.chg { background: var(--coral); }
+.hb-ticks span.cur { background: var(--amber); box-shadow: 0 0 10px rgba(255,181,71,.6); }
+.hb-replay { position: absolute; right: 18px; bottom: -44px; background: none; border: 0; color: var(--ink-3); font: 600 13px/1 var(--cond); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; padding: 8px; }
+.hb-replay:hover { color: var(--amber); }
+
+/* the slide ticket: paper on the concourse */
+.ticket {
+  position: relative; margin: 26px 0 0 clamp(0px, 4vw, 48px);
+  background: var(--cream); color: var(--cream-ink); border-radius: 6px;
+  padding: 20px 24px 20px 54px; transform: rotate(-1.1deg);
+  box-shadow: 0 2px 0 #b9a68b, 0 22px 40px -12px rgba(0,0,0,.65);
+  -webkit-mask: radial-gradient(circle 7px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 7px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 7px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 7px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+.ticket::before { /* perforation */
+  content: ""; position: absolute; left: 34px; top: 12px; bottom: 12px; width: 0;
+  border-left: 2px dotted rgba(36,20,29,.28);
+}
+.ticket-label { display: block; font: 600 12px/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: #6d5a50; margin-bottom: 8px; }
+.ticket-old { margin: 0; font: 700 24px/1.25 var(--sans); position: relative; display: inline-block; }
+.ticket-old::after {
+  content: ""; position: absolute; left: -4px; right: -4px; top: 55%; height: 3px; background: var(--coral);
+  border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .55s cubic-bezier(.7,0,.3,1);
+}
+.ticket.struck .ticket-old { color: #8a776d; }
+.ticket.struck .ticket-old::after { transform: scaleX(1); }
+.ticket-new { margin: 10px 0 0; font: 600 18px/1.35 var(--sans); opacity: 0; transform: translateY(4px); transition: opacity .4s, transform .4s; }
+.ticket-new b { color: #a3341f; }
+.ticket-new a { color: #7a3a1c; font-weight: 500; font-size: 14px; display: inline-block; margin-top: 4px; }
+.ticket.fixed .ticket-new { opacity: 1; transform: none; }
+.ticket-punch { position: absolute; left: 13px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--night); box-shadow: inset 0 1px 2px rgba(0,0,0,.6); }
+
+/* ---------- Count band ---------- */
+.counts { margin-top: clamp(64px, 7vw, 96px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(10,6,9,.55); }
+.counts .wrap { display: grid; grid-template-columns: 1fr 1fr 0.9fr; }
+.count { padding: 28px 28px 28px 0; display: flex; gap: 18px; align-items: center; }
+.count + .count { padding-left: 28px; border-left: 1px solid var(--line); }
+.count .flaps { --fh: 58px; --fgap: 4px; flex: none; }
+.count p { margin: 0; font-size: 17px; line-height: 1.35; color: var(--ink-2); max-width: 24ch; }
+.count p b { color: var(--ink); }
+.count.next .flaps { --fh: 34px; }
+.count.next p { font-size: 15px; }
+
+/* ---------- The live board (widget) ---------- */
+.board-wrap { padding: 22px 22px 18px; }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.lever { display: inline-flex; padding: 4px; border-radius: 6px; background: #0c070a; box-shadow: inset 0 2px 5px #000; }
+.lever button {
+  background: transparent; border: 0; color: var(--ink-3); cursor: pointer; border-radius: 4px;
+  font: 600 15px/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; padding: 11px 14px;
+}
+.lever button[aria-pressed="true"] { background: linear-gradient(#3a2832, #2b1d25); color: var(--amber); box-shadow: 0 1px 0 rgba(255,255,255,.07) inset, 0 2px 4px rgba(0,0,0,.6); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button {
+  background: #120b0f; border: 0; cursor: pointer; color: var(--ink-2); border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  font: 600 14px/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; padding: 10px 12px;
+}
+.filters button b { color: var(--amber); font-weight: 600; margin-left: 6px; }
+.filters button[aria-pressed="true"] { background: var(--cream); color: var(--cream-ink); box-shadow: none; }
+.filters button[aria-pressed="true"] b { color: #a3341f; }
+.grid { margin-top: 10px; }
+.g-head, .g-row { display: grid; grid-template-columns: minmax(200px, 1.25fr) repeat(6, minmax(0, 1fr)); gap: 0 10px; align-items: center; }
+.g-head { padding: 10px 0 8px; }
+.g-head span { font: 600 13px/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); text-align: center; }
+.g-head span:first-child { text-align: left; }
+.g-row { padding: 7px 0; border-top: 1px solid rgba(255,214,170,.06); }
+.g-row.hl { background: linear-gradient(90deg, rgba(255,181,71,.07), transparent 70%); }
+.g-label { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.g-label b { display: block; font: 700 16px/1.15 var(--sans); }
+.g-label span span { display: block; font-size: 13px; color: var(--ink-3); }
+.g-row.hl .plat { background: var(--amber); }
+.cell {
+  position: relative; display: flex; justify-content: center; align-items: center;
+  background: transparent; border: 0; padding: 6px 2px; border-radius: 5px; cursor: pointer;
+  transition: opacity .25s, background .15s;
+}
+.cell:hover { background: rgba(255,255,255,.035); }
+.cell .flaps { --fh: 30px; --fw: .6; --fgap: 2px; }
+.cell .mk { position: absolute; top: 2px; right: 2px; width: 0; height: 0; border-style: solid; border-width: 0 9px 9px 0; border-color: transparent var(--coral) transparent transparent; }
+.cell.k-flipped .mk { border-width: 0 14px 14px 0; }
+.cell.k-flipped .flaps .fl { box-shadow: 0 1px 3px rgba(0,0,0,.6), 0 0 0 1px rgba(255,109,80,.55); }
+.cell.k-same .mk { border: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); top: 5px; right: 5px; }
+.cell.k-changed .mk { opacity: .9; }
+.cell.off { opacity: .16; }
+.cell.gold::after { content: ""; position: absolute; inset: 0; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(255,181,71,.35); pointer-events: none; }
+.readout {
+  margin-top: 14px; padding: 14px 16px; border-radius: 5px; background: #0c070a; box-shadow: inset 0 1px 4px #000;
+  font: 500 15px/1.4 var(--sans); color: var(--ink-2); min-height: 52px;
+}
+.readout b { color: var(--ink); }
+.readout .ro-vals { font: 600 18px/1 var(--cond); color: var(--amber); letter-spacing: .02em; }
+.legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; font-size: 13px; color: var(--ink-3); }
+.legend span { display: inline-flex; gap: 8px; align-items: center; }
+.legend i { display: inline-block; width: 0; height: 0; border-style: solid; border-width: 0 10px 10px 0; border-color: transparent var(--coral) transparent transparent; }
+.legend i.big { border-width: 0 14px 14px 0; }
+.legend i.dot { border: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
+.plat-clear { display: none; gap: 8px; align-items: center; font-size: 14px; color: var(--ink-2); }
+.plat-clear.on { display: inline-flex; }
+.plat-clear button { background: none; border: 0; color: var(--amber-hot); cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+
+/* ---------- Notable departures ---------- */
+.deps { list-style: none; margin: 0; padding: 8px 22px 12px; }
+.dep { border-top: 1px solid var(--line); }
+.dep:first-child { border-top: 0; }
+.dep-btn {
+  width: 100%; display: grid; grid-template-columns: 34px 30px minmax(0, 1fr) 90px 210px 150px; gap: 16px; align-items: center;
+  background: none; border: 0; color: inherit; text-align: left; padding: 16px 6px 4px; cursor: pointer; font: inherit; border-radius: 4px;
+}
+.dep-btn:hover .dep-name b { color: var(--amber-hot); }
+.dep-no { font: 600 18px/1 var(--cond); color: var(--ink-3); letter-spacing: .06em; }
+.dep-name b { font-weight: 700; font-size: 18px; }
+.dep-name span { color: var(--ink-2); }
+.dep-q { font: 600 20px/1 var(--cond); letter-spacing: .04em; }
+.dep-vals { display: inline-flex; align-items: center; gap: 10px; font: 600 26px/1 var(--cond); }
+.dep-vals .arrow { width: 18px; height: 18px; color: var(--amber-dim); }
+.dep-was { color: var(--ink-3); text-decoration-color: var(--coral); text-decoration-thickness: 2px; }
+.dep-now { color: var(--amber); }
+.dep .chip { justify-self: start; }
+.dep-impact { margin: 2px 0 0; padding: 0 6px 16px calc(34px + 30px + 32px + 6px); color: var(--ink-3); font-size: 15px; max-width: 86ch; }
+
+/* ---------- Platform signs ---------- */
+.psigns { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.psign {
+  width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto 22px; gap: 16px; align-items: center;
+  background: none; border: 0; border-top: 1px solid var(--line); color: inherit; font: inherit; text-align: left;
+  padding: 16px 4px; cursor: pointer;
+}
+.psign .arrow { color: var(--amber); transition: transform .2s; }
+.psign:hover .arrow { transform: translateX(4px); }
+.psign:hover b { color: var(--amber-hot); }
+.psign-txt b { font-size: 19px; font-weight: 700; margin-right: 8px; }
+.psign-txt span { color: var(--ink-2); }
+.psign-meta { font: 600 15px/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+
+/* ---------- Recall Press ---------- */
+.recall {
+  position: relative; border-radius: 12px; overflow: hidden;
+  background: linear-gradient(180deg, #2a1922, #1d1218);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 1px var(--line);
+  padding: clamp(28px, 4.5vw, 56px);
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: center;
+}
+.recall h2 { max-width: 14ch; }
+.recall > div > p { color: var(--ink-2); margin: 14px 0 26px; max-width: 40ch; }
+.recall .small { display: block; margin-top: 14px; font-size: 14px; color: var(--ink-3); }
+.route { list-style: none; margin: 0; padding: 0; position: relative; }
+.route::before { content: ""; position: absolute; left: 15px; top: 18px; bottom: 18px; width: 4px; border-radius: 2px; background: linear-gradient(var(--amber), var(--coral)); }
+.route li { position: relative; display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 18px; align-items: start; padding: 10px 0; }
+.route .stop { width: 34px; height: 34px; border-radius: 50%; background: var(--night); box-shadow: inset 0 0 0 4px var(--amber); display: grid; place-items: center; font: 700 15px/1 var(--cond); color: var(--amber); position: relative; z-index: 1; }
+.route li:nth-child(3) .stop { box-shadow: inset 0 0 0 4px var(--coral); color: var(--coral); }
+.route li:nth-child(4) .stop { background: var(--cream); color: var(--cream-ink); box-shadow: none; }
+.route b { display: block; font-size: 19px; line-height: 1.25; }
+.route span { color: var(--ink-2); font-size: 15px; }
+
+/* ---------- Drawer: one train's timetable ---------- */
+dialog.train {
+  margin: 0 0 0 auto; height: 100%; max-height: 100%; width: min(560px, 100%); max-width: 100%;
+  border: 0; padding: 0; background: var(--board); color: var(--ink);
+  box-shadow: -30px 0 60px rgba(0,0,0,.6);
+}
+dialog.train::backdrop { background: rgba(8,4,7,.66); backdrop-filter: blur(2px); }
+dialog.train[open] { animation: slidein .28s cubic-bezier(.2,.8,.2,1); }
+@keyframes slidein { from { transform: translateX(40px); opacity: 0; } }
+.tr-in { padding: 26px 26px 40px; }
+.tr-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.tr-close { background: #0e080c; border: 0; color: var(--ink); width: 40px; height: 40px; border-radius: 5px; cursor: pointer; font: 700 22px/1 var(--sans); box-shadow: inset 0 0 0 1px var(--line-2); }
+.tr-name { display: flex; gap: 14px; align-items: center; }
+.tr-name h3 { font-size: 24px; }
+.tr-name h3 span { display: block; font: 500 16px/1.3 var(--sans); color: var(--ink-2); }
+.tr-vals { display: grid; grid-template-columns: auto auto minmax(0,1fr); gap: 16px; align-items: end; margin: 22px 0 14px; padding: 18px; background: #150d12; border-radius: 6px; box-shadow: inset 0 1px 4px #000; }
+.tr-vals .board-label { display: block; margin-bottom: 8px; }
+.tr-vals .flaps { --fh: 46px; }
+.tr-vals .arrow { color: var(--amber-dim); width: 26px; height: 26px; margin-bottom: 10px; }
+.tr-impact { margin: 16px 0 22px; padding-left: 14px; border-left: 3px solid var(--coral); font-size: 17px; }
+.tt { list-style: none; margin: 0; padding: 0; }
+.tt li { display: grid; grid-template-columns: 96px 76px minmax(0,1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; align-items: baseline; }
+.tt .d { font: 600 15px/1.2 var(--cond); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.tt .v { font: 600 20px/1 var(--cond); color: var(--amber); }
+.tt li.c .v { color: var(--coral); }
+.tt li.c .v::after { content: " ●"; font-size: 10px; vertical-align: 4px; }
+.tt a { color: var(--ink-2); }
+.tr-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .cell .flaps { --fh: 24px; }
+  .g-head, .g-row { grid-template-columns: minmax(170px, 1fr) repeat(6, minmax(0, 1fr)); gap: 0 6px; }
+  .dep-btn { grid-template-columns: 30px 30px minmax(0, 1fr) 80px 180px; }
+  .dep .chip { grid-column: 3 / -1; }
+  .dep-impact { padding-left: calc(30px + 30px + 32px + 6px); }
+}
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; grid-template-areas: "text" "stage" "find"; gap: 28px; }
+  .lookup { margin-top: 36px; }
+  .hero h1 { max-width: 16ch; }
+  .counts .wrap { grid-template-columns: 1fr; }
+  .count, .count + .count { padding: 22px 0; border-left: 0; }
+  .count + .count { border-top: 1px solid var(--line); }
+  .recall { grid-template-columns: 1fr; }
+  .psigns { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .housing { padding: 14px; }
+  .hero h1 { font-size: 36px; }
+  .lede { font-size: 18px; margin-top: 12px; }
+  .hero { padding-top: 28px; }
+  .board-wrap { padding: 14px 12px; }
+  .g-head { display: none; }
+  .g-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 4px; padding: 12px 0; }
+  .g-label { grid-column: 1 / -1; margin-bottom: 4px; }
+  .cell { flex-direction: column; gap: 4px; padding: 6px 0 4px; }
+  .cell::before { content: attr(data-q); font: 600 11px/1 var(--cond); letter-spacing: .12em; color: var(--ink-3); }
+  .cell .flaps { --fh: 25px; --fw: .58; }
+  .controls { flex-direction: column; align-items: stretch; }
+  .lever { align-self: flex-start; }
+  .deps { padding: 4px 12px; }
+  .dep-btn { grid-template-columns: 30px minmax(0,1fr) auto; gap: 8px 12px; padding: 16px 0 4px; }
+  .dep-no { display: none; }
+  .dep-name { grid-column: 2 / -1; }
+  .dep-q { grid-column: 2; font-size: 17px; }
+  .dep-vals { grid-column: 2 / -1; font-size: 24px; }
+  .dep .chip { grid-column: 2 / -1; }
+  .dep-impact { padding: 2px 0 16px 42px; }
+  .hb-name div { font-size: 22px; }
+  .hb-q { font-size: 22px; }
+  #hb-first { --fh: 34px; }
+  #hb-now { --fh: 62px; --fgap: 3px; }
+  .hb-cols { gap: 14px; }
+  .ticket { margin-left: 0; padding: 18px 18px 18px 46px; }
+  .ticket::before { left: 30px; }
+  .ticket-old { font-size: 21px; }
+  .count .flaps { --fh: 46px; }
+  .tt li { grid-template-columns: 84px 64px minmax(0,1fr); }
+  .tr-in { padding: 20px 16px 32px; }
+  .tr-vals { grid-template-columns: auto auto; }
+  .tr-vals > div:last-child { grid-column: 1 / -1; }
+  .lookup-box .btn span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket-old::after, .ticket-new, .cell, .hb-ticks span, .psign .arrow { transition: none; }
+  dialog.train[open] { animation: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="sign">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Revisionpedia home">
+      <span class="mark-tile" aria-hidden="true">R</span>
+      <span class="mark-word">Revisionpedia<small>Singapore's official numbers, and every change</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#board">The board</a>
+      <a href="#notable">Big changes</a>
+      <a href="#recall">For your briefing</a>
+      <span class="clock" aria-label="Singapore time"><b>SGT</b><span id="clock">--:--</span></span>
+      <a class="cta-mini" href="/cover-my-briefing/">Cover my briefing</a>
+    </nav>
+  </div>
+</header>
+<div class="ticker" role="note">
+  <div class="wrap">
+    <span class="lamp" aria-hidden="true"></span>
+    <span>Next arrival <strong>GDP, 3Q 2026</strong></span>
+    <span class="sep">/</span>
+    <span><strong>Tue 24 Nov 2026 · 08:00 SGT</strong></span>
+    <span class="sep">/</span>
+    <span>Checked 19 Nov 2026 against SingStat and MTI releases</span>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>Singapore's official numbers <em>change</em> after they're published.</h1>
+      <p class="lede">Revisionpedia shows every change, and what it means for anything you already wrote.</p>
+    </div>
+    <div class="hero-find">
+      <form class="lookup" id="lookup" role="search" autocomplete="off">
+        <label for="q">Did the number in your slide change?</label>
+        <div class="lookup-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+          <input id="q" type="text" placeholder="Try “manufacturing Q3 2025”" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+          <button class="btn" type="submit"><span>Check</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+        </div>
+        <ul class="results" id="results" role="listbox" hidden></ul>
+        <p class="hint">Any of 60 figures: growth, jobs, unemployment, Q1 2025 to Q2 2026. Or try <button type="button" data-try="services Q1 2026">services Q1 2026</button>.</p>
+      </form>
+      <p class="status-line">Every reading links to the official release it came from.</p>
+    </div>
+
+    <div class="hero-stage">
+      <div class="housing hero-board" id="hero-board">
+        <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+        <div class="hb-top"><span class="board-label">Departures · official figures</span><span class="board-label">Platform <b>4</b></span></div>
+        <div class="hb-name">
+          <span class="plat">4</span>
+          <div>Manufacturing<span>growth on the year</span></div>
+          <span class="hb-q">Q3 2025</span>
+        </div>
+        <div class="hb-cols">
+          <div class="hb-col">
+            <span class="board-label">First published</span>
+            <span id="hb-first" data-label="First published"></span>
+            <span class="hb-date">14 Oct 2025</span>
+          </div>
+          <div class="hb-col">
+            <span class="board-label" id="hb-now-label">Reading 1 of 9</span>
+            <span id="hb-now" data-label="Official figure"></span>
+            <span class="hb-date" id="hb-now-date">14 Oct 2025</span>
+          </div>
+        </div>
+        <div class="hb-status" aria-live="polite">
+          <span class="chip same" id="hb-chip">As first published</span>
+          <span id="hb-release">Advance GDP estimates, MTI</span>
+        </div>
+        <div class="hb-ticks" id="hb-ticks" aria-hidden="true"></div>
+      </div>
+      <button class="hb-replay" id="hb-replay" type="button">Replay the board</button>
+
+      <div class="ticket" id="ticket">
+        <span class="ticket-label">A sentence written after the first reading</span>
+        <p class="ticket-old">“Manufacturing stalled in Q3.”</p>
+        <p class="ticket-new">Now: “Manufacturing grew <b>4.6%</b> on the year in Q3 2025.”<br><a href="figure.html">See all nine readings and their sources</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COUNTS ================= -->
+<section class="counts" aria-label="What changed">
+  <div class="wrap">
+    <div class="count"><span class="flaps" id="c57" data-label="Figures changed">   </span><p><b>of 60 figures changed</b> after they were first published.</p></div>
+    <div class="count"><span class="flaps" id="c18" data-label="Figures flipped">  </span><p><b>flipped direction</b> or crossed a line that changes a headline.</p></div>
+    <div class="count next"><span class="flaps" id="c24" data-label="Next GDP release">   </span><p><b>November, 08:00 SGT:</b> the next GDP release. The board updates from it.</p></div>
+  </div>
+</section>
+
+<!-- ================= THE BOARD ================= -->
+<section class="sec" id="board" aria-labelledby="board-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 id="board-h">Every figure, first published and now.</h2>
+        <p>Ten measures, six quarters, 60 official figures. Flip the board between the first number published and today's.</p>
+      </div>
+      <span class="plat-clear" id="plat-clear">Showing platform <b id="plat-clear-no"></b> <button type="button" id="plat-clear-btn">Show all platforms</button></span>
+    </div>
+    <div class="housing board-wrap">
+      <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+      <div class="controls">
+        <div class="lever" role="group" aria-label="Which number to show">
+          <button type="button" data-view="first" aria-pressed="false">First published</button>
+          <button type="button" data-view="now" aria-pressed="true">Now</button>
+        </div>
+        <div class="filters" role="group" aria-label="Filter the figures" id="filters">
+          <button type="button" data-f="all" aria-pressed="true">All<b>60</b></button>
+          <button type="button" data-f="changed" aria-pressed="false">Changed<b>57</b></button>
+          <button type="button" data-f="flipped" aria-pressed="false">Flipped or crossed a line<b>18</b></button>
+          <button type="button" data-f="same" aria-pressed="false">Never changed<b>3</b></button>
+        </div>
+      </div>
+      <div class="grid" id="grid" role="grid" aria-label="All 60 figures. Use arrow keys to move, Enter to open a figure's timetable."></div>
+      <div class="readout" id="readout" aria-live="polite">Point at or tab to any figure to read it. Press Enter for its full timetable.</div>
+      <div class="legend" aria-hidden="true">
+        <span><i></i> Changed since first published</span>
+        <span><i class="big"></i> Flipped direction or crossed a headline line</span>
+        <span><i class="dot"></i> Never changed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOTABLE ================= -->
+<section class="sec" id="notable" aria-labelledby="notable-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 id="notable-h">Ten changes that would break a briefing.</h2>
+        <p>Each one turns a fair sentence into a wrong one. Open any row for every reading and its source.</p>
+      </div>
+    </div>
+    <div class="housing">
+      <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+      <ol class="deps">
+      <li class="dep" data-slug="sg-gdp-manufacturing-qoq-2025-q1">
+        <button type="button" class="dep-btn" data-open="sg-gdp-manufacturing-qoq-2025-q1" aria-label="Manufacturing, growth on the quarter, Q1 2025: first published −4.9%, now 0.6%. Open its timetable.">
+          <span class="dep-no">01</span>
+          <span class="plat">3</span>
+          <span class="dep-name"><b>Manufacturing</b> <span>growth on the quarter</span></span>
+          <span class="dep-q">Q1 2025</span>
+          <span class="dep-vals"><s class="dep-was">−4.9%</s><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg><span class="dep-now">0.6%</span></span>
+          <span class="chip flipped">Flipped</span>
+        </button>
+        <p class="dep-impact">A slide describing a contraction would give the wrong direction. The current figure shows growth.</p>
+      </li>
+      <li class="dep" data-slug="sg-gdp-manufacturing-yoy-2025-q3">
+        <button type="button" class="dep-btn" data-open="sg-gdp-manufacturing-yoy-2025-q3" aria-label="Manufacturing, growth on the year, Q3 2025: first published 0.0%, now 4.6%. Open its timetable.">
+          <span class="dep-no">02</span>
+          <span class="plat">4</span>
+          <span class="dep-name"><b>Manufacturing</b> <span>growth on the year</span></span>
+          <span class="dep-q">Q3 2025</span>
+          <span class="dep-vals"><s class="dep-was">0.0%</s><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg><span class="dep-now">4.6%</span></span>
+          <span class="chip flipped">Flipped</span>
+        </button>
+        <p class="dep-impact">A slide describing flat output would give the wrong direction. The current figure shows growth.</p>
+      </li>
+      <li class="dep" data-slug="sg-employment-change-2026-q1">
+        <button type="button" class="dep-btn" data-open="sg-employment-change-2026-q1" aria-label="Jobs, change in employment, Q1 2026: first published 8,600, now 13,000. Open its timetable.">
+          <span class="dep-no">03</span>
+          <span class="plat">9</span>
+          <span class="dep-name"><b>Jobs</b> <span>change in employment</span></span>
+          <span class="dep-q">Q1 2026</span>
+          <span class="dep-vals"><s class="dep-was">8,600</s><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg><span class="dep-now">13,000</span></span>
+          <span class="chip flipped">Crossed 10,000</span>
+        </button>
+        <p class="dep-impact">A slide putting the figure below 10,000 people would now be wrong. It is at or above that line.</p>
+      </li>
+      <li class="dep" data-slug="sg-gdp-overall-qoq-2026-q1">
+        <button type="button" class="dep-btn" data-open="sg-gdp-overall-qoq-2026-q1" aria-label="Overall economy, growth on the quarter, Q1 2026: first published −0.3%, now 1.4%. Open its timetable.">
+          <span class="dep-no">04</span>
+          <span class="plat">1</span>
+          <span class="dep-name"><b>Overall economy</b> <span>growth on the quarter</span></span>
+          <span class="dep-q">Q1 2026</span>
+          <span class="dep-vals"><s class="dep-was">−0.3%</s><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg><span class="dep-now">1.4%</span></span>
+          <span class="chip flipped">Flipped</span>
+        </button>
+        <p class="dep-impact">A slide describing a contraction would give the wrong direction. The current figure shows growth.</p>
+      </li>
+      <li class="dep" data-slug="sg-gdp-overall-yoy-2026-q2">
+        <button type="button" class="dep-btn" data-open="sg-gdp-overall-yoy-2026-q2" aria-label="Overall economy, growth on the year, Q2 2026: first published 5.7%, now 6.2%. Open its timetable.">
+          <span class="dep-no">05</span>
+          <span class="plat">2</span>
+          <span class="dep-name"><b>Overall economy</b> <span>growth on the year</span></span>
+          <span class="dep-q">Q2 2026</span>
+          <span class="dep-vals"><s class="dep-was">5.7%</s><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg><span class="dep-now">6.2%</span></span>
+          <span class="chip flipped">Crossed 6.0%</span>
+        </button>
+        <p class="dep-impact">A slide putting the figure below 6.0% would now be wrong. It is at or above that line.</p>
+      </li>
+      <li class="dep" data-slug="sg-gdp-manufacturing-yoy-2025-q2">
+        <button type="button" class="dep-btn" data-open="sg-gdp-manufacturing-yoy-2025-q2" aria-label="Manufacturing, growth on the year, Q2 2025: first published 5.5%, now 10.5%. Open its timetable.">
+          <span class="dep-no">06</span>
+          <span class="plat">4</span>
+          <span class="dep-name"><b>Manufacturing</b> <span>growth on the year</span></span>
+          <span class="dep-q">Q2 2025</span>
+          <span class="dep-vals"><s class="dep-was">5.5%</s><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg><span class="dep-now">10.5%</span></span>
+          <span class="chip changed">Changed</span>
+        </button>
+        <p class="dep-impact">A slide quoting 5.5% understates the current figure by 5.0 percentage points.</p>
+      </li>
+      <li class="dep" data-slug="sg-gdp-construction-qoq-2025-q3">
+        <button type="button" class="dep-btn" data-open="sg-gdp-construction-qoq-2025-q3" aria-label="Construction, growth on the quarter, Q3 2025: first published −1.2%, now 0.6%. Open its timetable.">
+          <span class="dep-no">07</span>
+          <span class="plat">7</span>
+          <span class="dep-name"><b>Construction</b> <span>growth on the quarter</span></span>
+          <span class="dep-q">Q3 2025</span>
+          <span class="dep-vals"><s class="dep-was">−1.2%</s><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg><span class="dep-now">0.6%</span></span>
+          <span class="chip flipped">Flipped</span>
+        </button>
+        <p class="dep-impact">A slide describing a contraction would give the wrong direction. The current figure shows growth.</p>
+      </li>
+      <li class="dep" data-slug="sg-gdp-construction-yoy-2026-q1">
+        <button type="button" class="dep-btn" data-open="sg-gdp-construction-yoy-2026-q1" aria-label="Construction, growth on the year, Q1 2026: first published 9.0%, now 13.5%. Open its timetable.">
+          <span class="dep-no">08</span>
+          <span class="plat">8</span>
+          <span class="dep-name"><b>Construction</b> <span>growth on the year</span></span>
+          <span class="dep-q">Q1 2026</span>
+          <span class="dep-vals"><s class="dep-was">9.0%</s><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg><span class="dep-now">13.5%</span></span>
+          <span class="chip changed">Changed</span>
+        </button>
+        <p class="dep-impact">A slide quoting 9.0% understates the current figure by 4.5 percentage points.</p>
+      </li>
+      <li class="dep" data-slug="sg-gdp-overall-yoy-2025-q4">
+        <button type="button" class="dep-btn" data-open="sg-gdp-overall-yoy-2025-q4" aria-label="Overall economy, growth on the year, Q4 2025: first published 5.7%, now 5.7%. Open its timetable.">
+          <span class="dep-no">09</span>
+          <span class="plat">2</span>
+          <span class="dep-name"><b>Overall economy</b> <span>growth on the year</span></span>
+          <span class="dep-q">Q4 2025</span>
+          <span class="dep-vals"><s class="dep-was">5.7%</s><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg><span class="dep-now">5.7%</span></span>
+          <span class="chip changed">Changed</span>
+        </button>
+        <p class="dep-impact">A slide using the first figure is numerically right again. An assertion that the estimate never changed would be wrong.</p>
+      </li>
+      <li class="dep" data-slug="sg-unemployment-2026-q2">
+        <button type="button" class="dep-btn" data-open="sg-unemployment-2026-q2" aria-label="Unemployment, rate, Q2 2026: first published 2.0%, now 1.9%. Open its timetable.">
+          <span class="dep-no">10</span>
+          <span class="plat">10</span>
+          <span class="dep-name"><b>Unemployment</b> <span>rate</span></span>
+          <span class="dep-q">Q2 2026</span>
+          <span class="dep-vals"><s class="dep-was">2.0%</s><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg><span class="dep-now">1.9%</span></span>
+          <span class="chip flipped">Crossed 2.0%</span>
+        </button>
+        <p class="dep-impact">A slide putting the figure at or above 2.0% would now be wrong. It is below that line.</p>
+      </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BY MEASURE ================= -->
+<section class="sec" id="measures" aria-labelledby="measures-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 id="measures-h">Find your figure by platform.</h2>
+        <p>One platform per measure. Pick one to light up its six quarters on the board.</p>
+      </div>
+    </div>
+    <ul class="psigns">
+        <li><button type="button" class="psign" data-plat="sg-gdp-overall-qoq">
+          <span class="plat">1</span>
+          <span class="psign-txt"><b>Overall economy</b><span>growth on the quarter</span></span>
+          <span class="psign-meta">6 of 7 changed</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+        </button></li>
+        <li><button type="button" class="psign" data-plat="sg-gdp-overall-yoy">
+          <span class="plat">2</span>
+          <span class="psign-txt"><b>Overall economy</b><span>growth on the year</span></span>
+          <span class="psign-meta">5 of 7 changed</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+        </button></li>
+        <li><button type="button" class="psign" data-plat="sg-gdp-manufacturing-qoq">
+          <span class="plat">3</span>
+          <span class="psign-txt"><b>Manufacturing</b><span>growth on the quarter</span></span>
+          <span class="psign-meta">6 of 7 changed</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+        </button></li>
+        <li><button type="button" class="psign" data-plat="sg-gdp-manufacturing-yoy">
+          <span class="plat">4</span>
+          <span class="psign-txt"><b>Manufacturing</b><span>growth on the year</span></span>
+          <span class="psign-meta">6 of 7 changed</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+        </button></li>
+        <li><button type="button" class="psign" data-plat="sg-gdp-services-qoq">
+          <span class="plat">5</span>
+          <span class="psign-txt"><b>Services</b><span>growth on the quarter</span></span>
+          <span class="psign-meta">6 of 7 changed</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+        </button></li>
+        <li><button type="button" class="psign" data-plat="sg-gdp-services-yoy">
+          <span class="plat">6</span>
+          <span class="psign-txt"><b>Services</b><span>growth on the year</span></span>
+          <span class="psign-meta">6 of 7 changed</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+        </button></li>
+        <li><button type="button" class="psign" data-plat="sg-gdp-construction-qoq">
+          <span class="plat">7</span>
+          <span class="psign-txt"><b>Construction</b><span>growth on the quarter</span></span>
+          <span class="psign-meta">6 of 7 changed</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+        </button></li>
+        <li><button type="button" class="psign" data-plat="sg-gdp-construction-yoy">
+          <span class="plat">8</span>
+          <span class="psign-txt"><b>Construction</b><span>growth on the year</span></span>
+          <span class="psign-meta">6 of 7 changed</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+        </button></li>
+        <li><button type="button" class="psign" data-plat="sg-employment-change">
+          <span class="plat">9</span>
+          <span class="psign-txt"><b>Jobs</b><span>change in employment</span></span>
+          <span class="psign-meta">5 of 6 changed</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+        </button></li>
+        <li><button type="button" class="psign" data-plat="sg-unemployment">
+          <span class="plat">10</span>
+          <span class="psign-txt"><b>Unemployment</b><span>rate</span></span>
+          <span class="psign-meta">4 of 7 changed</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+        </button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= RECALL PRESS ================= -->
+<section class="sec" id="recall" aria-labelledby="recall-h">
+  <div class="wrap">
+    <div class="recall">
+      <div>
+        <h2 id="recall-h">Recall Press keeps your briefing right.</h2>
+        <p>Send us the deck or briefing you've already published. When a number in it is revised, we tell you which sentence and hand you the fix.</p>
+        <a class="btn" href="/cover-my-briefing/">Cover my briefing <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+        <span class="small">The fee is agreed before coverage starts. Sending an enquiry commits you to nothing.</span>
+      </div>
+      <ol class="route" aria-label="How coverage works">
+        <li><span class="stop">1</span><div><b>You send what you published.</b><span>A deck, a members' briefing, a report.</span></div></li>
+        <li><span class="stop">2</span><div><b>We note every official number in it.</b><span>Each one is matched to its figure on this board.</span></div></li>
+        <li><span class="stop">3</span><div><b>A figure is revised.</b><span>We find the exact sentence it touches.</span></div></li>
+        <li><span class="stop">4</span><div><b>You get a sourced fix.</b><span>The new wording, the new number, the official link.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" id="sources">
+  <div class="wrap foot-grid">
+    <div>
+      <h3>Where the numbers come from</h3>
+      <p>Official releases from the Singapore Department of Statistics via data.gov.sg (Singapore Open Data Licence), the Ministry of Trade and Industry's GDP estimates and Economic Survey, and the Ministry of Manpower's labour market releases.</p>
+      <span class="inspect">Checked 19 Nov 2026 · SingStat · MTI · MOM</span>
+    </div>
+    <div>
+      <h3>Revisionpedia</h3>
+      <ul>
+        <li><a href="#board">The board of all 60 figures</a></li>
+        <li><a href="figure.html">Example: Manufacturing, Q3 2025</a></li>
+        <li><a href="/how-corrections-work/">How corrections work</a></li>
+        <li><a href="/sources-and-licences/">Sources and licences</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Built by Recall Press</h3>
+      <p>Free to read and cite. Spotted a wrong number? <a href="/cover-my-briefing/?intent=correction">Report a correction</a>.</p>
+      <p><a href="/cover-my-briefing/">Cover my briefing</a></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="train" id="train" aria-labelledby="tr-title">
+  <div class="tr-in">
+    <div class="tr-top"><span class="board-label" id="tr-kicker">Platform</span><button class="tr-close" id="tr-close" type="button" aria-label="Close">×</button></div>
+    <div class="tr-name"><span class="plat" id="tr-plat"></span><h3 id="tr-title"></h3></div>
+    <div class="tr-vals">
+      <div><span class="board-label">First published</span><span id="tr-first" data-label="First published"></span></div>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+      <div><span class="board-label">Now</span><span id="tr-now" data-label="Now"></span></div>
+    </div>
+    <div id="tr-chip"></div>
+    <p class="tr-impact" id="tr-impact"></p>
+    <span class="board-label">Every reading</span>
+    <ol class="tt" id="tr-tt"></ol>
+    <div class="tr-actions" id="tr-actions"></div>
+  </div>
+</dialog>
+
+<script>
+window.RP = {"checked":"2026-11-19","golden":"sg-gdp-manufacturing-yoy-2025-q3","platforms":[{"id":"sg-gdp-overall-qoq","no":1,"name":"Overall economy","basis":"growth on the quarter","code":"GDP Q","revised":6,"periods":7,"cross":2},{"id":"sg-gdp-overall-yoy","no":2,"name":"Overall economy","basis":"growth on the year","code":"GDP Y","revised":5,"periods":7,"cross":2},{"id":"sg-gdp-manufacturing-qoq","no":3,"name":"Manufacturing","basis":"growth on the quarter","code":"MFG Q","revised":6,"periods":7,"cross":2},{"id":"sg-gdp-manufacturing-yoy","no":4,"name":"Manufacturing","basis":"growth on the year","code":"MFG Y","revised":6,"periods":7,"cross":1},{"id":"sg-gdp-services-qoq","no":5,"name":"Services","basis":"growth on the quarter","code":"SVC Q","revised":6,"periods":7,"cross":3},{"id":"sg-gdp-services-yoy","no":6,"name":"Services","basis":"growth on the year","code":"SVC Y","revised":6,"periods":7,"cross":2},{"id":"sg-gdp-construction-qoq","no":7,"name":"Construction","basis":"growth on the quarter","code":"CON Q","revised":6,"periods":7,"cross":2},{"id":"sg-gdp-construction-yoy","no":8,"name":"Construction","basis":"growth on the year","code":"CON Y","revised":6,"periods":7,"cross":2},{"id":"sg-employment-change","no":9,"name":"Jobs","basis":"change in employment","code":"JOBS","revised":5,"periods":6,"cross":1},{"id":"sg-unemployment","no":10,"name":"Unemployment","basis":"rate","code":"UNEMP","revised":4,"periods":7,"cross":1}],"figs":[{"s":"sg-employment-change-2025-q1","i":"sg-employment-change","p":"2025-Q1","u":"persons","f":6900.0,"fd":"2025-05-22","n":6900.0,"nd":"2026-05-25","r":false,"cs":false,"ct":false,"th":10000,"k":"same","kl":"Never changed","c":0,"im":"A slide using the first figure still gives the same number in every release shown.","v":[[6900.0,"2025-05-22","Economic Survey of Singapore — 2025-Q1","https://www.singstat.gov.sg/files/3e690ced-275f-4ebc-a26e-19d3453308be.pdf"],[6900.0,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[6900.0,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[6900.0,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[6900.0,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"]]},{"s":"sg-employment-change-2025-q2","i":"sg-employment-change","p":"2025-Q2","u":"persons","f":10800.0,"fd":"2025-08-12","n":12900.0,"nd":"2026-08-11","r":true,"cs":false,"ct":false,"th":10000,"k":"changed","kl":"Changed","c":1,"im":"A slide quoting 10,800 people understates the current figure by 2,100 people.","v":[[10800.0,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[12900.0,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[12900.0,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[12900.0,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[12900.0,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-employment-change-2025-q3","i":"sg-employment-change","p":"2025-Q3","u":"persons","f":29900.0,"fd":"2025-11-21","n":30200.0,"nd":"2026-08-11","r":true,"cs":false,"ct":false,"th":10000,"k":"changed","kl":"Changed","c":1,"im":"A slide quoting 29,900 people understates the current figure by 300 people.","v":[[29900.0,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[30200.0,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[30200.0,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[30200.0,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-employment-change-2025-q4","i":"sg-employment-change","p":"2025-Q4","u":"persons","f":22700.0,"fd":"2026-02-10","n":20800.0,"nd":"2026-08-11","r":true,"cs":false,"ct":false,"th":10000,"k":"changed","kl":"Changed","c":1,"im":"A slide quoting 22,700 people overstates the current figure by 1,900 people.","v":[[22700.0,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[20800.0,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[20800.0,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-employment-change-2026-q1","i":"sg-employment-change","p":"2026-Q1","u":"persons","f":8600.0,"fd":"2026-05-25","n":13000.0,"nd":"2026-08-11","r":true,"cs":false,"ct":true,"th":10000,"k":"flipped","kl":"Crossed 10,000","c":1,"im":"A slide putting the figure below 10,000 people would now be wrong. It is at or above that line.","v":[[8600.0,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[13000.0,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-employment-change-2026-q2","i":"sg-employment-change","p":"2026-Q2","u":"persons","f":14000.0,"fd":"2026-08-11","n":14700.0,"nd":"2026-11-19","r":true,"cs":false,"ct":false,"th":10000,"k":"changed","kl":"Changed","c":1,"im":"A slide quoting 14,000 people understates the current figure by 700 people.","v":[[14000.0,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[14700.0,"2026-11-19","data.gov.sg snapshot, first observed on this date","https://data.gov.sg/api/action/datastore_search?resource_id=d_31dec7667bc2c6b945a262cd60958eaf&limit=100"]]},{"s":"sg-gdp-construction-qoq-2025-q1","i":"sg-gdp-construction-qoq","p":"2025-Q1","u":"%","f":-2.3,"fd":"2025-04-14","n":-0.8,"nd":"2026-05-25","r":true,"cs":false,"ct":false,"th":1,"k":"changed","kl":"Changed","c":5,"im":"A slide quoting -2.3% understates the current figure by 1.5 percentage points.","v":[[-2.3,"2025-04-14","Advance GDP estimates — 2025-Q1","https://www.singstat.gov.sg/files/c7873595-5970-4225-9219-d7fff255735d.pdf"],[-1.4,"2025-05-22","Economic Survey of Singapore — 2025-Q1","https://www.singstat.gov.sg/files/3e690ced-275f-4ebc-a26e-19d3453308be.pdf"],[-1.8,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[-2.0,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[-2.5,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[-2.5,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[-2.5,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[-0.8,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[-0.8,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[-0.8,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"]]},{"s":"sg-gdp-construction-qoq-2025-q2","i":"sg-gdp-construction-qoq","p":"2025-Q2","u":"%","f":4.4,"fd":"2025-07-14","n":4.8,"nd":"2026-08-11","r":true,"cs":false,"ct":false,"th":1,"k":"changed","kl":"Changed","c":3,"im":"A slide quoting 4.4% understates the current figure by 0.4 percentage points.","v":[[4.4,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[5.7,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[6.5,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[6.5,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[6.5,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[4.8,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[4.8,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[4.8,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[4.8,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[4.8,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-gdp-construction-qoq-2025-q3","i":"sg-gdp-construction-qoq","p":"2025-Q3","u":"%","f":-1.2,"fd":"2025-10-14","n":0.6,"nd":"2026-10-14","r":true,"cs":true,"ct":false,"th":1,"k":"flipped","kl":"Flipped","c":3,"im":"A slide describing a contraction would give the wrong direction. The current figure shows growth.","v":[[-1.2,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[-0.7,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[0.7,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[0.6,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[0.6,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[0.6,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[0.6,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[0.6,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[0.6,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-construction-qoq-2025-q4","i":"sg-gdp-construction-qoq","p":"2025-Q4","u":"%","f":-0.4,"fd":"2026-01-02","n":0.2,"nd":"2026-10-14","r":true,"cs":true,"ct":false,"th":1,"k":"flipped","kl":"Flipped","c":1,"im":"A slide describing a contraction would give the wrong direction. The current figure shows growth.","v":[[-0.4,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[0.2,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[0.2,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[0.2,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[0.2,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[0.2,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[0.2,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-construction-qoq-2026-q1","i":"sg-gdp-construction-qoq","p":"2026-Q1","u":"%","f":3.7,"fd":"2026-04-14","n":8.0,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":1,"k":"changed","kl":"Changed","c":3,"im":"A slide quoting 3.7% understates the current figure by 4.3 percentage points.","v":[[3.7,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[6.3,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[7.4,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[7.4,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[8.0,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-construction-qoq-2026-q2","i":"sg-gdp-construction-qoq","p":"2026-Q2","u":"%","f":-2.1,"fd":"2026-07-14","n":-2.7,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":1,"k":"changed","kl":"Changed","c":2,"im":"A slide quoting -2.1% overstates the current figure by 0.6 percentage points.","v":[[-2.1,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[-2.5,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[-2.7,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-construction-yoy-2025-q1","i":"sg-gdp-construction-yoy","p":"2025-Q1","u":"%","f":4.6,"fd":"2025-04-14","n":4.2,"nd":"2026-05-25","r":true,"cs":false,"ct":false,"th":5,"k":"changed","kl":"Changed","c":5,"im":"A slide quoting 4.6% overstates the current figure by 0.4 percentage points.","v":[[4.6,"2025-04-14","Advance GDP estimates — 2025-Q1","https://www.singstat.gov.sg/files/c7873595-5970-4225-9219-d7fff255735d.pdf"],[5.5,"2025-05-22","Economic Survey of Singapore — 2025-Q1","https://www.singstat.gov.sg/files/3e690ced-275f-4ebc-a26e-19d3453308be.pdf"],[5.1,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[4.9,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[4.3,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[4.3,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[4.3,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[4.2,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[4.2,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[4.2,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"]]},{"s":"sg-gdp-construction-yoy-2025-q2","i":"sg-gdp-construction-yoy","p":"2025-Q2","u":"%","f":4.9,"fd":"2025-07-14","n":6.6,"nd":"2026-08-11","r":true,"cs":false,"ct":true,"th":5,"k":"flipped","kl":"Crossed 5.0%","c":3,"im":"A slide putting the figure below 5.0% would now be wrong. It is at or above that line.","v":[[4.9,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[6.0,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[6.2,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[6.2,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[6.2,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[6.6,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[6.6,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[6.6,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[6.6,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[6.6,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-gdp-construction-yoy-2025-q3","i":"sg-gdp-construction-yoy","p":"2025-Q3","u":"%","f":3.1,"fd":"2025-10-14","n":5.6,"nd":"2026-10-14","r":true,"cs":false,"ct":true,"th":5,"k":"flipped","kl":"Crossed 5.0%","c":3,"im":"A slide putting the figure below 5.0% would now be wrong. It is at or above that line.","v":[[3.1,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[3.6,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[5.1,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[5.6,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[5.6,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[5.6,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[5.6,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[5.6,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[5.6,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-construction-yoy-2025-q4","i":"sg-gdp-construction-yoy","p":"2025-Q4","u":"%","f":4.2,"fd":"2026-01-02","n":4.6,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":5,"k":"changed","kl":"Changed","c":1,"im":"A slide quoting 4.2% understates the current figure by 0.4 percentage points.","v":[[4.2,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[4.6,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[4.6,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[4.6,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[4.6,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[4.6,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[4.6,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-construction-yoy-2026-q1","i":"sg-gdp-construction-yoy","p":"2026-Q1","u":"%","f":9.0,"fd":"2026-04-14","n":13.5,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":5,"k":"changed","kl":"Changed","c":3,"im":"A slide quoting 9.0% understates the current figure by 4.5 percentage points.","v":[[9.0,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[11.8,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[12.9,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[12.9,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[13.5,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-construction-yoy-2026-q2","i":"sg-gdp-construction-yoy","p":"2026-Q2","u":"%","f":6.2,"fd":"2026-07-14","n":6.1,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":5,"k":"changed","kl":"Changed","c":2,"im":"A slide quoting 6.2% overstates the current figure by 0.1 percentage points.","v":[[6.2,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[5.8,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[6.1,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-manufacturing-qoq-2025-q1","i":"sg-gdp-manufacturing-qoq","p":"2025-Q1","u":"%","f":-4.9,"fd":"2025-04-14","n":0.6,"nd":"2026-05-25","r":true,"cs":true,"ct":false,"th":1,"k":"flipped","kl":"Flipped","c":7,"im":"A slide describing a contraction would give the wrong direction. The current figure shows growth.","v":[[-4.9,"2025-04-14","Advance GDP estimates — 2025-Q1","https://www.singstat.gov.sg/files/c7873595-5970-4225-9219-d7fff255735d.pdf"],[-5.8,"2025-05-22","Economic Survey of Singapore — 2025-Q1","https://www.singstat.gov.sg/files/3e690ced-275f-4ebc-a26e-19d3453308be.pdf"],[-5.5,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[-5.2,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[-5.1,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[-5.1,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[-5.2,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[-1.0,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[0.6,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[0.6,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"]]},{"s":"sg-gdp-manufacturing-qoq-2025-q2","i":"sg-gdp-manufacturing-qoq","p":"2025-Q2","u":"%","f":0.1,"fd":"2025-07-14","n":1.2,"nd":"2026-08-11","r":true,"cs":false,"ct":true,"th":1,"k":"flipped","kl":"Crossed 1.0%","c":6,"im":"A slide putting the figure below 1.0% would now be wrong. It is at or above that line.","v":[[0.1,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[-0.4,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[-0.7,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[-0.6,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[-0.4,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[0.8,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[1.2,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[1.2,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[1.2,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[1.2,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-gdp-manufacturing-qoq-2025-q3","i":"sg-gdp-manufacturing-qoq","p":"2025-Q3","u":"%","f":6.1,"fd":"2025-10-14","n":4.5,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":1,"k":"changed","kl":"Changed","c":4,"im":"A slide quoting 6.1% overstates the current figure by 1.6 percentage points.","v":[[6.1,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[11.3,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[11.1,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[9.3,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[4.5,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[4.5,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[4.5,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[4.5,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[4.5,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-manufacturing-qoq-2025-q4","i":"sg-gdp-manufacturing-qoq","p":"2025-Q4","u":"%","f":9.2,"fd":"2026-01-02","n":4.5,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":1,"k":"changed","kl":"Changed","c":2,"im":"A slide quoting 9.2% overstates the current figure by 4.7 percentage points.","v":[[9.2,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[8.4,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[4.5,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[4.5,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[4.5,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[4.5,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[4.5,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-manufacturing-qoq-2026-q1","i":"sg-gdp-manufacturing-qoq","p":"2026-Q1","u":"%","f":-4.9,"fd":"2026-04-14","n":-2.5,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":1,"k":"changed","kl":"Changed","c":4,"im":"A slide quoting -4.9% understates the current figure by 2.4 percentage points.","v":[[-4.9,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[-2.3,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[-2.2,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[-2.8,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[-2.5,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-manufacturing-qoq-2026-q2","i":"sg-gdp-manufacturing-qoq","p":"2026-Q2","u":"%","f":5.3,"fd":"2026-07-14","n":6.3,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":1,"k":"changed","kl":"Changed","c":1,"im":"A slide quoting 5.3% understates the current figure by 1.0 percentage point.","v":[[5.3,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[6.3,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[6.3,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-manufacturing-yoy-2025-q1","i":"sg-gdp-manufacturing-yoy","p":"2025-Q1","u":"%","f":5.0,"fd":"2025-04-14","n":8.6,"nd":"2026-05-25","r":true,"cs":false,"ct":false,"th":5,"k":"changed","kl":"Changed","c":6,"im":"A slide quoting 5.0% understates the current figure by 3.6 percentage points.","v":[[5.0,"2025-04-14","Advance GDP estimates — 2025-Q1","https://www.singstat.gov.sg/files/c7873595-5970-4225-9219-d7fff255735d.pdf"],[4.0,"2025-05-22","Economic Survey of Singapore — 2025-Q1","https://www.singstat.gov.sg/files/3e690ced-275f-4ebc-a26e-19d3453308be.pdf"],[4.4,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[4.7,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[4.8,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[4.8,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[4.7,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[4.7,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[8.6,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[8.6,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"]]},{"s":"sg-gdp-manufacturing-yoy-2025-q2","i":"sg-gdp-manufacturing-yoy","p":"2025-Q2","u":"%","f":5.5,"fd":"2025-07-14","n":10.5,"nd":"2026-08-11","r":true,"cs":false,"ct":false,"th":5,"k":"changed","kl":"Changed","c":6,"im":"A slide quoting 5.5% understates the current figure by 5.0 percentage points.","v":[[5.5,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[5.2,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[5.0,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[5.1,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[5.2,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[5.1,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[10.5,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[10.5,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[10.5,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[10.5,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-gdp-manufacturing-yoy-2025-q3","i":"sg-gdp-manufacturing-yoy","p":"2025-Q3","u":"%","f":0.0,"fd":"2025-10-14","n":4.6,"nd":"2026-10-14","r":true,"cs":true,"ct":false,"th":5,"k":"flipped","kl":"Flipped","c":4,"im":"A slide describing flat output would give the wrong direction. The current figure shows growth.","v":[[0.0,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[5.0,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[4.9,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[5.3,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[4.6,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[4.6,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[4.6,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[4.6,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[4.6,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-manufacturing-yoy-2025-q4","i":"sg-gdp-manufacturing-yoy","p":"2025-Q4","u":"%","f":15.0,"fd":"2026-01-02","n":11.4,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":5,"k":"changed","kl":"Changed","c":2,"im":"A slide quoting 15.0% overstates the current figure by 3.6 percentage points.","v":[[15.0,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[18.8,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[11.4,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[11.4,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[11.4,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[11.4,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[11.4,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-manufacturing-yoy-2026-q1","i":"sg-gdp-manufacturing-yoy","p":"2026-Q1","u":"%","f":5.0,"fd":"2026-04-14","n":7.7,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":5,"k":"changed","kl":"Changed","c":4,"im":"A slide quoting 5.0% understates the current figure by 2.7 percentage points.","v":[[5.0,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[7.9,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[8.0,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[7.3,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[7.7,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-manufacturing-yoy-2026-q2","i":"sg-gdp-manufacturing-yoy","p":"2026-Q2","u":"%","f":12.2,"fd":"2026-07-14","n":12.9,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":5,"k":"changed","kl":"Changed","c":2,"im":"A slide quoting 12.2% understates the current figure by 0.7 percentage points.","v":[[12.2,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[12.5,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[12.9,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-overall-qoq-2025-q1","i":"sg-gdp-overall-qoq","p":"2025-Q1","u":"%","f":-0.8,"fd":"2025-04-14","n":0.6,"nd":"2026-05-25","r":true,"cs":true,"ct":false,"th":1,"k":"flipped","kl":"Flipped","c":4,"im":"A slide describing a contraction would give the wrong direction. The current figure shows growth.","v":[[-0.8,"2025-04-14","Advance GDP estimates — 2025-Q1","https://www.singstat.gov.sg/files/c7873595-5970-4225-9219-d7fff255735d.pdf"],[-0.6,"2025-05-22","Economic Survey of Singapore — 2025-Q1","https://www.singstat.gov.sg/files/3e690ced-275f-4ebc-a26e-19d3453308be.pdf"],[-0.5,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[-0.5,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[-0.5,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[-0.5,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[-0.5,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[0.1,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[0.6,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[0.6,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"]]},{"s":"sg-gdp-overall-qoq-2025-q2","i":"sg-gdp-overall-qoq","p":"2025-Q2","u":"%","f":1.4,"fd":"2025-07-14","n":1.8,"nd":"2026-08-11","r":true,"cs":false,"ct":false,"th":1,"k":"changed","kl":"Changed","c":5,"im":"A slide quoting 1.4% understates the current figure by 0.4 percentage points.","v":[[1.4,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[1.4,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[1.5,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[1.7,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[1.8,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[1.7,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[1.8,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[1.8,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[1.8,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[1.8,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-gdp-overall-qoq-2025-q3","i":"sg-gdp-overall-qoq","p":"2025-Q3","u":"%","f":1.3,"fd":"2025-10-14","n":1.9,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":1,"k":"changed","kl":"Changed","c":3,"im":"A slide quoting 1.3% understates the current figure by 0.6 percentage points.","v":[[1.3,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[2.4,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[2.4,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[2.6,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[1.9,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[1.9,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[1.9,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[1.9,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[1.9,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-overall-qoq-2025-q4","i":"sg-gdp-overall-qoq","p":"2025-Q4","u":"%","f":1.9,"fd":"2026-01-02","n":1.3,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":1,"k":"changed","kl":"Changed","c":2,"im":"A slide quoting 1.9% overstates the current figure by 0.6 percentage points.","v":[[1.9,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[2.1,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[1.3,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[1.3,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[1.3,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[1.3,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[1.3,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-overall-qoq-2026-q1","i":"sg-gdp-overall-qoq","p":"2026-Q1","u":"%","f":-0.3,"fd":"2026-04-14","n":1.4,"nd":"2026-10-14","r":true,"cs":true,"ct":true,"th":1,"k":"flipped","kl":"Flipped","c":4,"im":"A slide describing a contraction would give the wrong direction. The current figure shows growth.","v":[[-0.3,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[1.0,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[1.3,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[1.2,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[1.4,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-overall-qoq-2026-q2","i":"sg-gdp-overall-qoq","p":"2026-Q2","u":"%","f":1.1,"fd":"2026-07-14","n":1.5,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":1,"k":"changed","kl":"Changed","c":2,"im":"A slide quoting 1.1% understates the current figure by 0.4 percentage points.","v":[[1.1,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[1.4,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[1.5,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-overall-yoy-2025-q1","i":"sg-gdp-overall-yoy","p":"2025-Q1","u":"%","f":3.8,"fd":"2025-04-14","n":4.5,"nd":"2026-05-25","r":true,"cs":false,"ct":false,"th":6,"k":"changed","kl":"Changed","c":4,"im":"A slide quoting 3.8% understates the current figure by 0.7 percentage points.","v":[[3.8,"2025-04-14","Advance GDP estimates — 2025-Q1","https://www.singstat.gov.sg/files/c7873595-5970-4225-9219-d7fff255735d.pdf"],[3.9,"2025-05-22","Economic Survey of Singapore — 2025-Q1","https://www.singstat.gov.sg/files/3e690ced-275f-4ebc-a26e-19d3453308be.pdf"],[4.1,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[4.1,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[4.1,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[4.1,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[4.1,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[3.9,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[4.5,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[4.5,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"]]},{"s":"sg-gdp-overall-yoy-2025-q2","i":"sg-gdp-overall-yoy","p":"2025-Q2","u":"%","f":4.3,"fd":"2025-07-14","n":5.4,"nd":"2026-08-11","r":true,"cs":false,"ct":false,"th":6,"k":"changed","kl":"Changed","c":6,"im":"A slide quoting 4.3% understates the current figure by 1.1 percentage points.","v":[[4.3,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[4.4,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[4.5,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[4.7,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[4.8,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[4.6,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[5.4,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[5.4,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[5.4,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[5.4,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-gdp-overall-yoy-2025-q3","i":"sg-gdp-overall-yoy","p":"2025-Q3","u":"%","f":2.9,"fd":"2025-10-14","n":4.5,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":6,"k":"changed","kl":"Changed","c":4,"im":"A slide quoting 2.9% understates the current figure by 1.6 percentage points.","v":[[2.9,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[4.2,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[4.3,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[4.6,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[4.5,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[4.5,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[4.5,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[4.5,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[4.5,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-overall-yoy-2025-q4","i":"sg-gdp-overall-yoy","p":"2025-Q4","u":"%","f":5.7,"fd":"2026-01-02","n":5.7,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":6,"k":"changed","kl":"Changed","c":2,"im":"A slide using the first figure is numerically right again. An assertion that the estimate never changed would be wrong.","v":[[5.7,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[6.9,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[5.7,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[5.7,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[5.7,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[5.7,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[5.7,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-overall-yoy-2026-q1","i":"sg-gdp-overall-yoy","p":"2026-Q1","u":"%","f":4.6,"fd":"2026-04-14","n":6.4,"nd":"2026-10-14","r":true,"cs":false,"ct":true,"th":6,"k":"flipped","kl":"Crossed 6.0%","c":3,"im":"A slide putting the figure below 6.0% would now be wrong. It is at or above that line.","v":[[4.6,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[6.0,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[6.3,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[6.3,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[6.4,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-overall-yoy-2026-q2","i":"sg-gdp-overall-yoy","p":"2026-Q2","u":"%","f":5.7,"fd":"2026-07-14","n":6.2,"nd":"2026-10-14","r":true,"cs":false,"ct":true,"th":6,"k":"flipped","kl":"Crossed 6.0%","c":2,"im":"A slide putting the figure below 6.0% would now be wrong. It is at or above that line.","v":[[5.7,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[5.9,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[6.2,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-services-qoq-2025-q1","i":"sg-gdp-services-qoq","p":"2025-Q1","u":"%","f":0.3,"fd":"2025-04-14","n":0.7,"nd":"2026-05-25","r":true,"cs":false,"ct":false,"th":1,"k":"changed","kl":"Changed","c":3,"im":"A slide quoting 0.3% understates the current figure by 0.4 percentage points.","v":[[0.3,"2025-04-14","Advance GDP estimates — 2025-Q1","https://www.singstat.gov.sg/files/c7873595-5970-4225-9219-d7fff255735d.pdf"],[0.5,"2025-05-22","Economic Survey of Singapore — 2025-Q1","https://www.singstat.gov.sg/files/3e690ced-275f-4ebc-a26e-19d3453308be.pdf"],[0.6,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[0.6,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[0.6,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[0.6,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[0.6,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[0.7,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[0.7,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[0.7,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"]]},{"s":"sg-gdp-services-qoq-2025-q2","i":"sg-gdp-services-qoq","p":"2025-Q2","u":"%","f":1.4,"fd":"2025-07-14","n":1.9,"nd":"2026-08-11","r":true,"cs":false,"ct":false,"th":1,"k":"changed","kl":"Changed","c":5,"im":"A slide quoting 1.4% understates the current figure by 0.5 percentage points.","v":[[1.4,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[1.5,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[1.7,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[1.9,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[2.0,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[1.9,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[1.9,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[1.9,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[1.9,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[1.9,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-gdp-services-qoq-2025-q3","i":"sg-gdp-services-qoq","p":"2025-Q3","u":"%","f":0.2,"fd":"2025-10-14","n":1.2,"nd":"2026-10-14","r":true,"cs":false,"ct":true,"th":1,"k":"flipped","kl":"Crossed 1.0%","c":3,"im":"A slide putting the figure below 1.0% would now be wrong. It is at or above that line.","v":[[0.2,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[0.4,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[0.5,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[1.2,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[1.2,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[1.2,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[1.2,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[1.2,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[1.2,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-services-qoq-2025-q4","i":"sg-gdp-services-qoq","p":"2025-Q4","u":"%","f":0.8,"fd":"2026-01-02","n":1.0,"nd":"2026-10-14","r":true,"cs":false,"ct":true,"th":1,"k":"flipped","kl":"Crossed 1.0%","c":1,"im":"A slide putting the figure below 1.0% would now be wrong. It is at or above that line.","v":[[0.8,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[1.0,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[1.0,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[1.0,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[1.0,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[1.0,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[1.0,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-services-qoq-2026-q1","i":"sg-gdp-services-qoq","p":"2026-Q1","u":"%","f":0.6,"fd":"2026-04-14","n":2.1,"nd":"2026-10-14","r":true,"cs":false,"ct":true,"th":1,"k":"flipped","kl":"Crossed 1.0%","c":3,"im":"A slide putting the figure below 1.0% would now be wrong. It is at or above that line.","v":[[0.6,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[1.6,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[2.0,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[2.1,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[2.1,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-services-qoq-2026-q2","i":"sg-gdp-services-qoq","p":"2026-Q2","u":"%","f":0.3,"fd":"2026-07-14","n":0.7,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":1,"k":"changed","kl":"Changed","c":2,"im":"A slide quoting 0.3% understates the current figure by 0.4 percentage points.","v":[[0.3,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[0.5,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[0.7,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-services-yoy-2025-q1","i":"sg-gdp-services-yoy","p":"2025-Q1","u":"%","f":3.4,"fd":"2025-04-14","n":3.5,"nd":"2026-05-25","r":true,"cs":false,"ct":false,"th":5,"k":"changed","kl":"Changed","c":5,"im":"A slide quoting 3.4% understates the current figure by 0.1 percentage points.","v":[[3.4,"2025-04-14","Advance GDP estimates — 2025-Q1","https://www.singstat.gov.sg/files/c7873595-5970-4225-9219-d7fff255735d.pdf"],[3.6,"2025-05-22","Economic Survey of Singapore — 2025-Q1","https://www.singstat.gov.sg/files/3e690ced-275f-4ebc-a26e-19d3453308be.pdf"],[3.7,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[3.8,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[3.8,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[3.7,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[3.7,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[3.5,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[3.5,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[3.5,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"]]},{"s":"sg-gdp-services-yoy-2025-q2","i":"sg-gdp-services-yoy","p":"2025-Q2","u":"%","f":4.1,"fd":"2025-07-14","n":4.5,"nd":"2026-08-11","r":true,"cs":false,"ct":false,"th":5,"k":"changed","kl":"Changed","c":5,"im":"A slide quoting 4.1% understates the current figure by 0.4 percentage points.","v":[[4.1,"2025-07-14","Advance GDP estimates — 2025-Q2","https://www.singstat.gov.sg/files/cc0d17f8-3325-4a3b-8e7d-54f3131c73fe.pdf"],[4.3,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[4.5,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[4.7,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[4.8,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[4.5,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[4.5,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[4.5,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[4.5,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[4.5,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-gdp-services-yoy-2025-q3","i":"sg-gdp-services-yoy","p":"2025-Q3","u":"%","f":3.5,"fd":"2025-10-14","n":4.3,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":5,"k":"changed","kl":"Changed","c":3,"im":"A slide quoting 3.5% understates the current figure by 0.8 percentage points.","v":[[3.5,"2025-10-14","Advance GDP estimates — 2025-Q3","https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf"],[3.9,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[4.1,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[4.3,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[4.3,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[4.3,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[4.3,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[4.3,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[4.3,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-services-yoy-2025-q4","i":"sg-gdp-services-yoy","p":"2025-Q4","u":"%","f":3.8,"fd":"2026-01-02","n":4.8,"nd":"2026-10-14","r":true,"cs":false,"ct":false,"th":5,"k":"changed","kl":"Changed","c":1,"im":"A slide quoting 3.8% understates the current figure by 1.0 percentage point.","v":[[3.8,"2026-01-02","Advance GDP estimates — 2025-Q4","https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf"],[4.8,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[4.8,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[4.8,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[4.8,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[4.8,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[4.8,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-services-yoy-2026-q1","i":"sg-gdp-services-yoy","p":"2026-Q1","u":"%","f":4.7,"fd":"2026-04-14","n":6.3,"nd":"2026-10-14","r":true,"cs":false,"ct":true,"th":5,"k":"flipped","kl":"Crossed 5.0%","c":3,"im":"A slide putting the figure below 5.0% would now be wrong. It is at or above that line.","v":[[4.7,"2026-04-14","Advance GDP estimates — 2026-Q1","https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf"],[5.7,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[6.2,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[6.3,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[6.3,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-gdp-services-yoy-2026-q2","i":"sg-gdp-services-yoy","p":"2026-Q2","u":"%","f":4.6,"fd":"2026-07-14","n":5.2,"nd":"2026-10-14","r":true,"cs":false,"ct":true,"th":5,"k":"flipped","kl":"Crossed 5.0%","c":2,"im":"A slide putting the figure below 5.0% would now be wrong. It is at or above that line.","v":[[4.6,"2026-07-14","Advance GDP estimates — 2026-Q2","https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf"],[4.9,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[5.2,"2026-10-14","Advance GDP estimates — 2026-Q3","https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf"]]},{"s":"sg-unemployment-2025-q1","i":"sg-unemployment","p":"2025-Q1","u":"%","f":2.1,"fd":"2025-05-22","n":2.0,"nd":"2026-05-25","r":true,"cs":false,"ct":false,"th":2,"k":"changed","kl":"Changed","c":1,"im":"A slide quoting 2.1% overstates the current figure by 0.1 percentage points.","v":[[2.1,"2025-05-22","Economic Survey of Singapore — 2025-Q1","https://www.singstat.gov.sg/files/3e690ced-275f-4ebc-a26e-19d3453308be.pdf"],[2.0,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[2.0,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[2.0,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[2.0,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"]]},{"s":"sg-unemployment-2025-q2","i":"sg-unemployment","p":"2025-Q2","u":"%","f":2.1,"fd":"2025-08-12","n":2.0,"nd":"2026-08-11","r":true,"cs":false,"ct":false,"th":2,"k":"changed","kl":"Changed","c":1,"im":"A slide quoting 2.1% overstates the current figure by 0.1 percentage points.","v":[[2.1,"2025-08-12","Economic Survey of Singapore — 2025-Q2","https://www.singstat.gov.sg/files/e1a1dcd8-a96c-4bb9-a250-b826569ba88f.pdf"],[2.0,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[2.0,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[2.0,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[2.0,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-unemployment-2025-q3","i":"sg-unemployment","p":"2025-Q3","u":"%","f":2.0,"fd":"2025-11-21","n":2.0,"nd":"2026-08-11","r":false,"cs":false,"ct":false,"th":2,"k":"same","kl":"Never changed","c":0,"im":"A slide using the first figure still gives the same number in every release shown.","v":[[2.0,"2025-11-21","Economic Survey of Singapore — 2025-Q3","https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf"],[2.0,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[2.0,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[2.0,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-unemployment-2025-q4","i":"sg-unemployment","p":"2025-Q4","u":"%","f":2.0,"fd":"2026-02-10","n":2.0,"nd":"2026-08-11","r":false,"cs":false,"ct":false,"th":2,"k":"same","kl":"Never changed","c":0,"im":"A slide using the first figure still gives the same number in every release shown.","v":[[2.0,"2026-02-10","Economic Survey of Singapore — 2025-Q4","https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf"],[2.0,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[2.0,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-unemployment-2026-q1","i":"sg-unemployment","p":"2026-Q1","u":"%","f":2.1,"fd":"2026-05-25","n":2.0,"nd":"2026-08-11","r":true,"cs":false,"ct":false,"th":2,"k":"changed","kl":"Changed","c":1,"im":"A slide quoting 2.1% overstates the current figure by 0.1 percentage points.","v":[[2.1,"2026-05-25","Economic Survey of Singapore — 2026-Q1","https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf"],[2.0,"2026-07-31","Labour Market Advance Release, Q2 2026","https://www.mom.gov.sg/newsroom/press-releases/2026/0731-labour-market-advance-release-2q-2026"],[2.0,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"]]},{"s":"sg-unemployment-2026-q2","i":"sg-unemployment","p":"2026-Q2","u":"%","f":2.0,"fd":"2026-07-31","n":1.9,"nd":"2026-10-30","r":true,"cs":false,"ct":true,"th":2,"k":"flipped","kl":"Crossed 2.0%","c":1,"im":"A slide putting the figure at or above 2.0% would now be wrong. It is below that line.","v":[[2.0,"2026-07-31","Labour Market Advance Release, Q2 2026","https://www.mom.gov.sg/newsroom/press-releases/2026/0731-labour-market-advance-release-2q-2026"],[2.0,"2026-08-11","Economic Survey of Singapore — 2026-Q2","https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf"],[1.9,"2026-09-21","Labour Market Report, Q2 2026","https://www.mom.gov.sg/newsroom/press-releases/2026/0921-labour-market-report---second-quarter-2026"],[1.9,"2026-10-30","Labour Market Advance Release, Q3 2026","https://www.mom.gov.sg/-/media/mom/documents/press-releases/2026/lmar-3q-2026-public-report.pdf"]]}]};
+/* Split-flap modules. No dependencies. window.Flap.make / .set / .instant */
+(function () {
+  var GLYPHS = "0123456789";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function half(cls, ch) {
+    var h = document.createElement("span");
+    h.className = "h " + cls;
+    var i = document.createElement("i");
+    i.textContent = ch === " " ? " " : ch;
+    h.appendChild(i);
+    return h;
+  }
+  function setHalf(h, ch) { h.firstChild.textContent = ch === " " ? " " : ch; }
+
+  function module(ch) {
+    var el = document.createElement("span");
+    el.className = "fl";
+    el.setAttribute("aria-hidden", "true");
+    el.appendChild(half("t", ch));
+    el.appendChild(half("b", ch));
+    el._ch = ch; el._tok = 0;
+    if (ch === " ") el.classList.add("sp0");
+    return el;
+  }
+
+  function make(box, text) {
+    box.textContent = "";
+    box.classList.add("flaps");
+    for (var k = 0; k < text.length; k++) box.appendChild(module(text[k]));
+    label(box, text);
+    return box;
+  }
+
+  function label(box, text) {
+    var l = box.getAttribute("data-label");
+    box.setAttribute("role", "img");
+    box.setAttribute("aria-label", (l ? l + ": " : "") + text.trim());
+  }
+
+  function ensure(box, len) {
+    while (box.children.length < len) box.insertBefore(module(" "), box.firstChild);
+    while (box.children.length > len) box.removeChild(box.firstChild);
+  }
+
+  function flipOnce(el, from, to, dur, tok) {
+    return new Promise(function (res) {
+      var t = el.children[0], b = el.children[1];
+      var lt = half("t lf", from), lb = half("b lf", to);
+      el.appendChild(lt); el.appendChild(lb);
+      setHalf(t, to);
+      lb.style.transform = "rotateX(90deg)";
+      var a1 = lt.animate(
+        [{ transform: "rotateX(0deg)", filter: "brightness(1)" }, { transform: "rotateX(-90deg)", filter: "brightness(.55)" }],
+        { duration: dur / 2, easing: "cubic-bezier(.55,0,.9,.45)", fill: "forwards" }
+      );
+      a1.onfinish = function () {
+        lt.remove();
+        if (tok !== el._tok) { lb.remove(); return res(); }
+        var a2 = lb.animate(
+          [{ transform: "rotateX(90deg)", filter: "brightness(1.5)" }, { transform: "rotateX(-6deg)", offset: 0.82 }, { transform: "rotateX(0deg)", filter: "brightness(1)" }],
+          { duration: dur / 2 + 30, easing: "cubic-bezier(.2,.6,.35,1)", fill: "forwards" }
+        );
+        a2.onfinish = function () { lb.remove(); if (tok === el._tok) setHalf(b, to); res(); };
+      };
+    });
+  }
+
+  function path(from, to, max) {
+    var a = GLYPHS.indexOf(from), z = GLYPHS.indexOf(to);
+    if (a < 0 || z < 0) return [to];
+    var seq = [], n = (z - a + GLYPHS.length) % GLYPHS.length;
+    for (var s = 1; s <= n; s++) seq.push(GLYPHS[(a + s) % GLYPHS.length]);
+    if (seq.length <= max) return seq;
+    var out = [];
+    for (var q = 1; q < max; q++) out.push(seq[Math.floor((q * seq.length) / max) - 1]);
+    out.push(to);
+    return out;
+  }
+
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function setModule(el, to, delay, opts) {
+    if (to === el._ch) return Promise.resolve();
+    var tok = ++el._tok, from = el._ch;
+    Array.prototype.slice.call(el.querySelectorAll(".lf")).forEach(function (n) { n.remove(); });
+    setHalf(el.children[0], from); setHalf(el.children[1], from);
+    el._ch = to;
+    if (reduce || opts.instant) {
+      setHalf(el.children[0], to); setHalf(el.children[1], to);
+      el.classList.toggle("sp0", to === " ");
+      return Promise.resolve();
+    }
+    el.classList.remove("sp0");
+    var steps = path(from, to, opts.cycles || 4);
+    var dur = opts.step || 150;
+    var p = wait(delay);
+    steps.forEach(function (g, idx) {
+      p = p.then(function () {
+        if (tok !== el._tok) return;
+        var prev = idx === 0 ? from : steps[idx - 1];
+        return flipOnce(el, prev, g, dur, tok);
+      });
+    });
+    return p.then(function () { if (tok === el._tok) { setHalf(el.children[0], to); setHalf(el.children[1], to); el.classList.toggle("sp0", to === " "); } });
+  }
+
+  /* set(box, text, {delay, stagger, step, cycles, instant}) */
+  function set(box, text, opts) {
+    opts = opts || {};
+    ensure(box, text.length);
+    var mods = box.children, all = [];
+    for (var k = 0; k < text.length; k++) {
+      all.push(setModule(mods[k], text[k], (opts.delay || 0) + k * (opts.stagger == null ? 40 : opts.stagger), opts));
+    }
+    label(box, text);
+    return Promise.all(all);
+  }
+
+  window.Flap = { make: make, set: set, reduce: reduce, pad: function (s, n) { s = String(s); while (s.length < n) s = " " + s; return s; } };
+})();
+
+</script>
+<script>
+(function () {
+  var RP = window.RP, F = window.Flap;
+  var MINUS = "−";
+  var byId = {}; RP.figs.forEach(function (f) { byId[f.s] = f; });
+  var plat = {}; RP.platforms.forEach(function (p) { plat[p.id] = p; });
+  var QS = ["2025-Q1", "2025-Q2", "2025-Q3", "2025-Q4", "2026-Q1", "2026-Q2"];
+
+  function fmt(v, u) {
+    var s = u === "%" ? Math.abs(v).toFixed(1) + "%" : Math.abs(Math.round(v)).toLocaleString("en-SG");
+    return v < 0 ? MINUS + s : s;
+  }
+  function ql(p) { var a = p.split("-"); return a[1] + " " + a[0]; }
+  function df(iso) {
+    var d = new Date(iso + "T00:00:00+08:00");
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Singapore" });
+  }
+  function nameOf(f) { var p = plat[f.i]; return p.name + ", " + p.basis + ", " + ql(f.p); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  /* ---- station clock ---- */
+  var clock = document.getElementById("clock");
+  function tick() {
+    clock.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Singapore" });
+  }
+  tick(); setInterval(tick, 15000);
+
+  /* ---- hero board: one figure, nine readings ---- */
+  var G = byId[RP.golden];
+  var hbFirst = document.getElementById("hb-first"), hbNow = document.getElementById("hb-now");
+  var hbDate = document.getElementById("hb-now-date"), hbLabel = document.getElementById("hb-now-label");
+  var hbChip = document.getElementById("hb-chip"), hbRel = document.getElementById("hb-release");
+  var ticks = document.getElementById("hb-ticks"), ticket = document.getElementById("ticket");
+  F.make(hbFirst, fmt(G.f, G.u));
+  F.make(hbNow, fmt(G.v[0][0], G.u));
+  G.v.forEach(function () { ticks.appendChild(el("span")); });
+
+  function agency(rel) { return rel.indexOf("Advance") === 0 || rel.indexOf("Economic Survey") === 0 ? rel.split(" —")[0] + ", MTI" : rel; }
+  function showReading(i, instant) {
+    var v = G.v[i], prev = i ? G.v[i - 1][0] : v[0];
+    F.set(hbNow, fmt(v[0], G.u), { instant: instant, stagger: 70, step: 170, cycles: 5 });
+    hbDate.textContent = df(v[1]);
+    hbLabel.textContent = i === G.v.length - 1 ? "Now · reading " + (i + 1) + " of " + G.v.length : "Reading " + (i + 1) + " of " + G.v.length;
+    hbRel.textContent = agency(v[2]);
+    if (i === 0) { hbChip.className = "chip same"; hbChip.textContent = "As first published"; }
+    else if (v[0] !== prev) { hbChip.className = "chip changed blink"; hbChip.textContent = (v[0] > prev ? "Revised up " : "Revised down ") + Math.abs(v[0] - prev).toFixed(1) + " pts"; }
+    else { hbChip.className = "chip changed"; hbChip.textContent = "Changed since first published"; }
+    Array.prototype.forEach.call(ticks.children, function (t, k) {
+      t.className = k === i ? "cur" : k < i ? (G.v[k][0] !== (k ? G.v[k - 1][0] : G.v[k][0]) ? "chg" : "on") : "";
+    });
+  }
+  var heroTimers = [];
+  function playHero() {
+    heroTimers.forEach(clearTimeout); heroTimers = [];
+    ticket.classList.remove("struck", "fixed");
+    showReading(0, true);
+    if (F.reduce) { showReading(G.v.length - 1, true); ticket.classList.add("struck", "fixed"); return; }
+    var seq = [1, 2, 3, 4, G.v.length - 1], t = 1100;
+    seq.forEach(function (i, n) {
+      heroTimers.push(setTimeout(function () {
+        showReading(i);
+        if (n === 0) setTimeout(function () { ticket.classList.add("struck"); }, 650);
+        if (n === seq.length - 1) setTimeout(function () { ticket.classList.add("fixed"); }, 500);
+      }, t));
+      t += n === 0 ? 1700 : 1050;
+    });
+  }
+  document.getElementById("hb-replay").addEventListener("click", playHero);
+  playHero();
+
+  /* ---- counts ---- */
+  var cio = ("IntersectionObserver" in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { runCounts(); cio.disconnect(); } });
+  }, { threshold: 0.5 }) : null;
+  var c57 = document.getElementById("c57"), c18 = document.getElementById("c18"), c24 = document.getElementById("c24");
+  F.make(c57, "  "); F.make(c18, "  "); F.make(c24, "  ");
+  function runCounts() {
+    var nChanged = RP.figs.filter(function (f) { return f.r; }).length;
+    var nCross = RP.figs.filter(function (f) { return f.cs || f.ct; }).length;
+    F.set(c57, F.pad(nChanged, 2), { cycles: 6, step: 140, stagger: 120 });
+    F.set(c18, F.pad(nCross, 2), { delay: 250, cycles: 6, step: 140, stagger: 120 });
+    F.set(c24, "24", { delay: 500, cycles: 5, step: 140, stagger: 120 });
+  }
+  if (cio && !F.reduce) cio.observe(document.querySelector(".counts")); else runCounts();
+
+  /* ---- the board ---- */
+  var grid = document.getElementById("grid"), readout = document.getElementById("readout");
+  var view = "now", filt = "all", platOnly = null, cells = [], rows = {};
+  var head = el("div", "g-head"); head.setAttribute("role", "row");
+  var h0 = el("span", null, "Platform · measure"); h0.setAttribute("role", "columnheader"); head.appendChild(h0);
+  QS.forEach(function (q) { var s = el("span", null, ql(q)); s.setAttribute("role", "columnheader"); head.appendChild(s); });
+  grid.appendChild(head);
+  RP.platforms.forEach(function (p, r) {
+    var row = el("div", "g-row"); row.setAttribute("role", "row"); rows[p.id] = row;
+    var lab = el("div", "g-label"); lab.setAttribute("role", "rowheader");
+    var chip = el("span", "plat", String(p.no)); lab.appendChild(chip);
+    var t = el("span"); t.appendChild(el("b", null, p.name)); t.appendChild(el("span", null, p.basis)); lab.appendChild(t);
+    row.appendChild(lab);
+    QS.forEach(function (q, c) {
+      var f = byId[p.id + "-" + q.toLowerCase()];
+      var b = el("button", "cell k-" + f.k + (f.s === RP.golden ? " gold" : ""));
+      b.type = "button"; b.setAttribute("role", "gridcell"); b.dataset.s = f.s; b.dataset.q = ql(q);
+      b.tabIndex = (r === 0 && c === 0) ? 0 : -1;
+      var fl = el("span"); F.make(fl, F.pad(fmt(f.n, f.u), 6)); b.appendChild(fl);
+      b.appendChild(el("span", "mk"));
+      b._f = f; b._fl = fl; b._r = r; b._c = c;
+      b.setAttribute("aria-label", label(f));
+      row.appendChild(b); cells.push(b);
+    });
+    grid.appendChild(row);
+  });
+  function label(f) {
+    return nameOf(f) + ". First published " + fmt(f.f, f.u) + " on " + df(f.fd) + ". Now " + fmt(f.n, f.u) + ". " + f.kl + ".";
+  }
+  function match(f) {
+    if (platOnly && f.i !== platOnly) return false;
+    if (filt === "changed") return f.r;
+    if (filt === "flipped") return f.cs || f.ct;
+    if (filt === "same") return !f.r;
+    return true;
+  }
+  function applyFilter() {
+    cells.forEach(function (b) { b.classList.toggle("off", !match(b._f)); });
+  }
+  function flipBoard() {
+    cells.forEach(function (b) {
+      var f = b._f, v = view === "now" ? f.n : f.f;
+      F.set(b._fl, F.pad(fmt(v, f.u), 6), { delay: b._r * 55 + b._c * 30, stagger: 35, step: 130, cycles: 3 });
+    });
+  }
+  document.querySelectorAll(".lever button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      view = btn.dataset.view;
+      document.querySelectorAll(".lever button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === btn)); });
+      flipBoard();
+      readout.innerHTML = view === "now" ? "Showing <b>today's</b> figures. Cells with a red corner differ from what was first published." : "Showing what was <b>first published</b>. Flip to Now to see how many moved.";
+    });
+  });
+  document.querySelectorAll("#filters button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filt = btn.dataset.f;
+      document.querySelectorAll("#filters button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === btn)); });
+      applyFilter();
+      var n = cells.filter(function (b) { return match(b._f); }).length;
+      readout.innerHTML = "<b>" + n + "</b> of 60 figures match. The rest are dimmed.";
+    });
+  });
+  function setPlat(id) {
+    platOnly = id;
+    Object.keys(rows).forEach(function (k) { rows[k].classList.toggle("hl", k === id); });
+    var pc = document.getElementById("plat-clear");
+    pc.classList.toggle("on", !!id);
+    if (id) document.getElementById("plat-clear-no").textContent = plat[id].no + " · " + plat[id].name + ", " + plat[id].basis;
+    applyFilter();
+  }
+  document.getElementById("plat-clear-btn").addEventListener("click", function () { setPlat(null); });
+  document.querySelectorAll(".psign").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setPlat(b.dataset.plat);
+      document.getElementById("board").scrollIntoView({ behavior: F.reduce ? "auto" : "smooth", block: "start" });
+      var first = rows[b.dataset.plat].querySelector(".cell");
+      setTimeout(function () { focusCell(first); }, F.reduce ? 0 : 500);
+    });
+  });
+  function describe(b) {
+    var f = b._f;
+    readout.innerHTML = "<b>" + nameOf(f) + "</b> &nbsp;<span class=\"ro-vals\">" + fmt(f.f, f.u) + " → " + fmt(f.n, f.u) +
+      "</span>&nbsp; " + (f.r ? f.c + (f.c === 1 ? " change" : " changes") + " across " + f.v.length + " readings. " : "Same in all " + f.v.length + " readings. ") + f.im;
+  }
+  function focusCell(b) { cells.forEach(function (x) { x.tabIndex = -1; }); b.tabIndex = 0; b.focus({ preventScroll: true }); describe(b); }
+  cells.forEach(function (b) {
+    b.addEventListener("mouseenter", function () { describe(b); });
+    b.addEventListener("focus", function () { describe(b); });
+    b.addEventListener("click", function () { openTrain(b._f.s, b); });
+    b.addEventListener("keydown", function (e) {
+      var r = b._r, c = b._c, k = e.key;
+      if (k === "ArrowRight") c = Math.min(5, c + 1); else if (k === "ArrowLeft") c = Math.max(0, c - 1);
+      else if (k === "ArrowDown") r = Math.min(9, r + 1); else if (k === "ArrowUp") r = Math.max(0, r - 1);
+      else if (k === "Home") c = 0; else if (k === "End") c = 5; else return;
+      e.preventDefault(); focusCell(cells[r * 6 + c]);
+    });
+  });
+  // the board settles into place the first time it is seen
+  if (!F.reduce && "IntersectionObserver" in window) {
+    cells.forEach(function (b) { F.set(b._fl, "      ", { instant: true }); });
+    var bio = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { flipBoard(); bio.disconnect(); }
+    }, { threshold: 0.05 });
+    bio.observe(grid);
+  }
+
+  /* ---- drawer: one train's timetable ---- */
+  var dlg = document.getElementById("train"), opener = null;
+  function openTrain(slug, from) {
+    var f = byId[slug], p = plat[f.i];
+    opener = from || document.activeElement;
+    document.getElementById("tr-kicker").textContent = "Platform " + p.no + " · " + p.code + " · " + ql(f.p);
+    document.getElementById("tr-plat").textContent = p.no;
+    var h = document.getElementById("tr-title"); h.textContent = p.name + " " + ql(f.p);
+    h.appendChild(el("span", null, p.basis));
+    var w = Math.max(fmt(f.f, f.u).length, fmt(f.n, f.u).length);
+    F.make(document.getElementById("tr-first"), F.pad(fmt(f.f, f.u), w));
+    F.make(document.getElementById("tr-now"), F.pad(fmt(f.f, f.u), w));
+    var chip = document.getElementById("tr-chip"); chip.innerHTML = "";
+    chip.appendChild(el("span", "chip " + f.k, f.kl));
+    document.getElementById("tr-impact").textContent = f.im;
+    var tt = document.getElementById("tr-tt"); tt.innerHTML = "";
+    f.v.forEach(function (v, i) {
+      var li = el("li", i && v[0] !== f.v[i - 1][0] ? "c" : "");
+      li.appendChild(el("span", "d", df(v[1])));
+      li.appendChild(el("span", "v", fmt(v[0], f.u)));
+      var a = el("a", null, v[2]); a.href = v[3]; a.rel = "noopener";
+      var s = el("span"); s.appendChild(a); li.appendChild(s);
+      tt.appendChild(li);
+    });
+    var act = document.getElementById("tr-actions"); act.innerHTML = "";
+    var full = el("a", "btn", f.s === RP.golden ? "Open the full page" : "Open the full page");
+    full.href = f.s === RP.golden ? "figure.html" : "/revisions/" + f.s + "/";
+    var cov = el("a", "btn ghost", "Cover my briefing"); cov.href = "/cover-my-briefing/?record=" + f.s + "&intent=coverage";
+    act.appendChild(full); act.appendChild(cov);
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    setTimeout(function () { F.set(document.getElementById("tr-now"), F.pad(fmt(f.n, f.u), w), { stagger: 60, step: 160, cycles: 5 }); }, 250);
+  }
+  function closeTrain() { if (dlg.open) dlg.close(); }
+  document.getElementById("tr-close").addEventListener("click", closeTrain);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) closeTrain(); });
+  dlg.addEventListener("close", function () { if (opener && opener.focus) opener.focus(); });
+  document.querySelectorAll("[data-open]").forEach(function (b) {
+    b.addEventListener("click", function () { openTrain(b.dataset.open, b); });
+  });
+  window.RPopen = openTrain;
+
+  /* ---- lookup ---- */
+  var q = document.getElementById("q"), res = document.getElementById("results"), sel = -1, hits = [];
+  var SYN = {
+    "sg-gdp-overall": ["gdp", "economy", "overall", "growth", "economic"],
+    "sg-gdp-manufacturing": ["manufacturing", "factory", "factories", "output", "industry"],
+    "sg-gdp-services": ["services", "service"],
+    "sg-gdp-construction": ["construction", "building"],
+    "sg-employment-change": ["jobs", "employment", "employed", "hiring", "workers"],
+    "sg-unemployment": ["unemployment", "jobless", "unemployed"]
+  };
+  function search(text) {
+    var t = text.toLowerCase().replace(/[^a-z0-9 ]/g, " ");
+    var words = t.split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    var qm = t.match(/q\s?([1-4])/), ym = t.match(/20(25|26)|\b(25|26)\b/);
+    var qq = qm ? "Q" + qm[1] : null, yy = ym ? "20" + (ym[1] || ym[2]) : null;
+    var yoy = /year|annual|yoy|y\/y/.test(t), qoq = /quarter|qoq|q\/q/.test(t.replace(/q\s?[1-4]/g, ""));
+    return RP.figs.map(function (f) {
+      var score = 0, base = f.i.replace(/-(qoq|yoy)$/, "");
+      (SYN[base] || []).forEach(function (s) { if (words.some(function (w) { return w.length > 2 && s.indexOf(w) === 0; })) score += 3; });
+      var a = f.p.split("-");
+      if (qq) score += a[1] === qq ? 2 : -5;
+      if (yy) score += a[0] === yy ? 2 : -5;
+      if (yoy && /yoy$/.test(f.i)) score += 1;
+      if (qoq && /qoq$/.test(f.i)) score += 1;
+      if (f.s === RP.golden) score += 0.5;
+      if (f.cs || f.ct) score += 0.2;
+      return { f: f, score: score };
+    }).filter(function (h) { return h.score >= 3; })
+      .sort(function (a, b) { return b.score - a.score; }).slice(0, 6).map(function (h) { return h.f; });
+  }
+  function render() {
+    res.innerHTML = ""; sel = hits.length ? 0 : -1;
+    if (!q.value.trim()) { res.hidden = true; q.setAttribute("aria-expanded", "false"); return; }
+    if (!hits.length) {
+      var li = el("li", "empty", "No figure matches yet. Try a measure and a quarter, like “jobs Q1 2026”.");
+      li.setAttribute("role", "option"); res.appendChild(li);
+    }
+    hits.forEach(function (f, i) {
+      var li = el("li"); li.setAttribute("role", "option"); li.id = "opt-" + i;
+      li.setAttribute("aria-selected", String(i === 0));
+      li.appendChild(el("span", "plat", String(plat[f.i].no)));
+      var n = el("span", "r-name"); n.appendChild(el("b", null, plat[f.i].name + " " + ql(f.p))); n.appendChild(el("span", null, plat[f.i].basis + " · " + f.kl)); li.appendChild(n);
+      var v = el("span", "r-vals"); if (f.f !== f.n) v.appendChild(el("s", null, fmt(f.f, f.u))); v.appendChild(document.createTextNode(fmt(f.n, f.u))); li.appendChild(v);
+      li.addEventListener("mousedown", function (e) { e.preventDefault(); choose(i); });
+      res.appendChild(li);
+    });
+    res.hidden = false; q.setAttribute("aria-expanded", "true");
+    q.setAttribute("aria-activedescendant", hits.length ? "opt-0" : "");
+  }
+  function move(d) {
+    if (!hits.length) return;
+    sel = (sel + d + hits.length) % hits.length;
+    Array.prototype.forEach.call(res.children, function (li, i) { li.setAttribute("aria-selected", String(i === sel)); });
+    q.setAttribute("aria-activedescendant", "opt-" + sel);
+  }
+  function choose(i) {
+    var f = hits[i]; if (!f) return;
+    res.hidden = true; q.setAttribute("aria-expanded", "false");
+    openTrain(f.s, q);
+  }
+  q.addEventListener("input", function () { hits = search(q.value); render(); });
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
+    else if (e.key === "Escape") { res.hidden = true; q.setAttribute("aria-expanded", "false"); }
+  });
+  q.addEventListener("blur", function () { setTimeout(function () { res.hidden = true; q.setAttribute("aria-expanded", "false"); }, 120); });
+  document.getElementById("lookup").addEventListener("submit", function (e) {
+    e.preventDefault(); hits = search(q.value);
+    if (hits.length) choose(sel > 0 ? sel : 0); else render();
+  });
+  document.querySelectorAll("[data-try]").forEach(function (b) {
+    b.addEventListener("click", function () { q.value = b.dataset.try; hits = search(q.value); render(); q.focus(); });
+  });
+})();
+</script>
+</body>
+</html>

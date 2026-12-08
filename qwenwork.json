@@ -1,0 +1,9 @@
+{
+  "mcp": {
+    "hashmeta": {
+      "type": "remote",
+      "url": "https://app.hashmeta.ai/api/mcp",
+      "enabled": true
+    }
+  }
+}

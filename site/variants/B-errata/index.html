@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisionpedia · Did the number in your slide change?</title>
+<meta name="description" content="Singapore’s official economic figures are revised after they are published. Revisionpedia shows every change, and what it means for anything you already wrote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/errata.css">
+<style>
+/* ---------- Hero ---------- */
+.hero { padding: clamp(28px, 3.6vw, 48px) 0 clamp(56px, 6vw, 88px); }
+.hero-head { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 24px 56px; align-items: end; }
+.hero h1 { font-size: clamp(42px, 5.6vw, 82px); line-height: .98; letter-spacing: -.03em; font-weight: 500; }
+.hero h1 em { font-style: italic; font-weight: 400; }
+.lede { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.45; color: var(--ink-2); margin: 0 0 .35em; max-width: 34ch; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.hero-body { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 40px 56px; margin-top: clamp(28px, 3vw, 40px); align-items: start; }
+
+.specimen { margin: 0; }
+.sheet {
+  position: relative; background: var(--sheet);
+  border: 1px solid #ddd2bf;
+  box-shadow: 0 1px 0 #fff inset, 0 22px 40px -28px rgba(70, 45, 20, .5), 0 2px 4px -2px rgba(70,45,20,.18);
+  display: grid; grid-template-columns: minmax(0, 1fr) 196px;
+}
+.sheet-main { padding: 22px clamp(20px, 3vw, 40px) 0; min-width: 0; }
+.sheet-head { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--rule); padding-bottom: 9px; font-size: 13px; color: var(--muted); font-style: italic; }
+.sheet-head span:first-child { font-style: normal; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; font-size: 11.5px; }
+.sheet-kicker { margin: 22px 0 0; font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+.sentence { font-size: clamp(32px, 3.7vw, 54px); line-height: 1.5; letter-spacing: -.02em; margin: 6px 0 0; font-weight: 500; font-variation-settings: "opsz" 72; }
+.sentence .ins { font-size: .7em; }
+.sheet-after { margin: 4px 0 0; font-size: 17px; color: var(--muted); max-width: 40ch; }
+.sheet-margin { border-left: 1px solid #e2c9c2; padding: 96px 22px 26px 20px; position: relative; }
+.sheet-margin::before { content: ""; position: absolute; left: 3px; top: 0; bottom: 0; border-left: 1px solid #ecd8d2; }
+.mnote { font-family: var(--hand); color: var(--pencil); font-size: 23px; line-height: 1.12; font-weight: 600; transform: rotate(-1.5deg); }
+.mnote .num { font-family: var(--hand); font-feature-settings: normal; }
+.mnote p { margin: 0 0 12px; }
+.mnote .arrow { display: block; width: 46px; height: 28px; margin: -2px 0 4px -6px; }
+.mnote .arrow path { fill: none; stroke: var(--pencil); stroke-width: 1.8; stroke-linecap: round; }
+.specimen .slip { position: relative; margin: 22px 0 -30px 8px; max-width: 380px; z-index: 2; }
+.slip-row { display: block; }
+.slip-src { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); }
+.specimen figcaption { margin-top: 52px; font-size: 15.5px; color: var(--muted); font-style: italic; display: flex; gap: 6px 18px; flex-wrap: wrap; justify-content: space-between; }
+.specimen figcaption a { font-style: normal; color: var(--ink); font-weight: 600; }
+
+/* Lookup */
+.lookup { border-top: 2px solid var(--ink); padding-top: 14px; }
+.lookup h2 { font-size: 26px; max-width: none; }
+.lookup p { margin: 6px 0 14px; color: var(--ink-2); font-size: 16.5px; }
+.field { display: flex; border: 1.5px solid var(--ink); background: var(--slip); border-radius: 2px; }
+.field input { flex: 1; min-width: 0; border: 0; background: transparent; font: 400 18px/1.2 var(--serif); padding: 13px 14px; color: var(--ink); }
+.field input::placeholder { color: #8a7f71; font-style: italic; }
+.field input:focus { outline: none; }
+.field:focus-within { outline: 2px solid var(--pencil); outline-offset: 2px; }
+.field button { border: 0; border-left: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); font: 600 16px var(--serif); padding: 0 16px; cursor: pointer; }
+.field button:hover { background: var(--pencil); }
+.tries { margin: 12px 0 0; font-size: 15px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; }
+.tries button { font: italic 15px var(--serif); color: var(--ink); background: none; border: 0; padding: 2px 3px; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: .18em; cursor: pointer; }
+.tries button:hover { color: var(--pencil); }
+#lookup-out { list-style: none; margin: 14px 0 0; padding: 0; }
+#lookup-out li { border-bottom: 1px solid var(--rule); }
+#lookup-out a { display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; text-decoration: none; font-size: 16px; }
+#lookup-out a:hover .lk-name { text-decoration: underline; }
+.lk-val { white-space: nowrap; font-weight: 600; }
+.lk-val s { color: var(--muted); font-weight: 400; text-decoration-color: var(--pencil); text-decoration-thickness: 1.5px; margin-right: 4px; }
+.lk-none { padding: 10px 2px; font-style: italic; color: var(--muted); font-size: 16px; }
+.lookup-status { margin-top: 22px; font-size: 14.5px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 10px; }
+.lookup-status b { color: var(--ink-2); font-weight: 600; }
+
+@media (max-width: 1020px) {
+  .hero-head, .hero-body { grid-template-columns: minmax(0, 1fr); }
+  .lede { max-width: 46ch; }
+}
+@media (max-width: 640px) {
+  .sheet { grid-template-columns: minmax(0, 1fr); }
+  .sheet-margin { border-left: 0; border-top: 1px dashed #e2c9c2; padding: 16px 20px 20px; }
+  .sheet-margin::before { display: none; }
+  .mnote { font-size: 21px; }
+  .mnote .arrow { display: none; }
+  .specimen .slip { margin-left: 0; max-width: none; }
+}
+
+/* ---------- §1 Table of figures ---------- */
+.stat-line { display: flex; flex-wrap: wrap; gap: 18px 48px; margin: 28px 0 0; padding: 18px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.stat b { display: block; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; font-weight: 500; letter-spacing: -.02em; font-variation-settings: "opsz" 72; }
+.stat b em { font-style: normal; color: var(--muted); font-weight: 300; }
+.stat span { display: block; font-size: 16px; color: var(--ink-2); margin-top: 6px; max-width: 26ch; }
+.stat.red b { color: var(--pencil); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 28px 0 14px; align-items: center; font-size: 16px; border: 0; padding: 0; }
+.filters legend { float: left; margin-right: 10px; }
+.filters label { display: inline-flex; gap: 7px; align-items: center; cursor: pointer; }
+.filters input { accent-color: var(--pencil); width: 16px; height: 16px; margin: 0; }
+.tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+table.alm { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 16px; }
+.alm thead th { font-weight: 600; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: right; padding: 12px 10px 8px; border-bottom: 1px solid var(--ink); }
+.alm thead th:first-child { text-align: left; }
+.alm tr.grp th { text-align: left; font-style: italic; font-weight: 500; font-size: 15px; color: var(--muted); padding: 16px 10px 4px; border-bottom: 1px solid var(--rule); }
+.alm tbody th[scope=row] { text-align: left; font-weight: 500; padding: 0 10px; white-space: nowrap; border-bottom: 1px solid #e3d9c7; position: sticky; left: 0; background: var(--paper); z-index: 1; }
+.alm tbody th small { color: var(--muted); font-style: italic; font-weight: 400; font-size: 13px; }
+.alm td { padding: 0; border-bottom: 1px solid #e3d9c7; text-align: right; }
+.cell { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-end; width: 100%; padding: 7px 12px 7px 8px; cursor: pointer; line-height: 1.25; transition: background .12s, opacity .2s; }
+.cell:hover { background: rgba(176, 35, 26, .05); }
+.cell:focus-visible { outline: 2px solid var(--pencil); outline-offset: -2px; }
+.cell[aria-pressed=true] { background: var(--sheet); box-shadow: inset 0 0 0 1px var(--ink); }
+.cell .was { font-size: 13px; color: var(--muted); position: relative; }
+.cell.chg .was { text-decoration: line-through; text-decoration-color: var(--rule-strong); }
+.cell.flip .was { text-decoration-color: var(--pencil); text-decoration-thickness: 1.5px; }
+.cell .now { font-size: 17px; font-weight: 600; position: relative; }
+.dag { color: var(--pencil); font-weight: 700; position: absolute; right: -9px; top: -2px; font-size: 12px; }
+#tbl[data-show=changed] .cell[data-ever="0"],
+#tbl[data-show=flip] .cell:not(.flip) { opacity: .22; }
+.tbl-foot { min-height: 116px; padding: 16px 0 0; font-size: 16.5px; max-width: 76ch; }
+.tbl-foot p { margin: 0 0 6px; }
+.fn-mark { color: var(--pencil); font-weight: 700; }
+.fn-list { color: var(--ink-2); line-height: 1.7; }
+.fn-list small { color: var(--muted); font-size: 13px; }
+.fn-list b { color: var(--ink); }
+.fn-sep { color: var(--rule-strong); }
+.fn-links a { font-weight: 600; }
+.tbl-key { font-size: 14.5px; color: var(--muted); margin: 10px 0 0; font-style: italic; }
+.tbl-key b { color: var(--pencil); font-style: normal; }
+
+/* ---------- §2 Errata list ---------- */
+#errata-list { list-style: none; padding: 0; margin: 36px 0 0; columns: 2; column-gap: 56px; column-rule: 1px solid var(--rule); }
+#errata-list li { break-inside: avoid; border-top: 1px solid var(--rule); }
+#errata-list a { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 16px 0 18px; text-decoration: none; }
+#errata-list a:hover .er-fig { text-decoration: underline; }
+.er-no { font-size: 28px; line-height: 1; color: var(--pencil); font-weight: 400; font-style: italic; font-family: var(--serif); padding-top: 2px; }
+.er-fig { display: block; font-weight: 600; font-size: 17px; }
+.er-read { display: block; font-size: 25px; line-height: 1.25; margin: 4px 0 4px; }
+.er-read i { color: var(--muted); font-size: .72em; }
+.er-read s { text-decoration-color: var(--pencil); text-decoration-thickness: 2px; color: var(--ink-2); }
+.er-read b { font-weight: 600; }
+.er-imp { display: block; font-size: 15.5px; color: var(--ink-2); line-height: 1.4; }
+@media (max-width: 860px) { #errata-list { columns: 1; } }
+@media (max-width: 640px) {
+  table.alm { min-width: 600px; font-size: 15px; }
+  .alm tbody th[scope=row] { white-space: normal; width: 96px; font-size: 14.5px; line-height: 1.2; padding: 6px 8px 6px 0; box-shadow: 6px 0 8px -8px rgba(60,40,20,.5); }
+  .alm tbody th small { display: block; }
+  .alm thead th { font-size: 11.5px; letter-spacing: .06em; padding: 10px 6px 8px; }
+  .cell { padding: 6px 8px 6px 4px; }
+  .cell .now { font-size: 15.5px; }
+  .tbl-scroll::after { content: "Scroll for later quarters →"; display: block; position: sticky; left: 0; font-size: 13px; font-style: italic; color: var(--muted); padding: 6px 0; }
+}
+
+/* ---------- §3 Check your sentence ---------- */
+.check-form { margin-top: 30px; }
+.check-form label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 16px; }
+.check-form .field input { font-size: 21px; padding: 15px 16px; }
+.examples { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.examples > span { font-size: 15px; color: var(--muted); font-style: italic; margin-right: 4px; }
+.examples button {
+  font: 15.5px/1.25 var(--serif); color: var(--ink); background: var(--slip); text-align: left;
+  border: 1px solid #d8ccb6; padding: 7px 11px 8px; cursor: pointer; border-radius: 1px;
+  box-shadow: 0 4px 8px -6px rgba(70,45,20,.4);
+}
+.examples button:nth-child(odd) { transform: rotate(-.6deg); }
+.examples button:nth-child(even) { transform: rotate(.5deg); }
+.examples button:hover { border-color: var(--pencil); }
+.examples button[aria-pressed=true] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+
+#check-out { margin-top: 34px; }
+.proof { display: grid; grid-template-columns: minmax(0, 1fr) 270px; background: var(--sheet); border: 1px solid #ddd2bf; box-shadow: 0 22px 40px -30px rgba(70,45,20,.5); }
+.proof-text { padding: 26px clamp(18px, 3vw, 36px) 26px; min-width: 0; }
+.proof-sentence { font-size: clamp(26px, 3vw, 40px); line-height: 1.6; letter-spacing: -.015em; margin: 14px 0 0; font-weight: 500; padding-top: .3em; }
+.proof-sentence .strike-wrap { white-space: normal; }
+.stet-mark { text-decoration: underline dotted var(--pencil); text-decoration-thickness: 3px; text-underline-offset: .22em; }
+.proof-impact { margin: 14px 0 0; font-size: 17.5px; color: var(--ink-2); max-width: 54ch; }
+.proof-readings { list-style: none; margin: 20px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 6px 4px; }
+.proof-readings li { display: flex; flex-direction: column; padding: 2px 10px 2px 0; margin-right: 6px; border-right: 1px solid #e6dccb; font-size: 16px; line-height: 1.2; }
+.proof-readings li:last-child { border-right: 0; }
+.proof-readings small { font-size: 12.5px; color: var(--muted); }
+.proof-readings li.chg span { color: var(--ink); font-weight: 600; }
+.proof-readings li:not(.chg) span { color: var(--muted); }
+.proof-readings li:first-child span { color: var(--ink); font-weight: 600; }
+.proof-readings li.now span { color: var(--pencil); }
+.proof-margin { border-left: 1px solid #e2c9c2; padding: 22px 22px 22px; font-size: 15px; color: var(--ink-2); }
+.proof-margin p { margin: 0 0 10px; }
+.proof-verdict { font-size: 32px; line-height: 1; margin-bottom: 14px !important; transform: rotate(-2deg); transform-origin: left; }
+.proof-fig b { color: var(--ink); }
+.proof-note { color: var(--ink); }
+.proof-src a { font-weight: 600; color: var(--ink); }
+.proof-assume { font-style: italic; color: var(--muted); font-size: 14px; }
+.proof-more { font-weight: 600; color: var(--ink); }
+.proof-empty { display: block; padding: 22px 26px; font-style: italic; color: var(--ink-2); }
+.proof-empty p { margin: 0; }
+@media (max-width: 760px) {
+  .proof { grid-template-columns: minmax(0, 1fr); }
+  .proof-margin { border-left: 0; border-top: 1px dashed #e2c9c2; }
+}
+
+/* ---------- §4 Recall Press ---------- */
+.recall { background: var(--ink); color: var(--paper); border-top: 0; }
+.recall .folio .sec-mark, .recall .folio .sec-mark b { color: #cfc5b4; }
+.recall h2 { color: #fff; max-width: 20ch; }
+.recall .sec-lede { color: #d9d0bf; }
+.steps { list-style: none; counter-reset: s; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #5a5148; }
+.steps li { counter-increment: s; padding: 20px 28px 4px 0; font-size: 18px; line-height: 1.4; color: #e9e1d2; }
+.steps li + li { padding-left: 28px; border-left: 1px solid #5a5148; }
+.steps li::before { content: counter(s); display: block; font-size: 44px; font-style: italic; font-weight: 300; color: #ef8f86; line-height: 1; margin-bottom: 12px; }
+.steps b { color: #fff; font-weight: 600; display: block; font-size: 21px; margin-bottom: 4px; }
+.recall-cta { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.recall .btn-ink { background: var(--paper); color: var(--ink); border-color: var(--paper); font-size: 18px; padding: 15px 22px 16px; }
+.recall .btn-ink:hover { background: #ef8f86; border-color: #ef8f86; color: var(--ink); }
+.recall-cta p { margin: 0; color: #cfc5b4; font-size: 16px; }
+.recall-cta p b { color: #fff; font-weight: 600; }
+.recall :focus-visible { outline-color: #ef8f86; }
+@media (max-width: 760px) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps li + li { padding-left: 0; border-left: 0; border-top: 1px solid #5a5148; }
+}
+</style>
+</head>
+<body>
+
+<div class="dateline">
+  <div class="wrap">
+    <span><b>Checked 19 Nov 2026</b> against SingStat and MTI releases</span>
+    <span class="hide-s">60 figures · 10 indicators · Q1 2025 to Q2 2026</span>
+    <span>Next GDP release <b>24 Nov 2026, 08:00 SGT</b></span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="index.html" aria-label="Revisionpedia, home">
+      <span class="wordmark-name">Revision<i>pedia</i></span>
+      <span class="wordmark-sub">Every change to Singapore’s official economic figures</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#figures">The figures</a>
+      <a href="#check">Check a sentence</a>
+      <a class="btn" href="/cover-my-briefing/">Cover my briefing</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1"><div class="wrap">
+  <div class="hero-head">
+    <h1 id="h1">Did the number in your slide <em>change?</em></h1>
+    <p class="lede">Singapore’s official economic figures are revised after they are published. <strong>Revisionpedia shows every change, and what it means for anything you already wrote.</strong></p>
+  </div>
+
+  <div class="hero-body">
+    <figure class="specimen draw" style="--d:.7s;--d2:1.25s;--d3:1.8s;--d4:2.3s">
+      <div class="sheet">
+        <div class="sheet-main">
+          <div class="sheet-head"><span>Members’ briefing</span><span>October 2025</span><span>p. 3</span></div>
+          <p class="sheet-kicker">The quarter in brief</p>
+          <p class="sentence">Manufacturing<br><span class="strike-wrap">stalled<svg class="strike" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path class="p1" pathLength="1" d="M1 6.2 C 18 4.6, 34 6.9, 52 5.3 S 84 4.4, 99 5.6"/><path class="p2" pathLength="1" d="M3 7.4 C 25 6.1, 47 7.6, 70 6.4 S 92 6.0, 98 6.6"/></svg><span class="ins">grew 4.6%</span></span> in Q3&nbsp;2025.</p>
+          <p class="sheet-after">Written the day after the first official estimate. Still being forwarded.</p>
+          <div class="slip drop" role="note">
+            <span class="slip-title">Erratum</span>
+            <span class="slip-row"><i>For</i> stalled <i>read</i> grew 4.6%.</span>
+            <span class="slip-src">Manufacturing growth, year on year, Q3 2025. Latest official release, 14 Oct 2026.</span>
+          </div>
+        </div>
+        <div class="sheet-margin" aria-label="Editor’s note">
+          <div class="mnote fade-in">
+            <svg class="arrow" viewBox="0 0 46 28" aria-hidden="true"><path d="M44 22 C 30 24, 14 18, 6 6"/><path d="M5 14 L 6 6 L 13 9"/></svg>
+            <p><span class="num">0.0%</span> when you wrote it, 14 Oct 2025.</p>
+            <p>Revised to <span class="num">5.0%</span> on 21 Nov 2025.</p>
+            <p>Now <span class="num">4.6%</span>. Nobody told you.</p>
+          </div>
+        </div>
+      </div>
+      <figcaption><span>An example line, checked against nine official readings.</span> <a href="figure.html">See every reading and its source →</a></figcaption>
+    </figure>
+
+    <aside class="lookup" aria-labelledby="lk-h">
+      <h2 id="lk-h">Look up a figure</h2>
+      <p>Name an indicator and a quarter. See the first number, today’s number and every release in between.</p>
+      <form id="lookup-form" role="search" autocomplete="off">
+        <div class="field">
+          <label class="visually-hidden" for="lookup-input">Indicator and quarter</label>
+          <input id="lookup-input" type="search" placeholder="manufacturing Q3 2025">
+          <button type="submit">Find</button>
+        </div>
+      </form>
+      <ul id="lookup-out" aria-live="polite"></ul>
+      <p class="tries">Try <button type="button" data-q="GDP Q1 2026">GDP Q1 2026</button> · <button type="button" data-q="jobs 2026">jobs 2026</button> · <button type="button" data-q="unemployment Q2 2026">unemployment</button></p>
+      <p class="lookup-status">Covers GDP and its three main sectors, employment and unemployment, <b>Q1 2025 to Q2 2026</b>.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="sec" id="figures" aria-labelledby="h-fig">
+  <div class="wrap sec-grid">
+    <div class="folio"><span class="sec-mark"><b>§1</b>The figures</span></div>
+    <div>
+      <h2 id="h-fig">Almost every figure changed after it was first published.</h2>
+      <div class="stat-line">
+        <div class="stat"><b class="num">57 <em>of 60</em></b><span>figures changed at least once after release.</span></div>
+        <div class="stat red"><b class="num">18</b><span>changed enough to turn a headline: a shrink became growth, or a round number was crossed.</span></div>
+      </div>
+
+      <fieldset class="filters">
+        <legend class="sc">Show</legend>
+        <label><input type="radio" name="show" value="all" checked> Every figure</label>
+        <label><input type="radio" name="show" value="changed"> Changed (57)</label>
+        <label><input type="radio" name="show" value="flip"> Would change a headline (18)</label>
+      </fieldset>
+
+      <div class="tbl-scroll">
+        <table class="alm" id="tbl" data-show="all">
+          <caption class="visually-hidden">All 60 figures. Each cell shows the first published number, struck through if it changed, above the number today.</caption>
+          <thead><tr><th scope="col">Indicator</th><th scope="col">Q1 2025</th><th scope="col">Q2 2025</th><th scope="col">Q3 2025</th><th scope="col">Q4 2025</th><th scope="col">Q1 2026</th><th scope="col">Q2 2026</th></tr></thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+      <p class="tbl-key">Small struck number: first published. Large number: today. <b>†</b> The change would alter a headline. Select any figure for its readings.</p>
+      <div class="tbl-foot" id="tbl-foot" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="errata" aria-labelledby="h-err">
+  <div class="wrap sec-grid">
+    <div class="folio"><span class="sec-mark"><b>§2</b>Errata</span></div>
+    <div>
+      <h2 id="h-err">Ten revisions that would change a briefing.</h2>
+      <p class="sec-lede">An editor’s selection. Reversals come first, then figures that crossed a round number.</p>
+      <ol id="errata-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="check" aria-labelledby="h-chk">
+  <div class="wrap sec-grid">
+    <div class="folio"><span class="sec-mark"><b>§3</b>Proof</span></div>
+    <div>
+      <h2 id="h-chk">Check a sentence you already published.</h2>
+      <p class="sec-lede">Type a line that quotes a Singapore figure and a quarter. We mark it up against every official reading.</p>
+      <form class="check-form" id="check-form" autocomplete="off">
+        <label for="check-input">Your sentence</label>
+        <div class="field">
+          <input id="check-input" type="text" placeholder="Services grew 3.4% in Q1 2025.">
+          <button type="submit">Check</button>
+        </div>
+        <div class="examples" role="group" aria-label="Example sentences">
+          <span>Or pick one:</span>
+          <button type="button" data-example="The economy contracted 0.3% in Q1 2026 from the previous quarter.">The economy contracted 0.3% in Q1 2026…</button>
+          <button type="button" data-example="Manufacturing stalled in Q3 2025.">Manufacturing stalled in Q3 2025.</button>
+          <button type="button" data-example="Employers added 8,600 jobs in Q1 2026.">Employers added 8,600 jobs in Q1 2026.</button>
+          <button type="button" data-example="Factory output fell 4.9% quarter on quarter in Q1 2025.">Factory output fell 4.9%…</button>
+          <button type="button" data-example="Unemployment held at 2.0% in Q2 2026.">Unemployment held at 2.0% in Q2 2026.</button>
+          <button type="button" data-example="Services grew 3.5% year on year in Q1 2025.">Services grew 3.5% in Q1 2025.</button>
+        </div>
+      </form>
+      <div id="check-out" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec recall" id="recall" aria-labelledby="h-rp">
+  <div class="wrap sec-grid">
+    <div class="folio"><span class="sec-mark"><b>§4</b>Recall Press</span></div>
+    <div>
+      <h2 id="h-rp">We watch the numbers in what you’ve already published.</h2>
+      <p class="sec-lede">Revisionpedia is free. Recall Press, the team behind it, keeps your own decks and briefings correct after they go out.</p>
+      <ol class="steps">
+        <li><b>Send your briefing.</b>A deck, a members’ note or a report already in circulation.</li>
+        <li><b>We watch every figure in it.</b>Each Singapore number is matched to its official source.</li>
+        <li><b>A figure is revised.</b>You get the exact sentence and a sourced fix, ready to paste.</li>
+      </ol>
+      <div class="recall-cta">
+        <a class="btn btn-ink" href="/cover-my-briefing/">Cover my briefing <span class="arr" aria-hidden="true">→</span></a>
+        <p>Next GDP release: <b>24 Nov 2026, 08:00 SGT</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <div class="colophon-grid">
+      <div>
+        <h3>Colophon</h3>
+        <p>Every number here is read from an official release and linked to it. Figures are checked again after each scheduled release.</p>
+        <p>Last checked 19 Nov 2026.</p>
+      </div>
+      <div>
+        <h3>Sources</h3>
+        <p>Singapore Department of Statistics, via data.gov.sg, under the <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence v1.0</a>.</p>
+        <p>Ministry of Trade and Industry: advance GDP estimates and the Economic Survey of Singapore. Ministry of Manpower labour market releases.</p>
+      </div>
+      <div>
+        <h3>More</h3>
+        <p><a href="/how-corrections-work/">How corrections work</a><br><a href="/sources-and-licences/">Sources and licences</a><br><a href="/about/">About</a><br><a href="/cover-my-briefing/">Cover my briefing</a></p>
+      </div>
+    </div>
+    <div class="end"><span>Revisionpedia <span class="fleuron">❦</span> Built by Recall Press</span><span>Figures under the Singapore Open Data Licence v1.0 and official release terms</span></div>
+  </div>
+</footer>
+
+<script src="assets/errata.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

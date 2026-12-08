@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Did Singapore’s manufacturing sector grow in Q3 2025 compared with a year earlier? · Revisionpedia</title>
+<meta name="description" content="Yes. Singapore’s manufacturing sector grew 4.6% from a year earlier in Q3 2025, by the latest official reading (Advance GDP estimates, 14 Oct 2026). It was first published as 0.0% on 14 Oct 2025 and has changed four times since.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Revisionpedia · Variant A · Departures board
+   One concourse, one board, amber flaps. Shared by index.html and figure.html. */
+
+:root {
+  --night: #130c11;          /* concourse at 7am, before the lights warm up */
+  --wall: #1a1117;
+  --board: #1f141b;          /* board housing */
+  --board-2: #170f14;
+  --flap-top: #2e1f28;
+  --flap-bot: #261a22;
+  --seam: #0b0609;
+  --amber: #ffb547;          /* flap type */
+  --amber-hot: #ffcf7a;
+  --amber-dim: #9a6c2c;
+  --coral: #ff6d50;          /* "changed", like a delayed train */
+  --coral-dim: #7a2f24;
+  --mint: #9fd8b5;           /* "same as first published" lamp */
+  --ink: #f4eadf;            /* body copy on the dark */
+  --ink-2: #cdbcae;          /* secondary copy, 9.8:1 on --night */
+  --ink-3: #a8968a;          /* captions, 6.3:1 on --night */
+  --line: rgba(255, 214, 170, 0.12);
+  --line-2: rgba(255, 214, 170, 0.22);
+  --cream: #f6ecdc;          /* lightbox signs and paper */
+  --cream-ink: #24141d;
+  --radius: 6px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --max: 1240px;
+  --sans: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --cond: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background-color: var(--night);
+  /* concourse cladding: tall panels and a warm skylight falling from the top */
+  background-image:
+    radial-gradient(1200px 520px at 50% -180px, rgba(255, 170, 80, 0.13), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 159px, rgba(255, 220, 190, 0.025) 159px 160px);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.55;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  overflow-x: hidden;
+}
+
+a { color: var(--amber-hot); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: #fff1d6; }
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(255, 181, 71, 0.18);
+  border-radius: 4px;
+}
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--cream); color: var(--cream-ink); padding: 8px 14px; z-index: 50; border-radius: 4px; font-weight: 600; }
+.skip:focus { top: 12px; }
+
+/* ---------- Concourse header: the hanging sign ---------- */
+.sign {
+  position: sticky; top: 0; z-index: 20;
+  background: linear-gradient(#1b1218, #150e13);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.sign::before { /* the two hanging rods */
+  content: ""; position: absolute; top: -40px; left: 12%; right: 12%; height: 40px;
+  background: linear-gradient(90deg, transparent 0 2px, #3a2a32 2px 4px, transparent 4px calc(100% - 4px), #3a2a32 calc(100% - 4px) calc(100% - 2px), transparent calc(100% - 2px));
+}
+.sign .wrap { display: flex; align-items: center; gap: 20px; min-height: 64px; }
+.mark { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.mark-tile {
+  width: 34px; height: 34px; border-radius: 5px; display: grid; place-items: center;
+  background: linear-gradient(var(--flap-top) 50%, var(--flap-bot) 50%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 2px 0 #000;
+  color: var(--amber); font: 700 22px/1 var(--cond); position: relative;
+}
+.mark-tile::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--seam); }
+.mark-word { font: 700 20px/1 var(--sans); letter-spacing: 0.01em; }
+.mark-word small { display: block; font: 500 11px/1.2 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin-top: 4px; }
+.sign nav { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.sign nav a {
+  color: var(--ink-2); text-decoration: none; font: 600 14px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 10px 12px; border-radius: 4px;
+}
+.sign nav a:hover { color: var(--ink); background: rgba(255,255,255,.04); }
+.sign nav a.cta-mini { background: var(--cream); color: var(--cream-ink); }
+.sign nav a.cta-mini:hover { background: #fff6e8; }
+.clock {
+  font: 600 15px/1 var(--cond); letter-spacing: 0.08em; color: var(--amber);
+  padding: 8px 10px; border-radius: 4px; background: #0e080c; box-shadow: inset 0 1px 3px #000;
+  white-space: nowrap;
+}
+.clock b { font-weight: 600; color: var(--ink-3); margin-right: 6px; }
+
+/* the next-arrival ticker under the sign */
+.ticker { background: #0e080c; border-bottom: 1px solid var(--line); font: 600 14px/1 var(--cond); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.ticker .wrap { display: flex; gap: 22px; align-items: center; min-height: 36px; overflow: hidden; white-space: nowrap; }
+.ticker .lamp { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); flex: none; animation: lamp 2.4s ease-in-out infinite; }
+.ticker strong { color: var(--amber); font-weight: 600; }
+.ticker .sep { color: var(--amber-dim); }
+@keyframes lamp { 50% { opacity: .35; box-shadow: none; } }
+
+/* ---------- Type ---------- */
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.01em; line-height: 1.08; }
+h1 { font-size: clamp(38px, 5.6vw, 72px); letter-spacing: -0.02em; }
+h2 { font-size: clamp(30px, 3.6vw, 46px); }
+h3 { font-size: 20px; line-height: 1.25; }
+.lede { font-size: clamp(19px, 1.7vw, 23px); color: var(--ink-2); max-width: 34ch; margin: 18px 0 0; line-height: 1.45; }
+.kicker-num { font: 600 15px/1 var(--cond); letter-spacing: .12em; color: var(--amber); text-transform: uppercase; }
+.sec { padding: clamp(64px, 8vw, 112px) 0 0; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 40px; align-items: end; margin-bottom: 28px; }
+.sec-head p { margin: 10px 0 0; color: var(--ink-2); max-width: 52ch; }
+.arrow { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.18em; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none;
+  font: 700 16px/1 var(--sans); letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 16px 20px; border-radius: 5px; border: 0;
+  background: var(--cream); color: var(--cream-ink);
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 3px 0 #9c8a73, 0 10px 24px rgba(0,0,0,.35);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { color: var(--cream-ink); background: #fff6e8; transform: translateY(-1px); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 1px 0 #9c8a73, 0 4px 10px rgba(0,0,0,.3); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-2); }
+.btn.ghost:hover { background: rgba(255,255,255,.04); color: #fff; }
+.btn svg { width: 18px; height: 18px; }
+
+/* ---------- The split-flap module ---------- */
+.flaps { display: inline-flex; gap: var(--fgap, 3px); vertical-align: middle; }
+.fl {
+  --h: var(--fh, 44px);
+  position: relative; display: inline-block;
+  width: calc(var(--h) * var(--fw, 0.62)); height: var(--h);
+  border-radius: calc(var(--h) * 0.08);
+  font: 600 calc(var(--h) * 0.78) / var(--h) var(--cond);
+  color: var(--fc, var(--amber));
+  text-align: center;
+  perspective: calc(var(--h) * 6);
+  box-shadow: 0 calc(var(--h) * .05) calc(var(--h) * .1) rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.04);
+}
+.fl .h { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; backface-visibility: hidden; }
+.fl .h i { display: block; height: 200%; font-style: normal; }
+.fl .t { top: 0; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+  background: linear-gradient(#34232d, var(--flap-top)); }
+.fl .b { bottom: 0; border-radius: inherit; border-top-left-radius: 0; border-top-right-radius: 0;
+  background: linear-gradient(var(--flap-bot), #21161d); }
+.fl .b i { transform: translateY(-50%); }
+.fl .lf { z-index: 2; }
+.fl .lf.t { transform-origin: 50% 100%; }
+.fl .lf.b { transform-origin: 50% 0%; }
+/* the seam and its two pivot pins */
+.fl::after {
+  content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: calc(50% - 0.5px); height: 1px;
+  background: var(--seam); box-shadow: 0 1px 0 rgba(255,255,255,.05);
+}
+.fl::before {
+  content: ""; position: absolute; z-index: 4; top: calc(50% - 2px); left: -1px; right: -1px; height: 4px;
+  background: radial-gradient(circle at 1.5px 2px, #4b3843 1.4px, transparent 1.6px) left / 4px 4px no-repeat,
+              radial-gradient(circle at 2.5px 2px, #4b3843 1.4px, transparent 1.6px) right / 4px 4px no-repeat;
+}
+.fl.blank { color: transparent; }
+.fl.sp0 { opacity: .32; box-shadow: none; }
+.fl.sp0::before { display: none; }
+.fl.sp { width: calc(var(--h) * 0.3); box-shadow: none; }
+.fl.sp .h { background: none; }
+.fl.sp::after, .fl.sp::before { display: none; }
+
+/* ---------- Board housing ---------- */
+.housing {
+  position: relative;
+  background: linear-gradient(180deg, #24171f, var(--board) 30%, var(--board-2));
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.07),
+    inset 0 0 0 1px rgba(0,0,0,.6),
+    0 2px 0 #0a0508,
+    0 30px 60px -20px rgba(0,0,0,.7),
+    0 0 0 6px #0f090d,
+    0 0 0 7px rgba(255,214,170,.08);
+}
+.housing .screw { position: absolute; width: 9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5d4a54, #241820 70%); box-shadow: 0 1px 1px #000; }
+.housing .screw::after { content: ""; position: absolute; left: 2px; right: 2px; top: 4px; height: 1px; background: #120b0f; transform: rotate(-35deg); }
+.screw.tl { top: 7px; left: 7px; } .screw.tr { top: 7px; right: 7px; }
+.screw.bl { bottom: 7px; left: 7px; } .screw.br { bottom: 7px; right: 7px; }
+.board-label { font: 600 13px/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+
+/* status chips (board language) */
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  font: 600 13px/1 var(--cond); letter-spacing: .12em; text-transform: uppercase;
+  padding: 6px 9px 6px 8px; border-radius: 3px; background: #0f090d; color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+.chip.changed { color: var(--coral); box-shadow: inset 0 0 0 1px rgba(255,109,80,.35); }
+.chip.flipped { color: var(--cream-ink); background: var(--coral); box-shadow: none; }
+.chip.flipped::before { background: var(--cream-ink); }
+.chip.same { color: var(--mint); box-shadow: inset 0 0 0 1px rgba(159,216,181,.3); }
+.chip.blink::before { animation: blink .5s steps(1) 3; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* platform number chip (one per measure) */
+.plat {
+  display: inline-grid; place-items: center; flex: none;
+  width: 30px; height: 30px; border-radius: 50%;
+  font: 700 16px/1 var(--cond); color: var(--cream-ink); background: var(--cream);
+  box-shadow: 0 0 0 2px var(--board), 0 0 0 3px rgba(246,236,220,.25);
+}
+.plat.dim { background: #3b2c34; color: var(--ink-2); }
+
+/* ---------- Footer ---------- */
+.foot { margin-top: clamp(72px, 9vw, 120px); border-top: 1px solid var(--line); background: #0e080c; padding: 44px 0 56px; color: var(--ink-2); font-size: 15px; }
+.foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 32px; }
+.foot h3 { font: 600 13px/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 14px; }
+.foot p { margin: 0 0 10px; max-width: 46ch; }
+.foot ul { list-style: none; margin: 0; padding: 0; }
+.foot li { margin-bottom: 8px; }
+.inspect {
+  display: inline-flex; gap: 10px; align-items: center; margin-top: 8px;
+  border: 1.5px dashed rgba(255,181,71,.45); color: var(--amber); padding: 8px 12px; border-radius: 4px;
+  font: 600 14px/1.2 var(--cond); letter-spacing: .1em; text-transform: uppercase; transform: rotate(-1.2deg);
+}
+
+@media (max-width: 900px) {
+  .foot-grid { grid-template-columns: 1fr; }
+  .sec-head { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .sign nav a:not(.cta-mini) { display: none; }
+  .clock { display: none; }
+  .mark-word small { display: none; }
+  body { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker .lamp, .chip.blink::before { animation: none; }
+  .btn { transition: none; }
+}
+
+
+/* ---------- Figure page ---------- */
+.crumbs { padding: 28px 0 0; font: 600 14px/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.crumbs a { color: var(--ink-2); text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+.crumbs a:hover { color: var(--amber); }
+.crumbs .arrow { width: 14px; height: 14px; color: var(--amber-dim); }
+.crumbs a .back { transform: scaleX(-1); color: var(--amber); }
+.q-head { padding: 26px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.55fr); gap: 24px 56px; align-items: end; }
+.q-head h1 { font-size: clamp(32px, 4.2vw, 56px); max-width: 20ch; }
+.answer { margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ink); max-width: 46ch; padding-left: 18px; border-left: 3px solid var(--amber); }
+
+/* the train panel */
+.train-panel { margin-top: 40px; padding: 24px 26px 22px; }
+.tp-top { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.tp-top .plat { width: 38px; height: 38px; font-size: 20px; }
+.tp-id { font: 700 22px/1.1 var(--sans); }
+.tp-id span { display: block; font: 500 15px/1.3 var(--sans); color: var(--ink-2); }
+.tp-chips { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.tp-main { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 28px; align-items: end; padding: 26px 0 8px; }
+.tp-main .board-label { display: block; margin-bottom: 10px; }
+.tp-first .flaps { --fh: 52px; --fc: #c9a777; }
+.tp-main > .arrow { width: 34px; height: 34px; color: var(--amber-dim); margin-bottom: 18px; }
+.tp-cur .flaps { --fh: clamp(84px, 9vw, 120px); --fgap: 6px; }
+.tp-meta { display: block; margin-top: 12px; font: 600 16px/1.3 var(--cond); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.tp-meta a { color: var(--amber-hot); }
+.tp-delta { display: block; margin-top: 10px; min-height: 30px; }
+
+/* chart */
+.chart { margin-top: 18px; position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .ax { stroke: rgba(255,214,170,.14); stroke-width: 1; }
+.chart .ln { stroke: rgba(255,214,170,.3); stroke-dasharray: 3 5; stroke-width: 1; }
+.chart .lnl { fill: var(--ink-3); font: 600 12px var(--cond); letter-spacing: .12em; text-transform: uppercase; }
+.chart .step { fill: none; stroke: var(--amber-dim); stroke-width: 2.5; }
+.chart .stepdone { fill: none; stroke: var(--amber); stroke-width: 3; }
+.chart .dot { fill: var(--board); stroke: var(--amber-dim); stroke-width: 2; }
+.chart .dot.c { stroke: var(--coral); }
+.chart .dot.on { fill: var(--amber); stroke: var(--amber); }
+.chart .dot.c.on { fill: var(--coral); stroke: var(--coral); }
+.chart .cur { fill: var(--amber); }
+.chart .curring { fill: none; stroke: var(--amber); stroke-width: 2; opacity: .5; }
+
+/* scrubber */
+.scrub { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; margin-top: 18px; padding: 16px; background: #0d070b; border-radius: 6px; box-shadow: inset 0 2px 6px #000; }
+.scrub-btns { display: flex; gap: 6px; }
+.sbtn { width: 44px; height: 44px; border-radius: 5px; border: 0; cursor: pointer; display: grid; place-items: center;
+  background: linear-gradient(#3a2832, #2b1d25); color: var(--amber); box-shadow: 0 1px 0 rgba(255,255,255,.07) inset, 0 2px 4px rgba(0,0,0,.6); }
+.sbtn:hover { color: var(--amber-hot); }
+.sbtn svg { width: 18px; height: 18px; }
+.rail { position: relative; }
+.rail input[type=range] { width: 100%; margin: 0; -webkit-appearance: none; appearance: none; background: transparent; height: 34px; cursor: pointer; position: relative; z-index: 2; }
+.rail input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--amber) var(--pct, 0%), #3b2a33 var(--pct, 0%)); }
+.rail input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: #3b2a33; }
+.rail input[type=range]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--amber); }
+.rail input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 30px; margin-top: -12px; border-radius: 4px; background: linear-gradient(var(--cream) 50%, #e3d5c0 50%); box-shadow: 0 2px 6px rgba(0,0,0,.7), 0 0 0 2px var(--board); }
+.rail input[type=range]::-moz-range-thumb { width: 22px; height: 30px; border: 0; border-radius: 4px; background: linear-gradient(var(--cream) 50%, #e3d5c0 50%); box-shadow: 0 2px 6px rgba(0,0,0,.7); }
+.rail input[type=range]:focus-visible { outline: none; }
+.rail input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--amber), 0 2px 6px rgba(0,0,0,.7); }
+.stops { display: flex; justify-content: space-between; padding: 0 11px; margin-top: 2px; }
+.stops span { width: 0; position: relative; font: 600 11px/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+.stops span::before { content: ""; position: absolute; left: -1px; top: -18px; width: 2px; height: 6px; background: #4a3842; }
+.stops span.c::before { background: var(--coral); }
+.stops span b { position: absolute; left: 0; transform: translateX(-50%); font-weight: 600; }
+.stops span.on b { color: var(--amber); }
+.scrub-read { font: 600 15px/1.2 var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; text-align: right; }
+.scrub-read b { display: block; color: var(--amber); font-size: 22px; letter-spacing: .04em; }
+
+/* slide section */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.two h2 { max-width: 15ch; }
+.two p.impact { font-size: 19px; color: var(--ink-2); margin: 16px 0 0; max-width: 40ch; }
+.ticket {
+  position: relative; background: var(--cream); color: var(--cream-ink); border-radius: 6px;
+  padding: 24px 26px 22px 58px; transform: rotate(-1deg);
+  box-shadow: 0 2px 0 #b9a68b, 0 22px 40px -12px rgba(0,0,0,.65);
+}
+.ticket::before { content: ""; position: absolute; left: 36px; top: 12px; bottom: 12px; border-left: 2px dotted rgba(36,20,29,.28); }
+.ticket-punch { position: absolute; left: 13px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--night); box-shadow: inset 0 1px 2px rgba(0,0,0,.6); }
+.ticket-label { display: block; font: 600 12px/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: #6d5a50; margin-bottom: 8px; }
+.ticket-old { margin: 0; font: 700 26px/1.25 var(--sans); position: relative; display: inline-block; }
+.ticket-old::after { content: ""; position: absolute; left: -4px; right: -4px; top: 55%; height: 3px; background: var(--coral); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.7,0,.3,1); }
+.ticket.struck .ticket-old { color: #8a776d; }
+.ticket.struck .ticket-old::after { transform: scaleX(1); }
+.ticket-verdict { margin: 12px 0 0; font: 600 18px/1.4 var(--sans); }
+.ticket-verdict b { color: #a3341f; }
+.ticket-verdict.ok b { color: #2d6a45; }
+.ticket-src { display: block; margin-top: 8px; font-size: 14px; color: #6d5a50; }
+.ticket-src a { color: #7a3a1c; }
+
+/* timetable */
+.tt { list-style: none; margin: 0; padding: 4px 22px 8px; }
+.tt-row { display: grid; grid-template-columns: 22px 120px 90px 110px minmax(0, 1fr) 150px; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); transition: background .2s; }
+.tt-row:first-child { border-top: 0; }
+.tt-row::before { content: ""; width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 10px; border-color: transparent transparent transparent transparent; }
+.tt-row.on { background: linear-gradient(90deg, rgba(255,181,71,.08), transparent 80%); }
+.tt-row.on::before { border-left-color: var(--amber); }
+.tt-row.future { opacity: .45; }
+.tt-date { font: 600 16px/1.2 var(--cond); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.tt-val { font: 600 30px/1 var(--cond); color: var(--amber); }
+.tt-ch { font: 600 15px/1 var(--cond); letter-spacing: .06em; color: var(--ink-3); text-transform: uppercase; }
+.tt-src a { color: var(--ink); font-weight: 600; }
+.tt-src small { display: block; color: var(--ink-3); font-size: 13px; line-height: 1.35; margin-top: 3px; }
+.tt-tag { justify-self: end; }
+
+.srcs { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; color: var(--ink-2); font-size: 15px; }
+.srcs p { margin: 0 0 10px; max-width: 62ch; }
+.cta-band { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; padding: clamp(26px, 4vw, 44px); border-radius: 12px; background: linear-gradient(180deg, #2a1922, #1d1218); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 1px var(--line); }
+.cta-band h2 { font-size: clamp(26px, 3vw, 38px); max-width: 22ch; }
+.cta-band p { margin: 10px 0 0; color: var(--ink-2); max-width: 46ch; }
+.cta-band .acts { display: flex; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 1000px) {
+  .q-head { grid-template-columns: 1fr; }
+  .tt-row { grid-template-columns: 18px 100px 76px minmax(0, 1fr) auto; }
+  .tt-ch { display: none; }
+  .two, .srcs { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .train-panel { padding: 16px 14px; }
+  .tp-chips { margin-left: 0; }
+  .tp-main { grid-template-columns: auto auto; gap: 14px 18px; }
+  .tp-main > .arrow { display: none; }
+  .tp-first .flaps { --fh: 38px; }
+  .tp-cur .flaps { --fh: 66px; --fgap: 4px; }
+  .scrub { grid-template-columns: 1fr; padding: 14px 12px; }
+  .scrub-read { text-align: left; }
+  .stops span:nth-child(even) b { display: none; }
+  .tt { padding: 4px 12px; }
+  .tt-row { grid-template-columns: 14px 1fr auto; gap: 4px 12px; }
+  .tt-date { grid-column: 2; }
+  .tt-val { grid-column: 3; grid-row: 1; font-size: 26px; }
+  .tt-src { grid-column: 2 / -1; }
+  .tt-tag { grid-column: 2 / -1; justify-self: start; }
+  .ticket { padding: 20px 18px 18px 46px; }
+  .ticket::before { left: 30px; }
+  .ticket-old { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket-old::after, .tt-row { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="sign">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Revisionpedia home">
+      <span class="mark-tile" aria-hidden="true">R</span>
+      <span class="mark-word">Revisionpedia<small>Singapore's official numbers, and every change</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="index.html#board">The board</a>
+      <a href="index.html#notable">Big changes</a>
+      <a href="index.html#recall">For your briefing</a>
+      <span class="clock" aria-label="Singapore time"><b>SGT</b><span id="clock">--:--</span></span>
+      <a class="cta-mini" href="/cover-my-briefing/?record=sg-gdp-manufacturing-yoy-2025-q3&amp;intent=coverage">Cover my briefing</a>
+    </nav>
+  </div>
+</header>
+<div class="ticker" role="note">
+  <div class="wrap">
+    <span class="lamp" aria-hidden="true"></span>
+    <span>Next arrival <strong>GDP, 3Q 2026</strong></span>
+    <span class="sep">/</span>
+    <span><strong>Tue 24 Nov 2026 · 08:00 SGT</strong></span>
+    <span class="sep">/</span>
+    <span>Last checked 19 Nov 2026</span>
+  </div>
+</div>
+
+<main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="You are here">
+    <a href="index.html#board"><svg class="arrow back" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>All 60 figures</a>
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+    <span>Platform 4 · Manufacturing, growth on the year</span>
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+    <span>Q3 2025</span>
+  </nav>
+
+  <header class="q-head">
+    <h1>Did Singapore’s manufacturing sector grow in Q3 2025 compared with a year earlier?</h1>
+    <p class="answer" id="answer">Yes. Singapore’s manufacturing sector grew 4.6% from a year earlier in Q3 2025, by the latest official reading (Advance GDP estimates, 14 Oct 2026). It was first published as 0.0% on 14 Oct 2025 and has changed four times since.</p>
+  </header>
+
+  <!-- the train: one figure, every reading -->
+  <section class="housing train-panel" aria-labelledby="tp-h">
+    <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+    <div class="tp-top">
+      <span class="plat">4</span>
+      <h2 class="tp-id" id="tp-h">Manufacturing · Q3 2025<span>growth on the year · 9 official readings, 4 changes</span></h2>
+      <div class="tp-chips"><span class="chip changed">Changed</span><span class="chip flipped">Flipped: flat to growth</span></div>
+    </div>
+    <div class="tp-main">
+      <div class="tp-first">
+        <span class="board-label">First published</span>
+        <span class="flaps" id="tp-first" data-label="First published">0.0%</span>
+        <span class="tp-meta">14 Oct 2025 · <a href="https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf" rel="noopener">Advance GDP estimates — 2025-Q3</a></span>
+      </div>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+      <div class="tp-cur">
+        <span class="board-label" id="tp-cur-label">Now</span>
+        <span class="flaps" id="tp-cur" data-label="Official figure">4.6%</span>
+        <span class="tp-meta" id="tp-cur-meta">14 Oct 2026 · <a href="https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf" rel="noopener">Advance GDP estimates — 2026-Q3</a></span>
+      </div>
+    </div>
+    <div class="chart" id="chart" aria-hidden="true"></div>
+    <div class="scrub">
+      <div class="scrub-btns">
+        <button class="sbtn" id="s-play" type="button" aria-label="Replay every reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button>
+        <button class="sbtn" id="s-prev" type="button" aria-label="Previous reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+        <button class="sbtn" id="s-next" type="button" aria-label="Next reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+      </div>
+      <div class="rail">
+        <label class="sr" for="s-range">Replay the readings, release by release</label>
+        <input type="range" id="s-range" min="0" max="8" step="1" value="8">
+        <div class="stops" id="stops" aria-hidden="true"></div>
+      </div>
+      <div class="scrub-read" id="s-read" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- what it means -->
+  <section class="sec two" aria-labelledby="slide-h">
+    <div>
+      <h2 id="slide-h">What this means for your slide.</h2>
+      <p class="impact">A slide describing flat output would give the wrong direction. The current figure shows growth.</p>
+      <p class="impact">Drag the replay above to see when the sentence below stopped being true.</p>
+    </div>
+    <div class="ticket" id="ticket">
+      <span class="ticket-punch" aria-hidden="true"></span>
+      <span class="ticket-label" id="tk-label">A sentence written after the first reading</span>
+      <p class="ticket-old">“Manufacturing stalled in Q3 2025.”</p>
+      <p class="ticket-verdict" id="tk-verdict"></p>
+      <span class="ticket-src" id="tk-src"></span>
+    </div>
+  </section>
+
+  <!-- timetable -->
+  <section class="sec" aria-labelledby="tt-h">
+    <div class="sec-head"><div><h2 id="tt-h">Every reading, with its source.</h2><p>9 official releases have printed this figure. Each links to the document and the table it came from.</p></div></div>
+    <div class="housing">
+      <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+      <ol class="tt" id="tt">
+          <li class="tt-row" data-i="0">
+            <span class="tt-date">14 Oct 2025</span>
+            <span class="tt-val">0.0%</span>
+            <span class="tt-ch"></span>
+            <span class="tt-src"><a href="https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf" rel="noopener">Advance GDP estimates — 2025-Q3</a><small>Gross Domestic Product in Chained (2015) Dollars, year-on-year, Manufacturing, column 3Q25*</small></span>
+            <span class="tt-tag"><span class="chip same">First published</span></span>
+          </li>
+          <li class="tt-row" data-i="1">
+            <span class="tt-date">21 Nov 2025</span>
+            <span class="tt-val">5.0%</span>
+            <span class="tt-ch">+5.0 pts</span>
+            <span class="tt-src"><a href="https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf" rel="noopener">Economic Survey of Singapore — 2025-Q3</a><small>Annex B, Real Sectoral Growth Rates, year-on-year, Manufacturing, column 3Q25; sectoral performance narrative</small></span>
+            <span class="tt-tag"><span class="chip changed">Changed</span></span>
+          </li>
+          <li class="tt-row" data-i="2">
+            <span class="tt-date">2 Jan 2026</span>
+            <span class="tt-val">4.9%</span>
+            <span class="tt-ch">−0.1 pts</span>
+            <span class="tt-src"><a href="https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf" rel="noopener">Advance GDP estimates — 2025-Q4</a><small>Gross Domestic Product in Chained (2015) Dollars, year-on-year, Manufacturing, column 3Q25</small></span>
+            <span class="tt-tag"><span class="chip changed">Changed</span></span>
+          </li>
+          <li class="tt-row" data-i="3">
+            <span class="tt-date">10 Feb 2026</span>
+            <span class="tt-val">5.3%</span>
+            <span class="tt-ch">+0.4 pts</span>
+            <span class="tt-src"><a href="https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf" rel="noopener">Economic Survey of Singapore — 2025-Q4</a><small>Annex B, Real Sectoral Growth Rates, year-on-year, Manufacturing, column 3Q25</small></span>
+            <span class="tt-tag"><span class="chip changed">Changed</span></span>
+          </li>
+          <li class="tt-row" data-i="4">
+            <span class="tt-date">14 Apr 2026</span>
+            <span class="tt-val">4.6%</span>
+            <span class="tt-ch">−0.7 pts</span>
+            <span class="tt-src"><a href="https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf" rel="noopener">Advance GDP estimates — 2026-Q1</a><small>Gross Domestic Product in Chained (2015) Dollars, year-on-year, Manufacturing, column 3Q25</small></span>
+            <span class="tt-tag"><span class="chip changed">Changed</span></span>
+          </li>
+          <li class="tt-row" data-i="5">
+            <span class="tt-date">25 May 2026</span>
+            <span class="tt-val">4.6%</span>
+            <span class="tt-ch">no change</span>
+            <span class="tt-src"><a href="https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf" rel="noopener">Economic Survey of Singapore — 2026-Q1</a><small>Annex B, Real Sectoral Growth Rates, year-on-year, Manufacturing, column 3Q25</small></span>
+            <span class="tt-tag"><span class="chip">Same</span></span>
+          </li>
+          <li class="tt-row" data-i="6">
+            <span class="tt-date">14 Jul 2026</span>
+            <span class="tt-val">4.6%</span>
+            <span class="tt-ch">no change</span>
+            <span class="tt-src"><a href="https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf" rel="noopener">Advance GDP estimates — 2026-Q2</a><small>Gross Domestic Product in Chained (2015) Dollars, year-on-year, Manufacturing, column 3Q25</small></span>
+            <span class="tt-tag"><span class="chip">Same</span></span>
+          </li>
+          <li class="tt-row" data-i="7">
+            <span class="tt-date">11 Aug 2026</span>
+            <span class="tt-val">4.6%</span>
+            <span class="tt-ch">no change</span>
+            <span class="tt-src"><a href="https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf" rel="noopener">Economic Survey of Singapore — 2026-Q2</a><small>Annex B, Real Sectoral Growth Rates, year-on-year, Manufacturing, column 3Q25</small></span>
+            <span class="tt-tag"><span class="chip">Same</span></span>
+          </li>
+          <li class="tt-row" data-i="8">
+            <span class="tt-date">14 Oct 2026</span>
+            <span class="tt-val">4.6%</span>
+            <span class="tt-ch">no change</span>
+            <span class="tt-src"><a href="https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf" rel="noopener">Advance GDP estimates — 2026-Q3</a><small>Gross Domestic Product in Chained (2015) Dollars, year-on-year, Manufacturing, column 3Q25</small></span>
+            <span class="tt-tag"><span class="chip">Same</span></span>
+          </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec srcs" aria-labelledby="src-h">
+    <div>
+      <h2 id="src-h" class="sr">Sources</h2>
+      <h3 class="board-label" style="margin-bottom:12px">Sources and licence</h3>
+      <p>Contains information from Key Data Of Gross Domestic Product In Chained (2015) Dollars, By Industry (SSIC 2020), Year On Year Growth Rate, Quarterly (Singapore Department of Statistics), accessed on 19 Nov 2026 from data.gov.sg under the Singapore Open Data Licence v1.0.</p>
+      <p><a href="https://data.gov.sg/datasets/d_1506368f0e7928ac18e42f84d1c450a3/view" rel="noopener">Current table on data.gov.sg</a> · <a href="https://data.gov.sg/open-data-licence" rel="noopener">Singapore Open Data Licence</a> · <a href="/how-corrections-work/">How corrections work</a></p>
+    </div>
+    <div>
+      <span class="inspect">Checked 19 Nov 2026 against SingStat and MTI releases</span>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="cta-h">
+    <div class="cta-band">
+      <div>
+        <h2 id="cta-h">Is this number in something you published?</h2>
+        <p>Recall Press watches the numbers in your briefing and sends a sourced fix when one is revised.</p>
+      </div>
+      <div class="acts">
+        <a class="btn" href="/cover-my-briefing/?record=sg-gdp-manufacturing-yoy-2025-q3&amp;intent=coverage">Cover my briefing <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h15M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+        <a class="btn ghost" href="/cover-my-briefing/?record=sg-gdp-manufacturing-yoy-2025-q3&amp;intent=correction">Report a correction</a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <h3>Where the numbers come from</h3>
+      <p>Official releases from the Singapore Department of Statistics via data.gov.sg, and the Ministry of Trade and Industry's GDP estimates and Economic Survey.</p>
+    </div>
+    <div>
+      <h3>Revisionpedia</h3>
+      <ul>
+        <li><a href="index.html#board">The board of all 60 figures</a></li>
+        <li><a href="index.html#notable">Ten changes that would break a briefing</a></li>
+        <li><a href="/sources-and-licences/">Sources and licences</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Built by Recall Press</h3>
+      <p>Free to read and cite. <a href="/cover-my-briefing/">Cover my briefing</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+var FIG = {"slug": "sg-gdp-manufacturing-yoy-2025-q3", "title": "Did Singapore’s manufacturing sector grow in Q3 2025 compared with a year earlier?", "indicator": "Manufacturing · growth on the year", "code": "MFG Y", "platform": 4, "period": "2025-Q3", "unit": "%", "first_value": 0.0, "first_date": "2025-10-14", "first_url": "https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf", "current_value": 4.6, "current_date": "2026-10-14", "current_url": "https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf", "crossed_sign": true, "threshold": 5, "slide_impact": "A slide describing flat output would give the wrong direction. The current figure shows growth.", "readings": [{"value": 0.0, "date": "2025-10-14", "release": "Advance GDP estimates — 2025-Q3", "url": "https://isomer-user-content.by.gov.sg/1004/c429212a-3d33-474e-b8fb-3e500069255e/AdvEst_3Q25.pdf", "change": null}, {"value": 5.0, "date": "2025-11-21", "release": "Economic Survey of Singapore — 2025-Q3", "url": "https://www.singstat.gov.sg/files/a84a38d1-e0d8-4db9-bcf0-e95696170755.pdf", "change": 5.0}, {"value": 4.9, "date": "2026-01-02", "release": "Advance GDP estimates — 2025-Q4", "url": "https://www.singstat.gov.sg/files/27e63127-7733-4691-8ac3-7bc13cd27c16.pdf", "change": -0.1}, {"value": 5.3, "date": "2026-02-10", "release": "Economic Survey of Singapore — 2025-Q4", "url": "https://www.singstat.gov.sg/files/e59f8f48-dca7-4666-ae74-b322882624ac.pdf", "change": 0.4}, {"value": 4.6, "date": "2026-04-14", "release": "Advance GDP estimates — 2026-Q1", "url": "https://www.singstat.gov.sg/files/678ec3aa-30e5-4a67-8de3-1349182b4d15.pdf", "change": -0.7}, {"value": 4.6, "date": "2026-05-25", "release": "Economic Survey of Singapore — 2026-Q1", "url": "https://www.singstat.gov.sg/files/5fb90497-058d-4ee1-b3c3-56470886b238.pdf", "change": 0.0}, {"value": 4.6, "date": "2026-07-14", "release": "Advance GDP estimates — 2026-Q2", "url": "https://www.singstat.gov.sg/files/d6371bc7-dc11-4fd1-a2a5-c4a49b43011e.pdf", "change": 0.0}, {"value": 4.6, "date": "2026-08-11", "release": "Economic Survey of Singapore — 2026-Q2", "url": "https://www.singstat.gov.sg/files/09253980-e221-4b10-80f6-440e51c62060.pdf", "change": 0.0}, {"value": 4.6, "date": "2026-10-14", "release": "Advance GDP estimates — 2026-Q3", "url": "https://www.singstat.gov.sg/files/b310c1e5-f7cb-43b6-8125-fe67dfc0ac05.pdf", "change": 0.0}]};
+/* Split-flap modules. No dependencies. window.Flap.make / .set / .instant */
+(function () {
+  var GLYPHS = "0123456789";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function half(cls, ch) {
+    var h = document.createElement("span");
+    h.className = "h " + cls;
+    var i = document.createElement("i");
+    i.textContent = ch === " " ? " " : ch;
+    h.appendChild(i);
+    return h;
+  }
+  function setHalf(h, ch) { h.firstChild.textContent = ch === " " ? " " : ch; }
+
+  function module(ch) {
+    var el = document.createElement("span");
+    el.className = "fl";
+    el.setAttribute("aria-hidden", "true");
+    el.appendChild(half("t", ch));
+    el.appendChild(half("b", ch));
+    el._ch = ch; el._tok = 0;
+    if (ch === " ") el.classList.add("sp0");
+    return el;
+  }
+
+  function make(box, text) {
+    box.textContent = "";
+    box.classList.add("flaps");
+    for (var k = 0; k < text.length; k++) box.appendChild(module(text[k]));
+    label(box, text);
+    return box;
+  }
+
+  function label(box, text) {
+    var l = box.getAttribute("data-label");
+    box.setAttribute("role", "img");
+    box.setAttribute("aria-label", (l ? l + ": " : "") + text.trim());
+  }
+
+  function ensure(box, len) {
+    while (box.children.length < len) box.insertBefore(module(" "), box.firstChild);
+    while (box.children.length > len) box.removeChild(box.firstChild);
+  }
+
+  function flipOnce(el, from, to, dur, tok) {
+    return new Promise(function (res) {
+      var t = el.children[0], b = el.children[1];
+      var lt = half("t lf", from), lb = half("b lf", to);
+      el.appendChild(lt); el.appendChild(lb);
+      setHalf(t, to);
+      lb.style.transform = "rotateX(90deg)";
+      var a1 = lt.animate(
+        [{ transform: "rotateX(0deg)", filter: "brightness(1)" }, { transform: "rotateX(-90deg)", filter: "brightness(.55)" }],
+        { duration: dur / 2, easing: "cubic-bezier(.55,0,.9,.45)", fill: "forwards" }
+      );
+      a1.onfinish = function () {
+        lt.remove();
+        if (tok !== el._tok) { lb.remove(); return res(); }
+        var a2 = lb.animate(
+          [{ transform: "rotateX(90deg)", filter: "brightness(1.5)" }, { transform: "rotateX(-6deg)", offset: 0.82 }, { transform: "rotateX(0deg)", filter: "brightness(1)" }],
+          { duration: dur / 2 + 30, easing: "cubic-bezier(.2,.6,.35,1)", fill: "forwards" }
+        );
+        a2.onfinish = function () { lb.remove(); if (tok === el._tok) setHalf(b, to); res(); };
+      };
+    });
+  }
+
+  function path(from, to, max) {
+    var a = GLYPHS.indexOf(from), z = GLYPHS.indexOf(to);
+    if (a < 0 || z < 0) return [to];
+    var seq = [], n = (z - a + GLYPHS.length) % GLYPHS.length;
+    for (var s = 1; s <= n; s++) seq.push(GLYPHS[(a + s) % GLYPHS.length]);
+    if (seq.length <= max) return seq;
+    var out = [];
+    for (var q = 1; q < max; q++) out.push(seq[Math.floor((q * seq.length) / max) - 1]);
+    out.push(to);
+    return out;
+  }
+
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function setModule(el, to, delay, opts) {
+    if (to === el._ch) return Promise.resolve();
+    var tok = ++el._tok, from = el._ch;
+    Array.prototype.slice.call(el.querySelectorAll(".lf")).forEach(function (n) { n.remove(); });
+    setHalf(el.children[0], from); setHalf(el.children[1], from);
+    el._ch = to;
+    if (reduce || opts.instant) {
+      setHalf(el.children[0], to); setHalf(el.children[1], to);
+      el.classList.toggle("sp0", to === " ");
+      return Promise.resolve();
+    }
+    el.classList.remove("sp0");
+    var steps = path(from, to, opts.cycles || 4);
+    var dur = opts.step || 150;
+    var p = wait(delay);
+    steps.forEach(function (g, idx) {
+      p = p.then(function () {
+        if (tok !== el._tok) return;
+        var prev = idx === 0 ? from : steps[idx - 1];
+        return flipOnce(el, prev, g, dur, tok);
+      });
+    });
+    return p.then(function () { if (tok === el._tok) { setHalf(el.children[0], to); setHalf(el.children[1], to); el.classList.toggle("sp0", to === " "); } });
+  }
+
+  /* set(box, text, {delay, stagger, step, cycles, instant}) */
+  function set(box, text, opts) {
+    opts = opts || {};
+    ensure(box, text.length);
+    var mods = box.children, all = [];
+    for (var k = 0; k < text.length; k++) {
+      all.push(setModule(mods[k], text[k], (opts.delay || 0) + k * (opts.stagger == null ? 40 : opts.stagger), opts));
+    }
+    label(box, text);
+    return Promise.all(all);
+  }
+
+  window.Flap = { make: make, set: set, reduce: reduce, pad: function (s, n) { s = String(s); while (s.length < n) s = " " + s; return s; } };
+})();
+
+</script>
+<script>
+(function () {
+  var F = window.Flap, R = FIG.readings, N = R.length, MINUS = "−";
+  function fmt(v) { var s = FIG.unit === "%" ? Math.abs(v).toFixed(1) + "%" : Math.abs(Math.round(v)).toLocaleString("en-SG"); return v < 0 ? MINUS + s : s; }
+  function df(iso) { return new Date(iso + "T00:00:00+08:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Singapore" }); }
+  function dshort(iso) { return new Date(iso + "T00:00:00+08:00").toLocaleDateString("en-GB", { month: "short", year: "2-digit", timeZone: "Asia/Singapore" }); }
+  function changed(i) { return i > 0 && R[i].value !== R[i - 1].value; }
+
+  var clock = document.getElementById("clock");
+  function tick() { clock.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Singapore" }); }
+  tick(); setInterval(tick, 15000);
+
+  var W = 0; R.forEach(function (r) { W = Math.max(W, fmt(r.value).length); });
+  var first = document.getElementById("tp-first"), cur = document.getElementById("tp-cur");
+  F.make(first, F.pad(fmt(FIG.first_value), W));
+  F.make(cur, F.pad(fmt(FIG.current_value), W));
+
+  /* step chart, drawn from the readings */
+  var chart = document.getElementById("chart");
+  var vw = 1000, vh = 170, padL = 8, padR = 8, padT = 18, padB = 22;
+  var t0 = Date.parse(R[0].date), t1 = Date.parse(R[N - 1].date);
+  var vals = R.map(function (r) { return r.value; });
+  var lo = Math.min(0, Math.min.apply(null, vals)) - 0.6, hi = Math.max(FIG.threshold || 0, Math.max.apply(null, vals)) + 0.8;
+  function X(i) { return padL + (Date.parse(R[i].date) - t0) / (t1 - t0) * (vw - padL - padR); }
+  function Y(v) { return padT + (hi - v) / (hi - lo) * (vh - padT - padB); }
+  var ns = "http://www.w3.org/2000/svg";
+  var svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 " + vw + " " + vh);
+  function mk(tag, at) { var e = document.createElementNS(ns, tag); for (var k in at) e.setAttribute(k, at[k]); svg.appendChild(e); return e; }
+  mk("line", { x1: 0, x2: vw, y1: Y(0), y2: Y(0), "class": "ax" });
+  mk("text", { x: vw, y: Y(0) - 6, "text-anchor": "end", "class": "lnl" }).textContent = "0.0% · flat";
+  if (FIG.threshold) {
+    mk("line", { x1: 0, x2: vw, y1: Y(FIG.threshold), y2: Y(FIG.threshold), "class": "ln" });
+    mk("text", { x: vw, y: Y(FIG.threshold) - 6, "text-anchor": "end", "class": "lnl" }).textContent = fmt(FIG.threshold) + " line";
+  }
+  function stepPath(n) {
+    var d = "M" + X(0) + " " + Y(R[0].value);
+    for (var i = 1; i <= n; i++) d += " H" + X(i) + " V" + Y(R[i].value);
+    return d;
+  }
+  mk("path", { d: stepPath(N - 1), "class": "step" });
+  var done = mk("path", { d: stepPath(N - 1), "class": "stepdone" });
+  var dots = R.map(function (r, i) { return mk("circle", { cx: X(i), cy: Y(r.value), r: 5.5, "class": "dot" + (changed(i) ? " c" : "") }); });
+  var ring = mk("circle", { r: 12, "class": "curring" });
+  chart.appendChild(svg);
+
+  /* scrubber */
+  var range = document.getElementById("s-range"), read = document.getElementById("s-read"), stops = document.getElementById("stops");
+  range.max = N - 1; range.value = N - 1;
+  R.forEach(function (r, i) {
+    var s = document.createElement("span"); if (changed(i)) s.className = "c";
+    var b = document.createElement("b"); b.textContent = dshort(r.date); s.appendChild(b); stops.appendChild(s);
+  });
+  var rows = document.querySelectorAll(".tt-row");
+  var label = document.getElementById("tp-cur-label"), meta = document.getElementById("tp-cur-meta");
+  var ticket = document.getElementById("ticket"), tkLabel = document.getElementById("tk-label"), tkV = document.getElementById("tk-verdict"), tkSrc = document.getElementById("tk-src");
+
+  function show(i, instant) {
+    var r = R[i];
+    F.set(cur, F.pad(fmt(r.value), W), { instant: instant, stagger: 70, step: 160, cycles: 5 });
+    label.textContent = i === N - 1 ? "Now · reading " + N + " of " + N : "On the board " + df(r.date) + " · reading " + (i + 1) + " of " + N;
+    meta.innerHTML = "";
+    meta.appendChild(document.createTextNode(df(r.date) + " · "));
+    var a = document.createElement("a"); a.href = r.url; a.rel = "noopener"; a.textContent = r.release; meta.appendChild(a);
+    range.value = i;
+    range.style.setProperty("--pct", (i / (N - 1) * 100) + "%");
+    range.setAttribute("aria-valuetext", "Reading " + (i + 1) + " of " + N + ", " + df(r.date) + ": " + fmt(r.value));
+    read.innerHTML = "<b>" + fmt(r.value) + "</b>" + (i === 0 ? "First published" : changed(i) ? (r.change > 0 ? "Revised up " : "Revised down ") + Math.abs(r.change).toFixed(1) + " pts" : "Same as before");
+    done.setAttribute("d", stepPath(i));
+    dots.forEach(function (d, k) { d.classList.toggle("on", k <= i); });
+    ring.setAttribute("cx", X(i)); ring.setAttribute("cy", Y(r.value));
+    Array.prototype.forEach.call(stops.children, function (s, k) { s.classList.toggle("on", k === i); });
+    Array.prototype.forEach.call(rows, function (row, k) { row.classList.toggle("on", k === i); row.classList.toggle("future", k > i); });
+    // the sentence on the slide, judged against what was official on that date
+    var flat = r.value === 0;
+    ticket.classList.toggle("struck", !flat);
+    tkLabel.textContent = "A sentence written after the first reading · judged on " + df(r.date);
+    tkV.className = "ticket-verdict" + (flat ? " ok" : "");
+    tkV.innerHTML = flat ? "<b>Matches the official figure</b> on this date: 0.0%, flat." :
+      "Now wrong. On " + df(r.date) + " the official figure was <b>" + fmt(r.value) + "</b>: “Manufacturing grew " + fmt(r.value) + " on the year in Q3 2025.”";
+    tkSrc.innerHTML = "";
+    var s2 = document.createElement("a"); s2.href = r.url; s2.rel = "noopener"; s2.textContent = "Source: " + r.release + ", " + df(r.date); tkSrc.appendChild(s2);
+  }
+  var timer = null;
+  function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+  function play() {
+    stop(); var i = 0; show(0, true);
+    function next() { i++; if (i >= N) { timer = null; return; } show(i); timer = setTimeout(next, changed(i + 1 < N ? i + 1 : i) ? 1200 : 750); }
+    timer = setTimeout(next, 900);
+  }
+  range.addEventListener("input", function () { stop(); show(+range.value); });
+  document.getElementById("s-play").addEventListener("click", play);
+  document.getElementById("s-prev").addEventListener("click", function () { stop(); show(Math.max(0, +range.value - 1)); });
+  document.getElementById("s-next").addEventListener("click", function () { stop(); show(Math.min(N - 1, +range.value + 1)); });
+  show(N - 1, true);
+  // first visit: replay once from the first reading, unless the reader prefers no motion
+  if (!F.reduce) setTimeout(play, 700);
+})();
+</script>
+</body>
+</html>

@@ -9,3 +9,9 @@ __pycache__/
 *.pyc
 node_modules/
 hack/
+
+# QwenWork tool temp output and regenerable media renders
+.qwenwork-media-result-*.json
+.verify-v2/
+docs/qw-outbox/*/media/
+docs/qw-outbox/*/work/
